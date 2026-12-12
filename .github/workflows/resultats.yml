@@ -94,7 +94,7 @@ jobs:
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          FORCE_IDS: ${{ inputs.refaire }}
+          FORCE_IDS: ${{ contains(inputs.mode || 'story+post', 'post') && inputs.refaire || '' }}
         run: node press-draft.mjs
 
       - uses: actions/upload-artifact@v4
