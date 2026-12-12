@@ -40,8 +40,8 @@ async function publishOne(file, extra) {
 let fail = 0;
 for (const c of list) {
   if (state.done[c.id] && !process.env.FORCE) { console.log(`Déjà publié : ${c.nom}`); continue; }
-  const NOM = process.env.CLUB_NOM || "Lorient Natation", SLOGAN = process.env.SLOGAN || "GO LORIENT GO 🟣⚪", TAGS = process.env.HASHTAGS || "#lorientnatation #natation #bretagne";
-  const caption = `🏊 Ce week-end : ${c.nom} (${c.ville})\n${c.nageurs} nageur${c.nageurs > 1 ? "s" : ""} de ${NOM} engagé${c.nageurs > 1 ? "s" : ""} 💪\n\n${SLOGAN}\n${TAGS}`;
+  const NOM = process.env.CLUB_NOM || "Lorient Natation", SLOGAN = process.env.SLOGAN || "GO LORIENT GO 🟣⚪", TAGS = process.env.HASHTAGS || "";
+  const caption = `🏊 Ce week-end : ${c.nom} (${c.ville})\n${c.nageurs} nageur${c.nageurs > 1 ? "s" : ""} de ${NOM} engagé${c.nageurs > 1 ? "s" : ""} 💪\n\n${SLOGAN}${TAGS ? "\n" + TAGS : ""}`;
   try {
     if (MODE.includes("story")) console.log("Story publiée :", await publishOne(c.story, { media_type: "STORIES" }));
     if (MODE.includes("post")) console.log("Post publié :", await publishOne(c.post, { caption }));

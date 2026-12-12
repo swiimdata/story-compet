@@ -61,7 +61,7 @@ jobs:
           MODE: ${{ vars.MODE || 'story+post' }}
           CLUB_NOM: ${{ vars.CLUB_NOM || 'Lorient Natation' }}
           SLOGAN: ${{ vars.SLOGAN || 'GO LORIENT GO 🟣⚪' }}
-          HASHTAGS: ${{ vars.HASHTAGS || '#lorientnatation #natation #bretagne' }}
+          HASHTAGS: ${{ vars.HASHTAGS || '' }}
         run: |
           sleep 20
           node publish.mjs
