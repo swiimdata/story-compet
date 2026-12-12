@@ -1,6 +1,9 @@
 [
   {
     "id": "94985",
+    "merged": [
+      "94993"
+    ],
     "nom": "Soirée Masters 56 Open",
     "ville": "LORIENT",
     "du": "12/12/2026",
@@ -195,10 +198,12 @@
       "RAFFIN Philippe (1955)",
       "BELLEGO Valérie (1973)",
       "LEROUX Camille (1998)",
-      "PRADO Elodie (1988)"
+      "PRADO Elodie (1988)",
+      "BENSAADA Idriss (2002)",
+      "MALIVET Nolwenn (2006)"
     ],
-    "swimmers": 15,
-    "races": 57,
+    "swimmers": 17,
+    "races": 62,
     "done": 57,
     "total": 57,
     "post": "out/res-94985-post.jpg",
