@@ -3,6 +3,7 @@
 import fs from "node:fs";
 const TOKEN = process.env.IG_TOKEN;
 if (!TOKEN) { console.log("Pas de IG_TOKEN : rien à prolonger."); process.exit(0); }
+if (!TOKEN.trim().startsWith("IG")) { console.log("Clé de type connexion unifiée : pas de prolongation nécessaire ici."); process.exit(0); }
 const r = await fetch("https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=" + encodeURIComponent(TOKEN));
 const j = await r.json();
 if (j.error) { console.log("Prolongation impossible :", j.error.message); process.exit(0); }

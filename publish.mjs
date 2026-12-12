@@ -3,9 +3,11 @@
 // Les images doivent être accessibles publiquement : IMG_BASE = adresse publique du dossier du dépôt.
 import fs from "node:fs";
 
-const TOKEN = process.env.IG_TOKEN, USER = process.env.IG_USER_ID || "me";
+const TOKEN = (process.env.IG_TOKEN || "").trim(), USER = (process.env.IG_USER_ID || "me").trim();
 const BASE = (process.env.IMG_BASE || "").replace(/\/$/, "");
-const API = "https://graph.instagram.com/v21.0";
+// Clé "connexion Instagram" (commence par IG) -> graph.instagram.com ; clé "connexion unifiée"/Facebook -> graph.facebook.com
+const API = process.env.IG_API || (TOKEN.startsWith("IG") ? "https://graph.instagram.com/v21.0" : "https://graph.facebook.com/v25.0");
+if (API.includes("facebook") && USER === "me") { console.error("Avec cette clé, il faut aussi le secret IG_USER_ID (identifiant du compte Instagram)."); process.exit(1); }
 const STATE = "out/state.json";
 const MODE = process.env.MODE || "story+post"; // "story", "post" ou "story+post"
 if (!TOKEN || !BASE) { console.error("IG_TOKEN ou IMG_BASE manquant : rien n'est publié."); process.exit(1); }
