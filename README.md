@@ -17,3 +17,11 @@ Onglet **Actions** › « Story compétition du week-end » › **Run workflow**
 
 ## Test local
 `npm ci && npx playwright install chromium && node run.mjs --demo`
+
+## Utiliser le robot pour un autre club
+1. **Fork** ce dépôt (bouton « Fork »), en **public**. Supprimer le contenu du dossier `out/` (sauf rien) pour repartir de zéro.
+2. Remplacer `assets/logo.png` par le logo du club (PNG, fond transparent ou blanc).
+3. **Settings › Secrets and variables › Actions** :
+   - Secrets : `IG_TOKEN` (clé Instagram), `IG_USER_ID` (identifiant du compte Instagram).
+   - Variables : `CLUB` (code structure FFN, visible dans l'URL LiveFFN du club), `CLUB_NOM`, `SLOGAN_VISUEL` (bas des images), `SLOGAN` et `HASHTAGS` (légende).
+4. Onglet **Actions** : activer les workflows, puis « Run workflow » avec publier = non pour un premier essai.
