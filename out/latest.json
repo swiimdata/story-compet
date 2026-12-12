@@ -1,1 +1,68 @@
-[]
+[
+  {
+    "id": "95108",
+    "nom": "4ème Meeting des 3 Rivières",
+    "ville": "QUIMPERLÉ",
+    "du": "12/12/2026",
+    "au": "13/12/2026",
+    "nageurs": 16,
+    "po": "25",
+    "story": "out/95108-story.jpg",
+    "post": "out/95108-post.jpg"
+  },
+  {
+    "id": "94993",
+    "nom": "Soirée \"MASTERS 56 catégorie C0\" open",
+    "ville": "LORIENT",
+    "du": "12/12/2026",
+    "au": "12/12/2026",
+    "nageurs": 2,
+    "po": "25",
+    "story": "out/94993-story.jpg",
+    "post": "out/94993-post.jpg"
+  },
+  {
+    "id": "94985",
+    "nom": "Soirée Masters 56 Open",
+    "ville": "LORIENT",
+    "du": "12/12/2026",
+    "au": "12/12/2026",
+    "nageurs": 15,
+    "po": "25",
+    "story": "out/94985-story.jpg",
+    "post": "out/94985-post.jpg"
+  },
+  {
+    "id": "94986",
+    "nom": "Interclubs Avenirs 56 2026",
+    "ville": "LORIENT",
+    "du": "13/12/2026",
+    "au": "13/12/2026",
+    "nageurs": 16,
+    "po": "25",
+    "story": "out/94986-story.jpg",
+    "post": "out/94986-post.jpg"
+  },
+  {
+    "id": "94989",
+    "nom": "Compétition Avenirs (Remplaçants)",
+    "ville": "LORIENT",
+    "du": "13/12/2026",
+    "au": "13/12/2026",
+    "nageurs": 2,
+    "po": "25",
+    "story": "out/94989-story.jpg",
+    "post": "out/94989-post.jpg"
+  },
+  {
+    "id": "94994",
+    "nom": "RENCONTRE U13",
+    "ville": "LORIENT",
+    "du": "13/12/2026",
+    "au": "13/12/2026",
+    "nageurs": 8,
+    "po": "25",
+    "story": "out/94994-story.jpg",
+    "post": "out/94994-post.jpg"
+  }
+]
