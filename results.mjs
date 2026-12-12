@@ -65,7 +65,8 @@ export function analyse(p, R, comp) {
   if (/master/i.test(comp.ti || "")) podiums.length = 0;
   podiums.sort((a, b) => a.rk - b.rk || a.ev.localeCompare(b.ev));
   mpp.sort((a, b) => (b.gain || 0) / sc(b.t) - (a.gain || 0) / sc(a.t));
-  return { podiums, mpp, records, swimmers: new Set(ind.map(e => e.i)).size, races: ind.length, done, total: ind.length };
+  const noms = [...new Set(ind.map(e => p.s[e.i].n))];
+  return { podiums, mpp, records, noms, swimmers: new Set(ind.map(e => e.i)).size, races: ind.length, done, total: ind.length };
 }
 
 const browser = await chromium.launch();
@@ -80,7 +81,7 @@ if (DEMO) {
     { relay: 1, ev: "4x50 NL", t: "1:58.32", rk: 3, names: ["LE GOFF Anne-Sophie (2011)", "DUPONT Chloé (2013)", "TANGUY Léna (2012)", "GUILLOU Manon (2010)"] }],
     mpp: [{ n: "KERVELLA Yann (2009)", ev: "50 NL", t: "25.87", gain: 0.64 }, { n: "LE BIHAN Maël (2010)", ev: "100 Br", t: "1:15.02", gain: 1.9 },
       ...["DUPONT Chloé (2013)", "DUPONT Chloé (2013)", "TANGUY Léna (2012)", "MORVAN-HODICQ Emma (2012)", "GUILLOU Manon (2010)", "PRIGENT Tom (2013)", "PRIGENT Tom (2013)", "PRIGENT Tom (2013)", "RIOU Théo (2009)", "QUÉRÉ Lou (2011)", "LE CORRE Inès (2012)", "MARTIN Lucas (2012)"].map(n => ({ n, ev: "100 NL", t: "1:10.00", gain: 0.5 }))],
-    records: [{ n: "LE GOFF Anne-Sophie (2011)", ev: "100 Dos", t: "1:12.45", cat: "15" }], swimmers: 16, races: 48, done: 48, total: 48 };
+    records: [{ n: "LE GOFF Anne-Sophie (2011)", ev: "100 Dos", t: "1:12.45", cat: "15" }], noms: ["KERVELLA Yann (2009)", "LE BIHAN Maël (2010)", "DUPONT Chloé (2013)", "MARTIN Lucas (2012)", "PRIGENT Tom (2013)", "LE GOFF Anne-Sophie (2011)", "COLIN Nathan (2012)", "JAFFRÉ Zoé (2010)", "MORVAN Hugo (2011)", "LE BRIS Jade (2013)"], swimmers: 16, races: 48, done: 48, total: 48 };
   ready.push({ c, r });
 } else {
   const today = ymd(Date.now()), from = ymd(Date.now() - BACK * 864e5), yest = ymd(Date.now() - 864e5);
