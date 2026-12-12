@@ -9,7 +9,7 @@ on:
       publier:
         description: "Publier sur Instagram ? (non = juste générer les images)"
         type: choice
-        options: ["non", "oui"]
+        options: ["non", "oui", "test-cle"]
         default: "non"
 
 permissions:
@@ -27,6 +27,13 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+
+      - name: Tester la clé Instagram (sans publier)
+        if: ${{ inputs.publier == 'test-cle' }}
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: node check.mjs
 
       - name: Chercher les compétitions et générer les images
         env:
