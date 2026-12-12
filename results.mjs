@@ -87,7 +87,9 @@ if (DEMO) {
       const q = `competition=${c.id}&langue=fra&go=detail&action=structure&structure=${CLUB}`;
       const p = await parser.evaluate(r => LFFN.parseStart(r), await get(LFFN + "startlist.php?" + q));
       if (!p.e.length) continue;
-      const R = await parser.evaluate(([r, n]) => LFFN.parseResults(r, n), [await get(LFFN + "resultats.php?" + q), p.s.map(s => s.n)]);
+      const rawRes = await get(LFFN + "resultats.php?" + q);
+      if (TEST) fs.writeFileSync(path.join(OUT, `res-raw-${c.id}.html`), rawRes);
+      const R = await parser.evaluate(([r, n]) => LFFN.parseResults(r, n), [rawRes, p.s.map(s => s.n)]);
       const r = analyse(p, R, c);
       const pct = r.total ? r.done / r.total : 0;
       // Terminé = tous les résultats individuels du club sont en ligne (ou compét finie depuis la veille avec 80 % des résultats)
