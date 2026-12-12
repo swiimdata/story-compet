@@ -79,6 +79,6 @@ for (const c of found.sort((a, b) => key(a.d1).localeCompare(key(b.d1)))) {
 await browser.close();
 
 fs.writeFileSync(path.join(OUT, "latest.json"), JSON.stringify(results.map(r => ({
-  id: r.c.id, nom: r.c.ti, ville: r.c.city, du: r.c.d1, au: r.c.d2, nageurs: r.c.swimmers.length, po: r.c.po, story: r.story, post: r.post,
+  id: r.c.id, nom: r.c.ti, ville: r.c.city, du: r.c.d1, au: r.c.d2, nageurs: r.c.swimmers.length, liste: r.c.swimmers, po: r.c.po, story: r.story, post: r.post,
 })), null, 2));
 

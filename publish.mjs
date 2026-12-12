@@ -2,6 +2,7 @@
 // Variables (secrets GitHub) : IG_TOKEN (clé d'accès Instagram), IG_USER_ID (facultatif, sinon "me")
 // Les images doivent être accessibles publiquement : IMG_BASE = adresse publique du dossier du dépôt.
 import fs from "node:fs";
+import { storyTags } from "./lib/tags.mjs";
 
 const TOKEN = (process.env.IG_TOKEN || "").trim(), USER = (process.env.IG_USER_ID || "me").trim();
 const BASE = (process.env.IMG_BASE || "").replace(/\/$/, "");
@@ -43,7 +44,11 @@ for (const c of list) {
   const NOM = process.env.CLUB_NOM || "Lorient Natation", SLOGAN = process.env.SLOGAN || "GO LORIENT GO 🟣⚪", TAGS = process.env.HASHTAGS || "";
   const caption = `🏊 Ce week-end : ${c.nom} (${c.ville})\n${c.nageurs} nageur${c.nageurs > 1 ? "s" : ""} de ${NOM} engagé${c.nageurs > 1 ? "s" : ""} 💪\n\n${SLOGAN}${TAGS ? "\n" + TAGS : ""}`;
   try {
-    if (MODE.includes("story")) console.log("Story publiée :", await publishOne(c.story, { media_type: "STORIES" }));
+    if (MODE.includes("story")) {
+      const tags = storyTags(c.liste || []);
+      try { console.log("Story publiée :", await publishOne(c.story, { media_type: "STORIES", ...(tags ? { user_tags: tags } : {}) }), tags ? `(${JSON.parse(tags).length} tags)` : ""); }
+      catch (e) { if (!tags) throw e; console.log("Tags refusés (" + e.message + "), story publiée sans tags :", await publishOne(c.story, { media_type: "STORIES" })); }
+    }
     if (MODE.includes("post")) console.log("Post publié :", await publishOne(c.post, { caption }));
     state.done[c.id] = new Date().toISOString();
   } catch (e) { fail++; console.error(`Échec pour ${c.nom} : ${e.message}`); }

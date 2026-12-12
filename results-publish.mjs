@@ -1,6 +1,7 @@
 // Publie les résultats listés dans out/res-latest.json : carrousel + story.
 import fs from "node:fs";
 import { captionResults } from "./lib/caption-results.mjs";
+import { storyTags } from "./lib/tags.mjs";
 const TOKEN = (process.env.IG_TOKEN || "").trim(), USER = (process.env.IG_USER_ID || "me").trim();
 const BASE = (process.env.IMG_BASE || "").replace(/\/$/, "");
 const API = TOKEN.startsWith("IG") ? "https://graph.instagram.com/v21.0" : "https://graph.facebook.com/v25.0";
@@ -36,7 +37,11 @@ for (const c of list) {
   const k = "res-" + c.id; if (state.done[k] && !process.env.FORCE) { console.log("Déjà publié :", c.nom); continue; }
   try {
     if (MODE.includes("post")) console.log("Post publié :", await single(c.post, { caption: captionResults(c) }));
-    if (MODE.includes("story")) console.log("Story publiée :", await single(c.story, { media_type: "STORIES" }));
+    if (MODE.includes("story")) {
+      const tags = storyTags([...c.podiums.flatMap(p => p.relay ? p.names : [p.n]), ...c.records.map(r => r.n), ...c.mpp.map(m => m.n)]);
+      try { console.log("Story publiée :", await single(c.story, { media_type: "STORIES", ...(tags ? { user_tags: tags } : {}) })); }
+      catch (e) { if (!tags) throw e; console.log("Tags refusés (" + e.message + "), story publiée sans tags :", await single(c.story, { media_type: "STORIES" })); }
+    }
     state.done[k] = new Date().toISOString();
   } catch (e) { fail++; console.error(`Échec pour ${c.nom} : ${e.message}`); }
 }
