@@ -2,9 +2,9 @@ name: Story compétition du week-end
 
 on:
   schedule:
-    # Jeudi, vendredi, samedi à 10h, 14h, 18h, 21h (heure de Paris en hiver = UTC+1 ; en été tout passe 1h plus tard).
+    # Jeudi, vendredi, samedi à 10h, 14h, 18h, 22h (heure de Paris en hiver = UTC+1 ; en été tout passe 1h plus tard).
     # Une compétition déjà publiée n'est jamais republiée ; les passages suivants rattrapent les start lists en retard.
-    - cron: "0 9,13,17,20 * * 4,5,6"
+    - cron: "0 9,13,17,21 * * 4,5,6"
   workflow_dispatch:
     inputs:
       publier:
