@@ -26,11 +26,13 @@ for (const c of list) {
   const a = articleResults(c);
   const text = `Bonjour,\n\nVoici le compte-rendu de la compétition qui s'est déroulée ce week-end :\n\n${a.titre}\n\n${a.texte}\n\nBien cordialement,\nVincent Mélois\nEntraîneur principal – Lorient Natation`;
   const html = text.split("\n\n").map((p, i) => p === a.titre ? `<p><b>${esc(p)}</b></p>` : `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
-  const mail = new MailComposer({ from: USER, to: TO.join(", "), subject: `${TEST ? "TEST – " : ""}Article : ${c.nom}`, text, html });   // pas de pièce jointe : Vincent ajoute la photo d'équipe
-  const raw = await mail.compile().build();
-  await client.append(drafts, raw, ["\\Draft"]);
+  // Un brouillon par journaliste
+  for (const to of TO) {
+    const mail = new MailComposer({ from: USER, to, subject: `${TEST ? "TEST – " : ""}Article : ${c.nom}`, text, html });   // pas de pièce jointe : Vincent ajoute la photo d'équipe
+    await client.append(drafts, await mail.compile().build(), ["\\Draft"]);
+    console.log(`Brouillon créé pour ${to} : « Article : ${c.nom} »`);
+  }
   if (!TEST) state.done["press-" + c.id] = new Date().toISOString();
-  console.log(`Brouillon créé dans ${drafts} : « Article : ${c.nom} »`);
 }
 await client.logout();
 if (!TEST) fs.writeFileSync(STATE, JSON.stringify(state, null, 2));
