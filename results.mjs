@@ -88,7 +88,7 @@ if (DEMO) {
       const p = await parser.evaluate(r => LFFN.parseStart(r), await get(LFFN + "startlist.php?" + q));
       if (!p.e.length) continue;
       const rawRes = await get(LFFN + "resultats.php?" + q);
-      if (TEST) fs.writeFileSync(path.join(OUT, `res-raw-${c.id}.html`), rawRes);
+      if (TEST) { const txt = rawRes.replace(/<head[\s\S]*?<\/head>/i, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " "); const i = Math.max(0, txt.indexOf(p.s[0].n.split(" (")[0].split(" ")[0]) - 300); log("EXTRAIT", c.id, rawRes.length, txt.slice(i, i + 1500)); }
       const R = await parser.evaluate(([r, n]) => LFFN.parseResults(r, n), [rawRes, p.s.map(s => s.n)]);
       const r = analyse(p, R, c);
       const pct = r.total ? r.done / r.total : 0;
