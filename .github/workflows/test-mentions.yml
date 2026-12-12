@@ -1,0 +1,17 @@
+name: Test mentions nageurs
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifier la liste (sans l'afficher)
+        env:
+          NAGEURS_INSTAGRAM: ${{ secrets.NAGEURS_INSTAGRAM }}
+        run: node check-tags.mjs
