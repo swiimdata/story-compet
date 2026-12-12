@@ -40,7 +40,7 @@ for (const c of list) {
     if (MODE.includes("post")) console.log("Post publié :", await single(c.post, { caption: captionResults(c) }));
     if (MODE.includes("story")) {
       const tags = storyTags([...c.podiums.flatMap(p => p.relay ? p.names : [p.n]), ...c.records.map(r => r.n), ...c.mpp.map(m => m.n)]);
-      try { console.log("Story publiée :", await single(c.story, { media_type: "STORIES", ...(tags ? { user_tags: tags } : {}) })); }
+      try { console.log("Story publiée :", await single(c.story, { media_type: "STORIES", ...(tags ? { user_tags: tags } : {}) }), tags ? `avec ${JSON.parse(tags).length} mention(s) : ${JSON.parse(tags).map(t => "@" + t.username).join(" ")}` : "sans mention (aucun compte connu)"); }
       catch (e) { if (!tags) throw e; console.log("Tags refusés (" + e.message + "), story publiée sans tags :", await single(c.story, { media_type: "STORIES" })); }
     }
     state.done[k] = new Date().toISOString();
