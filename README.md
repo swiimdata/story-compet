@@ -1,6 +1,6 @@
 # Story compétition du week-end — Lorient Natation
 
-Chaque vendredi (10h, 14h, 18h) et samedi (8h), le robot :
+Chaque jeudi, vendredi et samedi à 10h, 14h, 18h et 21h, le robot :
 1. lit la liste des compétitions sur LiveFFN (même code que Suivi compét) ;
 2. garde celles du week-end où le club 2323 a des nageurs **placés** dans la start list (série/couloir) — sinon il attend le passage suivant ;
 3. génère une **story** (1080×1920) et un **post** carré (1080×1080) aux couleurs du club, dans `out/` ;
