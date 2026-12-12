@@ -88,6 +88,7 @@ if (DEMO) {
   const liste = await parser.evaluate(raw => LFFN.parseListe(raw), await get(LFFN + "liste_live.php"));
   const cands = liste.filter(c => c.d2 && (TEST ? key(c.d1) <= today : key(c.d2) <= today) && key(c.d2) >= from && (!state.done["res-" + c.id] || (process.env.FORCE_IDS || "").split(",").includes(c.id)));
   log(`${cands.length} compétitions terminées ou du jour à vérifier`);
+  const all = [];
   for (const c of cands) {
     try {
       const q = `competition=${c.id}&langue=fra&go=detail&action=structure&structure=${CLUB}`;
@@ -101,9 +102,21 @@ if (DEMO) {
       // Terminé = tous les résultats individuels du club sont en ligne (ou compét finie depuis la veille avec 80 % des résultats)
       const complete = TEST || pct >= 1 || (key(c.d2) <= yest && pct >= .8);
       log(`${complete ? "✔" : "…"} ${c.id} ${c.ti} : ${r.done}/${r.total} résultats, ${r.podiums.length} podiums, ${r.mpp.length} MPP, ${r.records.length} records club`);
-      if (complete && r.done) ready.push({ c: { ...c, po: c.po || p.po }, r });
+      all.push({ c: { ...c, po: c.po || p.po }, r, complete: complete && r.done > 0 });
     } catch (e) { log(`✖ ${c.id} ${e.message}`); }
   }
+  // Compétitions « satellites » (remplaçants, catégorie C0…) fusionnées avec la compétition principale du même jour et du même lieu
+  const SAT = /rempla[çc]ant|cat[ée]gorie\s*c0/i;
+  for (const x of all.filter(x => SAT.test(x.c.ti))) {
+    const main = all.find(m => m !== x && !SAT.test(m.c.ti) && m.c.city === x.c.city && key(m.c.d1) <= key(x.c.d2) && key(x.c.d1) <= key(m.c.d2));
+    if (!main) continue;
+    const a = main.r, b = x.r;
+    a.podiums.push(...b.podiums); a.mpp.push(...b.mpp); a.records.push(...b.records);
+    a.noms = [...new Set([...(a.noms || []), ...(b.noms || [])])]; a.swimmers = a.noms.length; a.races += b.races;
+    main.c.merged = [...(main.c.merged || []), x.c.id]; x.mergedInto = main.c.id;
+    log(`↳ ${x.c.ti} fusionnée dans ${main.c.ti} (+${b.noms.length} nageurs)`);
+  }
+  for (const x of all) if (x.complete && !x.mergedInto) ready.push({ c: x.c, r: x.r });
 }
 
 const list = [];
@@ -113,7 +126,7 @@ for (const { c, r } of ready) {
   const story = path.join(OUT, `res-${c.id}-story.jpg`);
   await shoot(browser, storyHtml(c, r), story, 1080, 1920);
   log(`Images : post + story pour ${c.ti}`);
-  list.push({ id: c.id, nom: c.ti, ville: c.city, du: c.d1, au: c.d2, ...r, post, story });
+  list.push({ id: c.id, merged: c.merged || [], nom: c.ti, ville: c.city, du: c.d1, au: c.d2, ...r, post, story });
 }
 await browser.close();
 fs.writeFileSync(path.join(OUT, "res-latest.json"), JSON.stringify(list, null, 2));

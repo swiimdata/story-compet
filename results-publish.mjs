@@ -1,7 +1,7 @@
 // Publie les résultats listés dans out/res-latest.json : carrousel + story.
 import fs from "node:fs";
 import { captionResults } from "./lib/caption-results.mjs";
-import { storyTags } from "./lib/tags.mjs";
+import { storyTags, goodTags } from "./lib/tags.mjs";
 import { fbEnabled, fbPhoto } from "./lib/fb.mjs";
 const TOKEN = (process.env.IG_TOKEN || "").trim(), USER = (process.env.IG_USER_ID || "me").trim();
 const BASE = (process.env.IMG_BASE || "").replace(/\/$/, "");
@@ -41,9 +41,15 @@ for (const c of list) {
     if (MODE.includes("story")) {
       const tags = storyTags([...c.podiums.flatMap(p => p.relay ? p.names : [p.n]), ...c.records.map(r => r.n), ...c.mpp.map(m => m.n)]);
       try { console.log("Story publiée :", await single(c.story, { media_type: "STORIES", ...(tags ? { user_tags: tags } : {}) }), tags ? `avec ${JSON.parse(tags).length} mention(s) : ${JSON.parse(tags).map(t => "@" + t.username).join(" ")}` : "sans mention (aucun compte connu)"); }
-      catch (e) { if (!tags) throw e; console.log("Tags refusés (" + e.message + "), story publiée sans tags :", await single(c.story, { media_type: "STORIES" })); }
+      catch (e) {
+        if (!tags) throw e;
+        console.log("Tags refusés (" + e.message + "), vérification un par un…");
+        const ok = await goodTags(tags, tg => call(`/${USER}/media`, { image_url: url(c.story), media_type: "STORIES", user_tags: tg }));
+        console.log("Story publiée :", await single(c.story, { media_type: "STORIES", ...(ok ? { user_tags: ok } : {}) }), ok ? `avec ${JSON.parse(ok).length} mention(s) : ${JSON.parse(ok).map(t => "@" + t.username).join(" ")}` : "sans mention");
+      }
     }
     state.done[k] = new Date().toISOString();
+    for (const m of c.merged || []) state.done["res-" + m] = state.done[k];
     if (fbEnabled() && (MODE.includes("post") || MODE.includes("fb")) && (!state.done["fb-" + k] || (process.env.FORCE_IDS || "").split(",").includes(c.id))) {
       try { console.log("Facebook publié :", await fbPhoto(`${BASE}/${c.post}`, captionResults(c))); state.done["fb-" + k] = new Date().toISOString(); }
       catch (e) { console.error(e.message); }

@@ -2,7 +2,7 @@
 // Variables (secrets GitHub) : IG_TOKEN (clé d'accès Instagram), IG_USER_ID (facultatif, sinon "me")
 // Les images doivent être accessibles publiquement : IMG_BASE = adresse publique du dossier du dépôt.
 import fs from "node:fs";
-import { storyTags } from "./lib/tags.mjs";
+import { storyTags, goodTags } from "./lib/tags.mjs";
 import { fbEnabled, fbPhoto } from "./lib/fb.mjs";
 
 const TOKEN = (process.env.IG_TOKEN || "").trim(), USER = (process.env.IG_USER_ID || "me").trim();
@@ -48,10 +48,16 @@ for (const c of list) {
     if (MODE.includes("story")) {
       const tags = storyTags(c.liste || []);
       try { console.log("Story publiée :", await publishOne(c.story, { media_type: "STORIES", ...(tags ? { user_tags: tags } : {}) }), tags ? `(${JSON.parse(tags).length} tags)` : ""); }
-      catch (e) { if (!tags) throw e; console.log("Tags refusés (" + e.message + "), story publiée sans tags :", await publishOne(c.story, { media_type: "STORIES" })); }
+      catch (e) {
+        if (!tags) throw e;
+        console.log("Tags refusés (" + e.message + "), vérification un par un…");
+        const ok = await goodTags(tags, tg => call(`/${USER}/media`, { image_url: `${BASE}/${c.story}?v=${Date.now()}`, media_type: "STORIES", user_tags: tg }));
+        console.log("Story publiée :", await publishOne(c.story, { media_type: "STORIES", ...(ok ? { user_tags: ok } : {}) }), ok ? `(${JSON.parse(ok).length} tags)` : "sans tags");
+      }
     }
     if (MODE.includes("post")) console.log("Post publié :", await publishOne(c.post, { caption }));
     state.done[c.id] = new Date().toISOString();
+    for (const m of c.merged || []) state.done[m] = state.done[c.id];
     if (fbEnabled() && MODE.includes("post") && !state.done["fb-" + c.id]) {
       try { console.log("Facebook publié :", await fbPhoto(`${BASE}/${c.post}`, caption)); state.done["fb-" + c.id] = new Date().toISOString(); }
       catch (e) { console.error(e.message); }

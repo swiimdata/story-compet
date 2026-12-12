@@ -67,6 +67,17 @@ if (DEMO) {
   }));
 }
 
+// Compétitions « satellites » (remplaçants, catégorie C0…) fusionnées avec la compétition principale du même jour et du même lieu
+{
+  const SAT = /rempla[çc]ant|cat[ée]gorie\s*c0/i;
+  for (const x of found.filter(x => SAT.test(x.ti))) {
+    const main = found.find(m => m !== x && !SAT.test(m.ti) && m.city === x.city && key(m.d1) <= key(x.d2) && key(x.d1) <= key(m.d2));
+    if (!main) continue;
+    main.swimmers = [...new Set([...main.swimmers, ...x.swimmers])]; main.merged = [...(main.merged || []), x.id]; x.drop = true;
+    log(`↳ ${x.ti} fusionnée dans ${main.ti}`);
+  }
+  found = found.filter(x => !x.drop);
+}
 if (!found.length) log("Aucune compétition avec des nageurs du club (start list peut-être pas encore en ligne).");
 const results = [];
 for (const c of found.sort((a, b) => key(a.d1).localeCompare(key(b.d1)))) {
@@ -79,6 +90,6 @@ for (const c of found.sort((a, b) => key(a.d1).localeCompare(key(b.d1)))) {
 await browser.close();
 
 fs.writeFileSync(path.join(OUT, "latest.json"), JSON.stringify(results.map(r => ({
-  id: r.c.id, nom: r.c.ti, ville: r.c.city, du: r.c.d1, au: r.c.d2, nageurs: r.c.swimmers.length, liste: r.c.swimmers, po: r.c.po, story: r.story, post: r.post,
+  id: r.c.id, merged: r.c.merged || [], nom: r.c.ti, ville: r.c.city, du: r.c.d1, au: r.c.d2, nageurs: r.c.swimmers.length, liste: r.c.swimmers, po: r.c.po, story: r.story, post: r.post,
 })), null, 2));
 
