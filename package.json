@@ -1,0 +1,20 @@
+{
+  "name": "story-compet",
+  "version": "1.0.0",
+  "description": "",
+  "main": "run.mjs",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "demo": "node run.mjs --demo",
+    "start": "node run.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/sora": "^5.3.1",
+    "@fontsource/unbounded": "^5.3.1",
+    "playwright": "^1.63.0"
+  }
+}

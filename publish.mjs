@@ -1,0 +1,49 @@
+// Publie sur Instagram les visuels listés dans out/latest.json (story + post).
+// Variables (secrets GitHub) : IG_TOKEN (clé d'accès Instagram), IG_USER_ID (facultatif, sinon "me")
+// Les images doivent être accessibles publiquement : IMG_BASE = adresse publique du dossier du dépôt.
+import fs from "node:fs";
+
+const TOKEN = process.env.IG_TOKEN, USER = process.env.IG_USER_ID || "me";
+const BASE = (process.env.IMG_BASE || "").replace(/\/$/, "");
+const API = "https://graph.instagram.com/v21.0";
+const STATE = "out/state.json";
+const MODE = process.env.MODE || "story+post"; // "story", "post" ou "story+post"
+if (!TOKEN || !BASE) { console.error("IG_TOKEN ou IMG_BASE manquant : rien n'est publié."); process.exit(1); }
+
+const state = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, "utf8")) : { done: {} };
+const list = JSON.parse(fs.readFileSync("out/latest.json", "utf8"));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function call(pathname, params, method = "POST") {
+  const u = new URL(API + pathname);
+  const body = new URLSearchParams({ ...params, access_token: TOKEN });
+  const r = method === "GET" ? await fetch(u + "?" + body) : await fetch(u, { method, body });
+  const j = await r.json();
+  if (j.error) throw new Error(`${pathname} : ${j.error.message}`);
+  return j;
+}
+
+async function publishOne(file, extra) {
+  const image_url = `${BASE}/${file}?v=${Date.now()}`;
+  const { id } = await call(`/${USER}/media`, { image_url, ...extra });
+  for (let k = 0; k < 20; k++) {                       // attendre qu'Instagram ait récupéré l'image
+    const s = await call(`/${id}`, { fields: "status_code" }, "GET");
+    if (s.status_code === "FINISHED") break;
+    if (s.status_code === "ERROR") throw new Error("Instagram n'a pas pu lire l'image " + image_url);
+    await sleep(3000);
+  }
+  return (await call(`/${USER}/media_publish`, { creation_id: id })).id;
+}
+
+let fail = 0;
+for (const c of list) {
+  if (state.done[c.id] && !process.env.FORCE) { console.log(`Déjà publié : ${c.nom}`); continue; }
+  const caption = `🏊 Ce week-end : ${c.nom} (${c.ville})\n${c.nageurs} nageur${c.nageurs > 1 ? "s" : ""} de Lorient Natation engagé${c.nageurs > 1 ? "s" : ""} 💪\n\nGO LORIENT GO 🟣⚪\n#lorientnatation #natation #bretagne`;
+  try {
+    if (MODE.includes("story")) console.log("Story publiée :", await publishOne(c.story, { media_type: "STORIES" }));
+    if (MODE.includes("post")) console.log("Post publié :", await publishOne(c.post, { caption }));
+    state.done[c.id] = new Date().toISOString();
+  } catch (e) { fail++; console.error(`Échec pour ${c.nom} : ${e.message}`); }
+}
+fs.writeFileSync(STATE, JSON.stringify(state, null, 2));
+process.exit(fail ? 1 : 0);
