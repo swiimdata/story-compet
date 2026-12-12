@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import { captionResults } from "./lib/caption-results.mjs";
 import { storyTags } from "./lib/tags.mjs";
+import { fbEnabled, fbPhoto } from "./lib/fb.mjs";
 const TOKEN = (process.env.IG_TOKEN || "").trim(), USER = (process.env.IG_USER_ID || "me").trim();
 const BASE = (process.env.IMG_BASE || "").replace(/\/$/, "");
 const API = TOKEN.startsWith("IG") ? "https://graph.instagram.com/v21.0" : "https://graph.facebook.com/v25.0";
@@ -43,6 +44,10 @@ for (const c of list) {
       catch (e) { if (!tags) throw e; console.log("Tags refusés (" + e.message + "), story publiée sans tags :", await single(c.story, { media_type: "STORIES" })); }
     }
     state.done[k] = new Date().toISOString();
+    if (fbEnabled() && MODE.includes("post") && !state.done["fb-" + k]) {
+      try { console.log("Facebook publié :", await fbPhoto(`${BASE}/${c.post}`, captionResults(c))); state.done["fb-" + k] = new Date().toISOString(); }
+      catch (e) { console.error(e.message); }
+    }
   } catch (e) { fail++; console.error(`Échec pour ${c.nom} : ${e.message}`); }
 }
 fs.writeFileSync(STATE, JSON.stringify(state, null, 2));

@@ -3,6 +3,7 @@
 // Les images doivent être accessibles publiquement : IMG_BASE = adresse publique du dossier du dépôt.
 import fs from "node:fs";
 import { storyTags } from "./lib/tags.mjs";
+import { fbEnabled, fbPhoto } from "./lib/fb.mjs";
 
 const TOKEN = (process.env.IG_TOKEN || "").trim(), USER = (process.env.IG_USER_ID || "me").trim();
 const BASE = (process.env.IMG_BASE || "").replace(/\/$/, "");
@@ -51,6 +52,10 @@ for (const c of list) {
     }
     if (MODE.includes("post")) console.log("Post publié :", await publishOne(c.post, { caption }));
     state.done[c.id] = new Date().toISOString();
+    if (fbEnabled() && MODE.includes("post") && !state.done["fb-" + c.id]) {
+      try { console.log("Facebook publié :", await fbPhoto(`${BASE}/${c.post}`, caption)); state.done["fb-" + c.id] = new Date().toISOString(); }
+      catch (e) { console.error(e.message); }
+    }
   } catch (e) { fail++; console.error(`Échec pour ${c.nom} : ${e.message}`); }
 }
 fs.writeFileSync(STATE, JSON.stringify(state, null, 2));
