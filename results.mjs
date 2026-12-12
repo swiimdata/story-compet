@@ -59,6 +59,8 @@ export function analyse(p, R, comp) {
     (relays[id] = relays[id] || { relay: 1, ev, t, rk: +rk, names: [] }).names.push(n);
   }
   podiums.push(...Object.values(relays));
+  // Masters : classements par tranche d'âge -> pas de rubrique podiums (choix de Vincent)
+  if (/master/i.test(comp.ti || "")) podiums.length = 0;
   podiums.sort((a, b) => a.rk - b.rk || a.ev.localeCompare(b.ev));
   mpp.sort((a, b) => b.gain / sc(b.t) - a.gain / sc(a.t));
   return { podiums, mpp, records, swimmers: new Set(ind.map(e => e.i)).size, races: ind.length, done, total: ind.length };

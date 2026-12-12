@@ -28,7 +28,7 @@ concurrency: story-compet
 
 env:
   # Passer à "oui" une fois le texte validé : publication automatique aux passages programmés
-  RES_AUTO: "non"
+  RES_AUTO: "oui"
 
 jobs:
   resultats:
