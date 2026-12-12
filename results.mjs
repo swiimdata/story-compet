@@ -43,7 +43,9 @@ export function analyse(p, R, comp) {
     const [t, rk] = v.split("|");
     if (!/^\d/.test(t)) continue;
     if (/^[123]$/.test(rk)) podiums.push({ n: s.n, f: !!s.f, ev: e.ev, t, rk: +rk });
-    if (e.t !== "AT" && sc(t) < sc(e.t)) mpp.push({ n: s.n, f: !!s.f, ev: e.ev, t, gain: sc(e.t) - sc(t) });
+    // Record perso : plus rapide que le temps d'engagement, ou épreuve jamais nagée (engagé sans temps = AT)
+    if (e.t === "AT") mpp.push({ n: s.n, f: !!s.f, ev: e.ev, t, gain: null, first: true });
+    else if (sc(t) < sc(e.t)) mpp.push({ n: s.n, f: !!s.f, ev: e.ev, t, gain: sc(e.t) - sc(t) });
     const pool = comp.po || p.po, rc = pool && CLUB === "2323" ? RC[(s.f ? "F" : "M") + pool + "|" + e.ev] : null;
     if (rc) {
       const y = (s.n.match(/\((\d{4})\)/) || [])[1], a = y ? (p.yr || new Date().getFullYear()) - y : 99, st = a <= 9 ? 0 : a >= 18 ? 9 : a - 9;
@@ -62,7 +64,7 @@ export function analyse(p, R, comp) {
   // Masters : classements par tranche d'âge -> pas de rubrique podiums (choix de Vincent)
   if (/master/i.test(comp.ti || "")) podiums.length = 0;
   podiums.sort((a, b) => a.rk - b.rk || a.ev.localeCompare(b.ev));
-  mpp.sort((a, b) => b.gain / sc(b.t) - a.gain / sc(a.t));
+  mpp.sort((a, b) => (b.gain || 0) / sc(b.t) - (a.gain || 0) / sc(a.t));
   return { podiums, mpp, records, swimmers: new Set(ind.map(e => e.i)).size, races: ind.length, done, total: ind.length };
 }
 
