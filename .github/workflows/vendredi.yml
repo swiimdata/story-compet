@@ -57,6 +57,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          NAGEURS_INSTAGRAM: ${{ secrets.NAGEURS_INSTAGRAM }}
           IMG_BASE: https://raw.githubusercontent.com/${{ github.repository }}/main
           MODE: ${{ vars.MODE || 'story+post' }}
           CLUB_NOM: ${{ vars.CLUB_NOM || 'Lorient Natation' }}
