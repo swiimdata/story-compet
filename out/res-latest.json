@@ -97,9 +97,106 @@
         "ev": "50 NL",
         "t": "31.76",
         "gain": 0.0799999999999983
+      },
+      {
+        "n": "BEGHIN Clément (1987)",
+        "f": false,
+        "ev": "200 NL",
+        "t": "2:31.04",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "CALVAR Gaëtan (1995)",
+        "f": false,
+        "ev": "50 Br",
+        "t": "38.76",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "CALVAR Gaëtan (1995)",
+        "f": false,
+        "ev": "100 4N",
+        "t": "1:12.14",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "CALVEZ Alexandre (1982)",
+        "f": false,
+        "ev": "50 NL",
+        "t": "31.47",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "CALVEZ Alexandre (1982)",
+        "f": false,
+        "ev": "100 NL",
+        "t": "1:13.98",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "CONTAL Joffrey (1997)",
+        "f": false,
+        "ev": "50 Br",
+        "t": "36.09",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "DUMAS Pierre (1985)",
+        "f": false,
+        "ev": "50 Br",
+        "t": "37.56",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "LE MOING Nicolas (1983)",
+        "f": false,
+        "ev": "100 4N",
+        "t": "1:11.17",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "LEROUX Camille (1998)",
+        "f": true,
+        "ev": "100 Pap",
+        "t": "1:35.24",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "PRADO Elodie (1988)",
+        "f": true,
+        "ev": "200 4N",
+        "t": "2:48.94",
+        "gain": null,
+        "first": true
       }
     ],
     "records": [],
+    "noms": [
+      "BEGHIN Clément (1987)",
+      "CALVAR Gaëtan (1995)",
+      "CALVEZ Alexandre (1982)",
+      "CONTAL Joffrey (1997)",
+      "DEGRIGNY Bruno (1963)",
+      "DUMAS Pierre (1985)",
+      "LAFOSSE Gregory (1975)",
+      "LE MOING Nicolas (1983)",
+      "LORLEAC'H Aurelien (1979)",
+      "MAHE-FLAHAUT Kylian (1998)",
+      "MERLE Gautier (1979)",
+      "RAFFIN Philippe (1955)",
+      "BELLEGO Valérie (1973)",
+      "LEROUX Camille (1998)",
+      "PRADO Elodie (1988)"
+    ],
     "swimmers": 15,
     "races": 57,
     "done": 57,
