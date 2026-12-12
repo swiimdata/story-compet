@@ -44,17 +44,6 @@
     "post": "out/94986-post.jpg"
   },
   {
-    "id": "94989",
-    "nom": "Compétition Avenirs (Remplaçants)",
-    "ville": "LORIENT",
-    "du": "13/12/2026",
-    "au": "13/12/2026",
-    "nageurs": 2,
-    "po": "25",
-    "story": "out/94989-story.jpg",
-    "post": "out/94989-post.jpg"
-  },
-  {
     "id": "94994",
     "nom": "RENCONTRE U13",
     "ville": "LORIENT",
@@ -64,5 +53,16 @@
     "po": "25",
     "story": "out/94994-story.jpg",
     "post": "out/94994-post.jpg"
+  },
+  {
+    "id": "94989",
+    "nom": "Compétition Avenirs (Remplaçants)",
+    "ville": "LORIENT",
+    "du": "13/12/2026",
+    "au": "13/12/2026",
+    "nageurs": 2,
+    "po": "25",
+    "story": "out/94989-story.jpg",
+    "post": "out/94989-post.jpg"
   }
 ]
