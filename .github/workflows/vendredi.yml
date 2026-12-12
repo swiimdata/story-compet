@@ -2,8 +2,10 @@ name: Story compétition du week-end
 
 on:
   schedule:
-    # Vendredi 10h, 14h et 18h (heure de Paris en hiver = UTC+1). Les runs suivants ne republient pas.
+    # Vendredi 10h, 14h, 18h + samedi 8h (heure de Paris en hiver = UTC+1).
+    # Une compétition déjà publiée n'est jamais republiée ; les passages suivants rattrapent les start lists en retard.
     - cron: "0 9,13,17 * * 5"
+    - cron: "0 7 * * 6"
   workflow_dispatch:
     inputs:
       publier:
@@ -33,7 +35,6 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          CHECK_IDS: "18017131530000591,18002897319028362,18160449505460030"
         run: node check.mjs
 
       - name: Chercher les compétitions et générer les images
@@ -50,8 +51,8 @@ jobs:
           git push
 
       - name: Publier sur Instagram
-        # Publication auto seulement si la variable PUBLIER vaut "oui" (Settings > Variables), ou bouton manuel "oui"
-        if: ${{ vars.PUBLIER == 'oui' || inputs.publier == 'oui' }}
+        # Publication auto à chaque passage programmé (mettre la variable PUBLIER à "non" pour couper), ou bouton manuel "oui"
+        if: ${{ (github.event_name == 'schedule' && vars.PUBLIER != 'non') || inputs.publier == 'oui' }}
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}

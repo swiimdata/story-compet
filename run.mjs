@@ -56,7 +56,12 @@ if (DEMO) {
       try {
         const raw = await get(`${LFFN}startlist.php?competition=${c.id}&langue=fra&go=detail&action=structure&structure=${CLUB}`);
         const p = await parser.evaluate(r => LFFN.parseStart(r), raw);
-        if (p.s.length >= MIN) { found.push({ ...c, po: c.po || p.po, swimmers: [...new Set(p.s.map(s => s.n))] }); log(`✔ ${c.id} ${c.ti} : ${p.s.length} nageurs`); }
+        // Start list vraiment remplie = nageurs avec au moins une épreuve placée (série, couloir, heure)
+        const withEv = new Set(p.e.map(e => e.i));
+        const sw = [...new Set(p.s.filter((s, i) => withEv.has(i)).map(s => s.n))];
+        if (p.s.length && !sw.length) log(`… ${c.id} ${c.ti} : ${p.s.length} nageurs inscrits mais start list pas encore remplie, on réessaiera`);
+        else if (sw.length < p.s.length) log(`⚠ ${c.id} ${c.ti} : ${p.s.length - sw.length} nageur(s) sans épreuve placée, ignoré(s)`);
+        if (sw.length && sw.length >= MIN) { found.push({ ...c, po: c.po || p.po, swimmers: sw }); log(`✔ ${c.id} ${c.ti} : ${sw.length} nageurs`); }
       } catch (e) { log(`✖ ${c.id} ${e.message}`); }
     }
   }));
