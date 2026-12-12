@@ -42,13 +42,13 @@ export function analyse(p, R, comp) {
     if (!v) continue; done++;
     const [t, rk] = v.split("|");
     if (!/^\d/.test(t)) continue;
-    if (/^[123]$/.test(rk)) podiums.push({ n: s.n, ev: e.ev, t, rk: +rk });
-    if (e.t !== "AT" && sc(t) < sc(e.t)) mpp.push({ n: s.n, ev: e.ev, t, gain: sc(e.t) - sc(t) });
+    if (/^[123]$/.test(rk)) podiums.push({ n: s.n, f: !!s.f, ev: e.ev, t, rk: +rk });
+    if (e.t !== "AT" && sc(t) < sc(e.t)) mpp.push({ n: s.n, f: !!s.f, ev: e.ev, t, gain: sc(e.t) - sc(t) });
     const pool = comp.po || p.po, rc = pool && CLUB === "2323" ? RC[(s.f ? "F" : "M") + pool + "|" + e.ev] : null;
     if (rc) {
       const y = (s.n.match(/\((\d{4})\)/) || [])[1], a = y ? (p.yr || new Date().getFullYear()) - y : 99, st = a <= 9 ? 0 : a >= 18 ? 9 : a - 9;
       const hit = AGS.slice(st).filter(g => !rc[g] || sc(t) < sc(rc[g][0]));
-      if (hit.length) records.push({ n: s.n, ev: e.ev, t, cat: hit.includes("TC") ? "TC" : hit[0] });
+      if (hit.length) records.push({ n: s.n, f: !!s.f, ev: e.ev, t, cat: hit.includes("TC") ? "TC" : hit[0] });
     }
   }
   // Relais : un podium par équipe (même épreuve, même place, même temps)

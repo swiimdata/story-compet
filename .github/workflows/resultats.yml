@@ -67,6 +67,13 @@ jobs:
           sleep 20
           node results-publish.mjs
 
+      - name: Brouillon Gmail pour la presse
+        if: ${{ (github.event_name == 'schedule' && env.RES_AUTO == 'oui') || (inputs.publier == 'oui' && !inputs.essai) }}
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: node press-draft.mjs
+
       - uses: actions/upload-artifact@v4
         with:
           name: resultats
