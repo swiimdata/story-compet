@@ -22,6 +22,9 @@ on:
       fb_supprimer:
         description: "Supprimer d'abord ces publications Facebook (ids)"
         default: ""
+      mode:
+        description: "Quoi publier : story+post (défaut), story, post, story+fb…"
+        default: "story+post"
       essai:
         description: "Essai : inclure les compétitions en cours (jamais publié)"
         type: boolean
@@ -81,6 +84,7 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           IMG_BASE: https://raw.githubusercontent.com/${{ github.repository }}/main
           FORCE_IDS: ${{ inputs.refaire }}
+          MODE: ${{ inputs.mode || 'story+post' }}
         run: |
           sleep 20
           node results-publish.mjs

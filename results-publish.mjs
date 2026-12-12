@@ -44,7 +44,7 @@ for (const c of list) {
       catch (e) { if (!tags) throw e; console.log("Tags refusés (" + e.message + "), story publiée sans tags :", await single(c.story, { media_type: "STORIES" })); }
     }
     state.done[k] = new Date().toISOString();
-    if (fbEnabled() && MODE.includes("post") && (!state.done["fb-" + k] || (process.env.FORCE_IDS || "").split(",").includes(c.id))) {
+    if (fbEnabled() && (MODE.includes("post") || MODE.includes("fb")) && (!state.done["fb-" + k] || (process.env.FORCE_IDS || "").split(",").includes(c.id))) {
       try { console.log("Facebook publié :", await fbPhoto(`${BASE}/${c.post}`, captionResults(c))); state.done["fb-" + k] = new Date().toISOString(); }
       catch (e) { console.error(e.message); }
     }
