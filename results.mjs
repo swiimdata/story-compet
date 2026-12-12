@@ -9,6 +9,7 @@ import { carouselSlides, storyHtml } from "./lib/render-results.mjs";
 const CLUB = process.env.CLUB || "2323";
 const BACK = +(process.env.RES_DAYS || 4);   // compétitions terminées depuis au plus N jours
 const DEMO = process.argv.includes("--demo");
+const TEST = process.env.RES_TEST === "1";   // essai : inclut les compétitions en cours et ignore le contrôle "terminé"
 const OUT = "out", LFFN = "https://www.liveffn.com/cgi-bin/";
 const STATE = path.join(OUT, "state.json");
 const state = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, "utf8")) : { done: {} };
@@ -79,7 +80,7 @@ if (DEMO) {
 } else {
   const today = ymd(Date.now()), from = ymd(Date.now() - BACK * 864e5), yest = ymd(Date.now() - 864e5);
   const liste = await parser.evaluate(raw => LFFN.parseListe(raw), await get(LFFN + "liste_live.php"));
-  const cands = liste.filter(c => c.d2 && key(c.d2) <= today && key(c.d2) >= from && !state.done["res-" + c.id]);
+  const cands = liste.filter(c => c.d2 && (TEST ? key(c.d1) <= today : key(c.d2) <= today) && key(c.d2) >= from && !state.done["res-" + c.id]);
   log(`${cands.length} compétitions terminées ou du jour à vérifier`);
   for (const c of cands) {
     try {
@@ -90,7 +91,7 @@ if (DEMO) {
       const r = analyse(p, R, c);
       const pct = r.total ? r.done / r.total : 0;
       // Terminé = tous les résultats individuels du club sont en ligne (ou compét finie depuis la veille avec 80 % des résultats)
-      const complete = pct >= 1 || (key(c.d2) <= yest && pct >= .8);
+      const complete = TEST || pct >= 1 || (key(c.d2) <= yest && pct >= .8);
       log(`${complete ? "✔" : "…"} ${c.id} ${c.ti} : ${r.done}/${r.total} résultats, ${r.podiums.length} podiums, ${r.mpp.length} MPP, ${r.records.length} records club`);
       if (complete && r.done) ready.push({ c: { ...c, po: c.po || p.po }, r });
     } catch (e) { log(`✖ ${c.id} ${e.message}`); }

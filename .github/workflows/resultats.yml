@@ -15,6 +15,10 @@ on:
       jours:
         description: "Chercher les compétitions terminées depuis N jours"
         default: "4"
+      essai:
+        description: "Essai : inclure les compétitions en cours (jamais publié)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -39,9 +43,11 @@ jobs:
       - name: Lire les résultats et générer les visuels
         env:
           RES_DAYS: ${{ inputs.jours || '4' }}
+          RES_TEST: ${{ inputs.essai && '1' || '0' }}
         run: node results.mjs
 
       - name: Mettre les images en ligne
+        if: ${{ !inputs.essai }}
         run: |
           git config user.name "robot-story"
           git config user.email "robot-story@users.noreply.github.com"
@@ -50,7 +56,7 @@ jobs:
           git pull --rebase -q && git push
 
       - name: Publier sur Instagram
-        if: ${{ (github.event_name == 'schedule' && env.RES_AUTO == 'oui' && vars.PUBLIER != 'non') || inputs.publier == 'oui' }}
+        if: ${{ (github.event_name == 'schedule' && env.RES_AUTO == 'oui' && vars.PUBLIER != 'non') || (inputs.publier == 'oui' && !inputs.essai) }}
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -59,8 +65,13 @@ jobs:
           sleep 20
           node results-publish.mjs
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resultats
+          path: out/res-*
+
       - name: Enregistrer ce qui a été publié
-        if: always()
+        if: ${{ always() && !inputs.essai }}
         run: |
           git add out
           git diff --cached --quiet || (git commit -m "Résultats publiés le $(date +%F)" && git pull --rebase -q && git push)
