@@ -72,7 +72,7 @@ const results = [];
 for (const c of found.sort((a, b) => key(a.d1).localeCompare(key(b.d1)))) {
   const story = path.join(OUT, `${c.id}-story.jpg`), post = path.join(OUT, `${c.id}-post.jpg`);
   await shoot(browser, storyHtml(c, c.swimmers), story, 1080, 1920);
-  await shoot(browser, postHtml(c, c.swimmers), post, 1080, 1080);
+  await shoot(browser, postHtml(c, c.swimmers), post, 1080, 1350);
   log(`Images : ${story}, ${post}`);
   results.push({ c, story, post });
 }

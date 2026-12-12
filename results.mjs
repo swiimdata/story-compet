@@ -104,7 +104,7 @@ if (DEMO) {
 const list = [];
 for (const { c, r } of ready) {
   const post = path.join(OUT, `res-${c.id}-post.jpg`);
-  await shoot(browser, postHtml(c, r), post, 1080, 1080);
+  await shoot(browser, postHtml(c, r), post, 1080, 1350);
   const story = path.join(OUT, `res-${c.id}-story.jpg`);
   await shoot(browser, storyHtml(c, r), story, 1080, 1920);
   log(`Images : post + story pour ${c.ti}`);
