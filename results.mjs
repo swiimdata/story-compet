@@ -18,6 +18,8 @@ const RC = JSON.parse(fs.readFileSync("lib/records-club.json", "utf8"));
 const AGS = ["9", "10", "11", "12", "13", "14", "15", "16", "17", "TC"];
 const sc = t => t.split(":").reduce((a, x) => a * 60 + +x, 0);
 const key = d => d ? d.split("/").reverse().join("") : "";
+const words = t => new Set(t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(w => w.length > 2 && !/^(rempla|categ|open|competition|des|les|du)/.test(w)));
+const closest = (sat, mains) => { const w = words(sat); let best = null, sc = 0; for (const m of mains) { const n = [...words(m.ti || m.c.ti)].filter(x => w.has(x)).length; if (n > sc) { sc = n; best = m; } } return best || (mains.length === 1 ? mains[0] : null); };
 const ymd = t => new Date(t).toISOString().slice(0, 10).replace(/-/g, "");
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -108,7 +110,7 @@ if (DEMO) {
   // Compétitions « satellites » (remplaçants, catégorie C0…) fusionnées avec la compétition principale du même jour et du même lieu
   const SAT = /rempla[çc]ant|cat[ée]gorie\s*c0/i;
   for (const x of all.filter(x => SAT.test(x.c.ti))) {
-    const main = all.find(m => m !== x && !SAT.test(m.c.ti) && m.c.city === x.c.city && key(m.c.d1) <= key(x.c.d2) && key(x.c.d1) <= key(m.c.d2));
+    const main = closest(x.c.ti, all.filter(m => m !== x && !SAT.test(m.c.ti) && m.c.city === x.c.city && key(m.c.d1) <= key(x.c.d2) && key(x.c.d1) <= key(m.c.d2)));
     if (!main) continue;
     const a = main.r, b = x.r;
     a.podiums.push(...b.podiums); a.mpp.push(...b.mpp); a.records.push(...b.records);

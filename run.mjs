@@ -30,6 +30,8 @@ async function get(url) {
   }
 }
 const key = d => d ? d.split("/").reverse().join("") : "";
+const words = t => new Set(t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(w => w.length > 2 && !/^(rempla|categ|open|competition|des|les|du)/.test(w)));
+const closest = (sat, mains) => { const w = words(sat); let best = null, sc = 0; for (const m of mains) { const n = [...words(m.ti || m.c.ti)].filter(x => w.has(x)).length; if (n > sc) { sc = n; best = m; } } return best || (mains.length === 1 ? mains[0] : null); };
 const ymd = t => new Date(t).toISOString().slice(0, 10).replace(/-/g, "");
 
 const browser = await chromium.launch();
@@ -71,7 +73,7 @@ if (DEMO) {
 {
   const SAT = /rempla[çc]ant|cat[ée]gorie\s*c0/i;
   for (const x of found.filter(x => SAT.test(x.ti))) {
-    const main = found.find(m => m !== x && !SAT.test(m.ti) && m.city === x.city && key(m.d1) <= key(x.d2) && key(x.d1) <= key(m.d2));
+    const main = closest(x.ti, found.filter(m => m !== x && !SAT.test(m.ti) && m.city === x.city && key(m.d1) <= key(x.d2) && key(x.d1) <= key(m.d2)));
     if (!main) continue;
     main.swimmers = [...new Set([...main.swimmers, ...x.swimmers])]; main.merged = [...(main.merged || []), x.id]; x.drop = true;
     log(`↳ ${x.ti} fusionnée dans ${main.ti}`);
