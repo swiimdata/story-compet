@@ -33,6 +33,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          CHECK_IDS: "18017131530000591,18002897319028362,18160449505460030"
         run: node check.mjs
 
       - name: Chercher les compétitions et générer les images
