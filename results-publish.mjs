@@ -35,7 +35,7 @@ async function carousel(files, caption) {
 }
 let fail = 0;
 for (const c of list) {
-  const k = "res-" + c.id; if (state.done[k] && !process.env.FORCE) { console.log("Déjà publié :", c.nom); continue; }
+  const k = "res-" + c.id; if (state.done[k] && !(process.env.FORCE_IDS || "").split(",").includes(c.id)) { console.log("Déjà publié :", c.nom); continue; }
   try {
     if (MODE.includes("post")) console.log("Post publié :", await single(c.post, { caption: captionResults(c) }));
     if (MODE.includes("story")) {
@@ -44,7 +44,7 @@ for (const c of list) {
       catch (e) { if (!tags) throw e; console.log("Tags refusés (" + e.message + "), story publiée sans tags :", await single(c.story, { media_type: "STORIES" })); }
     }
     state.done[k] = new Date().toISOString();
-    if (fbEnabled() && MODE.includes("post") && !state.done["fb-" + k]) {
+    if (fbEnabled() && MODE.includes("post") && (!state.done["fb-" + k] || (process.env.FORCE_IDS || "").split(",").includes(c.id))) {
       try { console.log("Facebook publié :", await fbPhoto(`${BASE}/${c.post}`, captionResults(c))); state.done["fb-" + k] = new Date().toISOString(); }
       catch (e) { console.error(e.message); }
     }

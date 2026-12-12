@@ -85,7 +85,7 @@ if (DEMO) {
 } else {
   const today = ymd(Date.now()), from = ymd(Date.now() - BACK * 864e5), yest = ymd(Date.now() - 864e5);
   const liste = await parser.evaluate(raw => LFFN.parseListe(raw), await get(LFFN + "liste_live.php"));
-  const cands = liste.filter(c => c.d2 && (TEST ? key(c.d1) <= today : key(c.d2) <= today) && key(c.d2) >= from && !state.done["res-" + c.id]);
+  const cands = liste.filter(c => c.d2 && (TEST ? key(c.d1) <= today : key(c.d2) <= today) && key(c.d2) >= from && (!state.done["res-" + c.id] || (process.env.FORCE_IDS || "").split(",").includes(c.id)));
   log(`${cands.length} compétitions terminées ou du jour à vérifier`);
   for (const c of cands) {
     try {

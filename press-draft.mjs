@@ -14,7 +14,7 @@ if (!USER || !PASS) { console.log("GMAIL_USER ou GMAIL_APP_PASSWORD manquant : p
 const state = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, "utf8")) : { done: {} };
 const list = TEST ? [{ id: "test", nom: "TEST Meeting fictif", ville: "LORIENT", du: "13/12/2026", au: "13/12/2026", swimmers: 3, races: 6,
   podiums: [{ n: "MARTIN Lucas (2012)", ev: "100 NL", t: "1:02.10", rk: 1 }], records: [], mpp: [{ n: "MARTIN Lucas (2012)", ev: "100 NL", t: "1:02.10", gain: 0.8 }] }]
-  : JSON.parse(fs.readFileSync("out/res-latest.json", "utf8")).filter(c => !state.done["press-" + c.id] || process.env.FORCE);
+  : JSON.parse(fs.readFileSync("out/res-latest.json", "utf8")).filter(c => !state.done["press-" + c.id] || (process.env.FORCE_IDS || "").split(",").includes(c.id));
 if (!list.length) { console.log("Aucun nouveau compte-rendu à préparer."); process.exit(0); }
 
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");

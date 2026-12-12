@@ -16,6 +16,12 @@ on:
       jours:
         description: "Chercher les compétitions terminées depuis N jours"
         default: "4"
+      refaire:
+        description: "Republier ces compétitions (ids LiveFFN séparés par des virgules)"
+        default: ""
+      fb_supprimer:
+        description: "Supprimer d'abord ces publications Facebook (ids)"
+        default: ""
       essai:
         description: "Essai : inclure les compétitions en cours (jamais publié)"
         type: boolean
@@ -41,8 +47,17 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
 
+      - name: Supprimer d'anciennes publications Facebook
+        if: ${{ inputs.fb_supprimer != '' && inputs.publier == 'oui' }}
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_DELETE: ${{ inputs.fb_supprimer }}
+        run: node fb-delete.mjs
+
       - name: Lire les résultats et générer les visuels
         env:
+          FORCE_IDS: ${{ inputs.refaire }}
           RES_DAYS: ${{ inputs.jours || '4' }}
           RES_TEST: ${{ inputs.essai && '1' || '0' }}
         run: node results.mjs
@@ -65,6 +80,7 @@ jobs:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           IMG_BASE: https://raw.githubusercontent.com/${{ github.repository }}/main
+          FORCE_IDS: ${{ inputs.refaire }}
         run: |
           sleep 20
           node results-publish.mjs
@@ -74,6 +90,7 @@ jobs:
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          FORCE_IDS: ${{ inputs.refaire }}
         run: node press-draft.mjs
 
       - uses: actions/upload-artifact@v4
