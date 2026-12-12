@@ -2,7 +2,8 @@ name: Résultats fin de compétition
 
 on:
   schedule:
-    # Dimanche 20h (heure de Paris en hiver = UTC+1) + rattrapage lundi 10h pour une compét pas encore complète
+    # Samedi 23h (compéts finies le samedi), dimanche 20h, rattrapage lundi 10h (heure de Paris en hiver = UTC+1)
+    - cron: "0 22 * * 6"
     - cron: "0 19 * * 0"
     - cron: "0 9 * * 1"
   workflow_dispatch:
