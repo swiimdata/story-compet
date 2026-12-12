@@ -29,6 +29,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
 
       - name: Chercher les compétitions et générer les images
+        env:
+          MIN_NAGEURS: ${{ vars.MIN_NAGEURS || 1 }}
         run: node run.mjs
 
       - name: Mettre les images en ligne (dossier out/ du dépôt)

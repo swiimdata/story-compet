@@ -8,7 +8,8 @@ import { chromium } from "playwright";
 import { storyHtml, postHtml, shoot } from "./lib/render.mjs";
 
 const CLUB = process.env.CLUB || "2323";
-const DAYS = +(process.env.DAYS || 3);          // fenêtre : aujourd'hui + 3 jours
+const DAYS = +(process.env.DAYS || 3);
+const MIN = +(process.env.MIN_NAGEURS || 1);    // ignorer les compétitions avec moins de N nageurs du club          // fenêtre : aujourd'hui + 3 jours
 const DEMO = process.argv.includes("--demo");
 const OUT = "out";
 const LFFN = "https://www.liveffn.com/cgi-bin/";
@@ -55,7 +56,7 @@ if (DEMO) {
       try {
         const raw = await get(`${LFFN}startlist.php?competition=${c.id}&langue=fra&go=detail&action=structure&structure=${CLUB}`);
         const p = await parser.evaluate(r => LFFN.parseStart(r), raw);
-        if (p.s.length) { found.push({ ...c, po: c.po || p.po, swimmers: [...new Set(p.s.map(s => s.n))] }); log(`✔ ${c.id} ${c.ti} : ${p.s.length} nageurs`); }
+        if (p.s.length >= MIN) { found.push({ ...c, po: c.po || p.po, swimmers: [...new Set(p.s.map(s => s.n))] }); log(`✔ ${c.id} ${c.ti} : ${p.s.length} nageurs`); }
       } catch (e) { log(`✖ ${c.id} ${e.message}`); }
     }
   }));
