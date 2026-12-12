@@ -1,0 +1,68 @@
+[
+  {
+    "id": "demo",
+    "nom": "4ème Meeting des 3 Rivières",
+    "ville": "QUIMPERLÉ",
+    "du": "12/12/2026",
+    "au": "13/12/2026",
+    "podiums": [
+      {
+        "n": "LE GOFF Anne-Sophie (2011)",
+        "ev": "100 Dos",
+        "t": "1:12.45",
+        "rk": 1
+      },
+      {
+        "n": "MARTIN Lucas (2012)",
+        "ev": "200 4N",
+        "t": "2:34.10",
+        "rk": 2
+      },
+      {
+        "relay": 1,
+        "ev": "4x50 NL",
+        "t": "1:58.32",
+        "rk": 3,
+        "names": [
+          "LE GOFF Anne-Sophie (2011)",
+          "DUPONT Chloé (2013)",
+          "TANGUY Léna (2012)",
+          "GUILLOU Manon (2010)"
+        ]
+      }
+    ],
+    "mpp": [
+      {
+        "n": "KERVELLA Yann (2009)",
+        "ev": "50 NL",
+        "t": "25.87",
+        "gain": 0.64
+      },
+      {
+        "n": "LE BIHAN Maël (2010)",
+        "ev": "100 Br",
+        "t": "1:15.02",
+        "gain": 1.9
+      }
+    ],
+    "records": [
+      {
+        "n": "LE GOFF Anne-Sophie (2011)",
+        "ev": "100 Dos",
+        "t": "1:12.45",
+        "cat": "15"
+      }
+    ],
+    "swimmers": 16,
+    "races": 48,
+    "done": 48,
+    "total": 48,
+    "slides": [
+      "out/res-demo-1.jpg",
+      "out/res-demo-2.jpg",
+      "out/res-demo-3.jpg",
+      "out/res-demo-4.jpg"
+    ],
+    "story": "out/res-demo-story.jpg"
+  }
+]

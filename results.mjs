@@ -1,0 +1,112 @@
+// Fin de compétition : résultats du club sur LiveFFN -> carrousel + story (podiums, records perso, records du club).
+// Usage : node results.mjs [--demo]   -> images dans out/res-*.jpg + out/res-latest.json
+import fs from "node:fs";
+import path from "node:path";
+import { chromium } from "playwright";
+import { shoot } from "./lib/render.mjs";
+import { carouselSlides, storyHtml } from "./lib/render-results.mjs";
+
+const CLUB = process.env.CLUB || "2323";
+const BACK = +(process.env.RES_DAYS || 4);   // compétitions terminées depuis au plus N jours
+const DEMO = process.argv.includes("--demo");
+const OUT = "out", LFFN = "https://www.liveffn.com/cgi-bin/";
+const STATE = path.join(OUT, "state.json");
+const state = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, "utf8")) : { done: {} };
+const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
+const RC = JSON.parse(fs.readFileSync("lib/records-club.json", "utf8"));
+const AGS = ["9", "10", "11", "12", "13", "14", "15", "16", "17", "TC"];
+const sc = t => t.split(":").reduce((a, x) => a * 60 + +x, 0);
+const key = d => d ? d.split("/").reverse().join("") : "";
+const ymd = t => new Date(t).toISOString().slice(0, 10).replace(/-/g, "");
+fs.mkdirSync(OUT, { recursive: true });
+
+async function get(url) {
+  for (let k = 0; k < 3; k++) {
+    try {
+      const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (story-compet Lorient Natation)" } });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const buf = Buffer.from(await r.arrayBuffer()), ct = r.headers.get("content-type") || "";
+      const latin = /8859-1|latin/i.test(ct) || (!/utf-8/i.test(ct) && /charset=(iso-8859-1|windows-1252)/i.test(buf.toString("latin1", 0, 2000)));
+      return new TextDecoder(latin ? "windows-1252" : "utf-8").decode(buf);
+    } catch (e) { if (k === 2) throw e; await new Promise(r => setTimeout(r, 2000)); }
+  }
+}
+
+// Analyse : start list (nageurs, temps d'engagement) + résultats -> podiums, MPP, records club
+export function analyse(p, R, comp) {
+  const ind = p.e.filter(e => !/x/.test(e.ev)), podiums = [], mpp = [], records = [], relays = {};
+  let done = 0;
+  for (const e of ind) {
+    const s = p.s[e.i], b = s.n.split(" (")[0], v = R[b + "|" + e.ev];
+    if (!v) continue; done++;
+    const [t, rk] = v.split("|");
+    if (!/^\d/.test(t)) continue;
+    if (/^[123]$/.test(rk)) podiums.push({ n: s.n, ev: e.ev, t, rk: +rk });
+    if (e.t !== "AT" && sc(t) < sc(e.t)) mpp.push({ n: s.n, ev: e.ev, t, gain: sc(e.t) - sc(t) });
+    const pool = comp.po || p.po, rc = pool && CLUB === "2323" ? RC[(s.f ? "F" : "M") + pool + "|" + e.ev] : null;
+    if (rc) {
+      const y = (s.n.match(/\((\d{4})\)/) || [])[1], a = y ? (p.yr || new Date().getFullYear()) - y : 99, st = a <= 9 ? 0 : a >= 18 ? 9 : a - 9;
+      const hit = AGS.slice(st).filter(g => !rc[g] || sc(t) < sc(rc[g][0]));
+      if (hit.length) records.push({ n: s.n, ev: e.ev, t, cat: hit.includes("TC") ? "TC" : hit[0] });
+    }
+  }
+  // Relais : un podium par équipe (même épreuve, même place, même temps)
+  for (const k in R) {
+    const [b, ev] = k.split("|"); if (!/x/.test(ev)) continue;
+    const [t, rk] = R[k].split("|"); if (!/^[123]$/.test(rk) || !/^\d/.test(t)) continue;
+    const id = ev + "|" + rk + "|" + t, n = (p.s.find(s => s.n.startsWith(b + " (")) || { n: b }).n;
+    (relays[id] = relays[id] || { relay: 1, ev, t, rk: +rk, names: [] }).names.push(n);
+  }
+  podiums.push(...Object.values(relays));
+  podiums.sort((a, b) => a.rk - b.rk || a.ev.localeCompare(b.ev));
+  mpp.sort((a, b) => b.gain / sc(b.t) - a.gain / sc(a.t));
+  return { podiums, mpp, records, swimmers: new Set(ind.map(e => e.i)).size, races: ind.length, done, total: ind.length };
+}
+
+const browser = await chromium.launch();
+const parser = await browser.newPage();
+await parser.setContent("<html><body></body></html>");
+await parser.addScriptTag({ path: "lib/liveffn-browser.js" });
+
+const ready = [];
+if (DEMO) {
+  const c = { id: "demo", ti: "4ème Meeting des 3 Rivières", city: "QUIMPERLÉ", d1: "12/12/2026", d2: "13/12/2026", po: "25" };
+  const r = { podiums: [{ n: "LE GOFF Anne-Sophie (2011)", ev: "100 Dos", t: "1:12.45", rk: 1 }, { n: "MARTIN Lucas (2012)", ev: "200 4N", t: "2:34.10", rk: 2 },
+    { relay: 1, ev: "4x50 NL", t: "1:58.32", rk: 3, names: ["LE GOFF Anne-Sophie (2011)", "DUPONT Chloé (2013)", "TANGUY Léna (2012)", "GUILLOU Manon (2010)"] }],
+    mpp: [{ n: "KERVELLA Yann (2009)", ev: "50 NL", t: "25.87", gain: 0.64 }, { n: "LE BIHAN Maël (2010)", ev: "100 Br", t: "1:15.02", gain: 1.9 }],
+    records: [{ n: "LE GOFF Anne-Sophie (2011)", ev: "100 Dos", t: "1:12.45", cat: "15" }], swimmers: 16, races: 48, done: 48, total: 48 };
+  ready.push({ c, r });
+} else {
+  const today = ymd(Date.now()), from = ymd(Date.now() - BACK * 864e5), yest = ymd(Date.now() - 864e5);
+  const liste = await parser.evaluate(raw => LFFN.parseListe(raw), await get(LFFN + "liste_live.php"));
+  const cands = liste.filter(c => c.d2 && key(c.d2) <= today && key(c.d2) >= from && !state.done["res-" + c.id]);
+  log(`${cands.length} compétitions terminées ou du jour à vérifier`);
+  for (const c of cands) {
+    try {
+      const q = `competition=${c.id}&langue=fra&go=detail&action=structure&structure=${CLUB}`;
+      const p = await parser.evaluate(r => LFFN.parseStart(r), await get(LFFN + "startlist.php?" + q));
+      if (!p.e.length) continue;
+      const R = await parser.evaluate(([r, n]) => LFFN.parseResults(r, n), [await get(LFFN + "resultats.php?" + q), p.s.map(s => s.n)]);
+      const r = analyse(p, R, c);
+      const pct = r.total ? r.done / r.total : 0;
+      // Terminé = tous les résultats individuels du club sont en ligne (ou compét finie depuis la veille avec 80 % des résultats)
+      const complete = pct >= 1 || (key(c.d2) <= yest && pct >= .8);
+      log(`${complete ? "✔" : "…"} ${c.id} ${c.ti} : ${r.done}/${r.total} résultats, ${r.podiums.length} podiums, ${r.mpp.length} MPP, ${r.records.length} records club`);
+      if (complete && r.done) ready.push({ c: { ...c, po: c.po || p.po }, r });
+    } catch (e) { log(`✖ ${c.id} ${e.message}`); }
+  }
+}
+
+const list = [];
+for (const { c, r } of ready) {
+  const files = [];
+  for (const [i, html] of carouselSlides(c, r).entries()) {
+    const f = path.join(OUT, `res-${c.id}-${i + 1}.jpg`); await shoot(browser, html, f, 1080, 1080); files.push(f);
+  }
+  const story = path.join(OUT, `res-${c.id}-story.jpg`);
+  await shoot(browser, storyHtml(c, r), story, 1080, 1920);
+  log(`Images : ${files.length} slides + story pour ${c.ti}`);
+  list.push({ id: c.id, nom: c.ti, ville: c.city, du: c.d1, au: c.d2, ...r, slides: files, story });
+}
+await browser.close();
+fs.writeFileSync(path.join(OUT, "res-latest.json"), JSON.stringify(list, null, 2));

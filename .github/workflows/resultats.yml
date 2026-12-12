@@ -1,0 +1,66 @@
+name: Résultats fin de compétition
+
+on:
+  schedule:
+    # Samedi et dimanche 14h, 18h, 22h + lundi 10h et 14h (heure de Paris en hiver = UTC+1)
+    - cron: "0 13,17,21 * * 6,0"
+    - cron: "0 9,13 * * 1"
+  workflow_dispatch:
+    inputs:
+      publier:
+        description: "Publier sur Instagram ?"
+        type: choice
+        options: ["non", "oui"]
+        default: "non"
+      jours:
+        description: "Chercher les compétitions terminées depuis N jours"
+        default: "4"
+
+permissions:
+  contents: write
+
+concurrency: story-compet
+
+env:
+  # Passer à "oui" une fois le texte validé : publication automatique aux passages programmés
+  RES_AUTO: "non"
+
+jobs:
+  resultats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      - name: Lire les résultats et générer les visuels
+        env:
+          RES_DAYS: ${{ inputs.jours || '4' }}
+        run: node results.mjs
+
+      - name: Mettre les images en ligne
+        run: |
+          git config user.name "robot-story"
+          git config user.email "robot-story@users.noreply.github.com"
+          git add out
+          git diff --cached --quiet || git commit -m "Résultats du $(date +%F)"
+          git pull --rebase -q && git push
+
+      - name: Publier sur Instagram
+        if: ${{ (github.event_name == 'schedule' && env.RES_AUTO == 'oui' && vars.PUBLIER != 'non') || inputs.publier == 'oui' }}
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IMG_BASE: https://raw.githubusercontent.com/${{ github.repository }}/main
+        run: |
+          sleep 20
+          node results-publish.mjs
+
+      - name: Enregistrer ce qui a été publié
+        if: always()
+        run: |
+          git add out
+          git diff --cached --quiet || (git commit -m "Résultats publiés le $(date +%F)" && git pull --rebase -q && git push)
