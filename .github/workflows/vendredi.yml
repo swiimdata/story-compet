@@ -59,6 +59,19 @@ jobs:
           git add out
           git diff --cached --quiet || (git commit -m "Publié le $(date +%F)" && git push)
 
+      - name: Prolonger la clé Instagram
+        if: always()
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          node refresh.mjs
+          if [ -f new_token.txt ]; then
+            if [ -n "$GH_TOKEN" ]; then gh secret set IG_TOKEN -R "${{ github.repository }}" < new_token.txt && echo "Secret IG_TOKEN mis à jour.";
+            else echo "::warning::Nouvelle clé Instagram reçue mais pas de GH_PAT pour la sauvegarder."; fi
+            rm -f new_token.txt
+          fi
+
       - uses: actions/upload-artifact@v4
         with:
           name: visuels

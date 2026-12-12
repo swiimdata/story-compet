@@ -7,7 +7,8 @@ Chaque vendredi (10h, 14h, 18h), le robot :
 4. si la publication est activée, les publie sur Instagram (une seule fois par compétition, voir `out/state.json`).
 
 ## Réglages (Settings du dépôt)
-- **Secrets** : `IG_TOKEN` (clé d'accès Instagram), `IG_USER_ID` (facultatif).
+- **Secrets** : `IG_TOKEN` (clé d'accès Instagram), `IG_USER_ID` (facultatif), `GH_PAT` (facultatif : permet au robot de sauvegarder la clé si Instagram en renvoie une nouvelle).
+- La clé Instagram dure ~60 jours ; le robot la prolonge chaque vendredi.
 - **Variables** : `PUBLIER` = `oui` pour publier automatiquement (sinon images seulement) ; `MODE` = `story`, `post` ou `story+post` ; `MIN_NAGEURS` = nombre minimum de nageurs du club pour faire un visuel (1 par défaut).
 - Logo : déposer `assets/logo.png` (fond transparent) pour l'afficher en filigrane.
 
