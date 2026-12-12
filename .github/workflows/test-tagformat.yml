@@ -1,0 +1,16 @@
+name: Test format tags
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IMG: https://raw.githubusercontent.com/${{ github.repository }}/main/out/res-94985-story.jpg
+        run: node check-tagformat.mjs
