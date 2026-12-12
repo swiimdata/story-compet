@@ -1,0 +1,30 @@
+name: Mise à jour des records du club
+
+on:
+  schedule:
+    # Vendredi 6h (heure de Paris en hiver = UTC+1)
+    - cron: "0 5 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: story-compet
+
+jobs:
+  records:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Télécharger et lire le PDF des records
+        run: node update-records.mjs
+      - name: Enregistrer
+        run: |
+          git config user.name "robot-story"
+          git config user.email "robot-story@users.noreply.github.com"
+          git add lib/records-club.json
+          git diff --cached --quiet || (git commit -m "Records du club mis à jour le $(date +%F)" && git pull --rebase -q && git push)
