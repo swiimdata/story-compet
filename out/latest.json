@@ -11,17 +11,6 @@
     "post": "out/95108-post.jpg"
   },
   {
-    "id": "94985",
-    "nom": "Soirée Masters 56 Open",
-    "ville": "LORIENT",
-    "du": "12/12/2026",
-    "au": "12/12/2026",
-    "nageurs": 15,
-    "po": "25",
-    "story": "out/94985-story.jpg",
-    "post": "out/94985-post.jpg"
-  },
-  {
     "id": "94993",
     "nom": "Soirée \"MASTERS 56 catégorie C0\" open",
     "ville": "LORIENT",
@@ -33,15 +22,15 @@
     "post": "out/94993-post.jpg"
   },
   {
-    "id": "94989",
-    "nom": "Compétition Avenirs (Remplaçants)",
+    "id": "94985",
+    "nom": "Soirée Masters 56 Open",
     "ville": "LORIENT",
-    "du": "13/12/2026",
-    "au": "13/12/2026",
-    "nageurs": 2,
+    "du": "12/12/2026",
+    "au": "12/12/2026",
+    "nageurs": 15,
     "po": "25",
-    "story": "out/94989-story.jpg",
-    "post": "out/94989-post.jpg"
+    "story": "out/94985-story.jpg",
+    "post": "out/94985-post.jpg"
   },
   {
     "id": "94986",
@@ -53,6 +42,17 @@
     "po": "25",
     "story": "out/94986-story.jpg",
     "post": "out/94986-post.jpg"
+  },
+  {
+    "id": "94989",
+    "nom": "Compétition Avenirs (Remplaçants)",
+    "ville": "LORIENT",
+    "du": "13/12/2026",
+    "au": "13/12/2026",
+    "nageurs": 2,
+    "po": "25",
+    "story": "out/94989-story.jpg",
+    "post": "out/94989-post.jpg"
   },
   {
     "id": "94994",
