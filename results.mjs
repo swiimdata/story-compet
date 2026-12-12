@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
 import { shoot } from "./lib/render.mjs";
-import { carouselSlides, storyHtml } from "./lib/render-results.mjs";
+import { postHtml, storyHtml } from "./lib/render-results.mjs";
 
 const CLUB = process.env.CLUB || "2323";
 const BACK = +(process.env.RES_DAYS || 4);   // compétitions terminées depuis au plus N jours
@@ -74,7 +74,8 @@ if (DEMO) {
   const c = { id: "demo", ti: "4ème Meeting des 3 Rivières", city: "QUIMPERLÉ", d1: "12/12/2026", d2: "13/12/2026", po: "25" };
   const r = { podiums: [{ n: "LE GOFF Anne-Sophie (2011)", ev: "100 Dos", t: "1:12.45", rk: 1 }, { n: "MARTIN Lucas (2012)", ev: "200 4N", t: "2:34.10", rk: 2 },
     { relay: 1, ev: "4x50 NL", t: "1:58.32", rk: 3, names: ["LE GOFF Anne-Sophie (2011)", "DUPONT Chloé (2013)", "TANGUY Léna (2012)", "GUILLOU Manon (2010)"] }],
-    mpp: [{ n: "KERVELLA Yann (2009)", ev: "50 NL", t: "25.87", gain: 0.64 }, { n: "LE BIHAN Maël (2010)", ev: "100 Br", t: "1:15.02", gain: 1.9 }],
+    mpp: [{ n: "KERVELLA Yann (2009)", ev: "50 NL", t: "25.87", gain: 0.64 }, { n: "LE BIHAN Maël (2010)", ev: "100 Br", t: "1:15.02", gain: 1.9 },
+      ...["DUPONT Chloé (2013)", "DUPONT Chloé (2013)", "TANGUY Léna (2012)", "MORVAN-HODICQ Emma (2012)", "GUILLOU Manon (2010)", "PRIGENT Tom (2013)", "PRIGENT Tom (2013)", "PRIGENT Tom (2013)", "RIOU Théo (2009)", "QUÉRÉ Lou (2011)", "LE CORRE Inès (2012)", "MARTIN Lucas (2012)"].map(n => ({ n, ev: "100 NL", t: "1:10.00", gain: 0.5 }))],
     records: [{ n: "LE GOFF Anne-Sophie (2011)", ev: "100 Dos", t: "1:12.45", cat: "15" }], swimmers: 16, races: 48, done: 48, total: 48 };
   ready.push({ c, r });
 } else {
@@ -102,14 +103,12 @@ if (DEMO) {
 
 const list = [];
 for (const { c, r } of ready) {
-  const files = [];
-  for (const [i, html] of carouselSlides(c, r).entries()) {
-    const f = path.join(OUT, `res-${c.id}-${i + 1}.jpg`); await shoot(browser, html, f, 1080, 1080); files.push(f);
-  }
+  const post = path.join(OUT, `res-${c.id}-post.jpg`);
+  await shoot(browser, postHtml(c, r), post, 1080, 1080);
   const story = path.join(OUT, `res-${c.id}-story.jpg`);
   await shoot(browser, storyHtml(c, r), story, 1080, 1920);
-  log(`Images : ${files.length} slides + story pour ${c.ti}`);
-  list.push({ id: c.id, nom: c.ti, ville: c.city, du: c.d1, au: c.d2, ...r, slides: files, story });
+  log(`Images : post + story pour ${c.ti}`);
+  list.push({ id: c.id, nom: c.ti, ville: c.city, du: c.d1, au: c.d2, ...r, post, story });
 }
 await browser.close();
 fs.writeFileSync(path.join(OUT, "res-latest.json"), JSON.stringify(list, null, 2));

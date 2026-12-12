@@ -35,7 +35,7 @@ let fail = 0;
 for (const c of list) {
   const k = "res-" + c.id; if (state.done[k] && !process.env.FORCE) { console.log("Déjà publié :", c.nom); continue; }
   try {
-    if (MODE.includes("post")) console.log("Carrousel publié :", await carousel(c.slides, captionResults(c)));
+    if (MODE.includes("post")) console.log("Post publié :", await single(c.post, { caption: captionResults(c) }));
     if (MODE.includes("story")) console.log("Story publiée :", await single(c.story, { media_type: "STORIES" }));
     state.done[k] = new Date().toISOString();
   } catch (e) { fail++; console.error(`Échec pour ${c.nom} : ${e.message}`); }
