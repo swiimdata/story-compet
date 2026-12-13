@@ -1,1 +1,770 @@
-[]
+[
+  {
+    "id": "95108",
+    "merged": [],
+    "nom": "4ème Meeting des 3 Rivières",
+    "ville": "QUIMPERLÉ",
+    "du": "12/12/2026",
+    "au": "13/12/2026",
+    "podiums": [
+      {
+        "relay": 1,
+        "ev": "4x50 NL",
+        "t": "2:03.17",
+        "rk": 3,
+        "names": [
+          "LE GARGASSON Lucas (2010)",
+          "LE MOIGNE PITARD Anais (2012)",
+          "MACKAY-MOBE Yves (2010)",
+          "MORVAN-HODICQ Emma (2012)"
+        ]
+      },
+      {
+        "n": "LE GARGASSON Lucas (2010)",
+        "f": false,
+        "ev": "50 Dos",
+        "t": "37.12",
+        "rk": 3
+      },
+      {
+        "n": "LE GARGASSON Lucas (2010)",
+        "f": false,
+        "ev": "50 NL",
+        "t": "28.28",
+        "rk": 3
+      }
+    ],
+    "mpp": [
+      {
+        "n": "LE GARGASSON Lucas (2010)",
+        "f": false,
+        "ev": "50 NL",
+        "t": "28.28",
+        "gain": 6.289999999999999
+      },
+      {
+        "n": "EMIRGAND Léo (2013)",
+        "f": false,
+        "ev": "50 Pap",
+        "t": "37.77",
+        "gain": 7.199999999999996
+      },
+      {
+        "n": "MELOIS Zoé (2013)",
+        "f": true,
+        "ev": "200 Br",
+        "t": "3:49.52",
+        "gain": 29.900000000000006
+      },
+      {
+        "n": "BOONE Enora (2013)",
+        "f": true,
+        "ev": "100 NL",
+        "t": "1:24.49",
+        "gain": 8.710000000000008
+      },
+      {
+        "n": "HILLION Joseph (2013)",
+        "f": false,
+        "ev": "100 Br",
+        "t": "1:37.90",
+        "gain": 8.389999999999986
+      },
+      {
+        "n": "LE GARGASSON Lucas (2010)",
+        "f": false,
+        "ev": "50 Dos",
+        "t": "37.12",
+        "gain": 3.1099999999999994
+      },
+      {
+        "n": "EMIRGAND Léo (2013)",
+        "f": false,
+        "ev": "100 NL",
+        "t": "1:17.84",
+        "gain": 6.310000000000002
+      },
+      {
+        "n": "BOONE Enora (2013)",
+        "f": true,
+        "ev": "200 NL",
+        "t": "3:03.58",
+        "gain": 14.189999999999998
+      },
+      {
+        "n": "HILLION Joseph (2013)",
+        "f": false,
+        "ev": "50 NL",
+        "t": "31.88",
+        "gain": 2.120000000000001
+      },
+      {
+        "n": "EMIRGAND Léo (2013)",
+        "f": false,
+        "ev": "100 Br",
+        "t": "1:37.56",
+        "gain": 4.640000000000001
+      },
+      {
+        "n": "EMIRGAND Léo (2013)",
+        "f": false,
+        "ev": "50 NL",
+        "t": "34.13",
+        "gain": 1.3599999999999994
+      },
+      {
+        "n": "KERVAZO Chloe (2010)",
+        "f": true,
+        "ev": "50 NL",
+        "t": "40.65",
+        "gain": 1.3200000000000003
+      },
+      {
+        "n": "HILLION Joseph (2013)",
+        "f": false,
+        "ev": "100 Dos",
+        "t": "1:36.15",
+        "gain": 2.3799999999999955
+      },
+      {
+        "n": "MELOIS Zoé (2013)",
+        "f": true,
+        "ev": "100 Dos",
+        "t": "1:31.43",
+        "gain": 1.8899999999999864
+      },
+      {
+        "n": "LE POULICHET Mai Lan (2013)",
+        "f": true,
+        "ev": "50 NL",
+        "t": "37.65",
+        "gain": 0.5700000000000003
+      },
+      {
+        "n": "KERVAZO Chloe (2010)",
+        "f": true,
+        "ev": "100 NL",
+        "t": "1:36.98",
+        "gain": 1.1200000000000045
+      },
+      {
+        "n": "MIET-OUVRANS Anna (2012)",
+        "f": true,
+        "ev": "50 Dos",
+        "t": "45.16",
+        "gain": 0.44000000000000483
+      },
+      {
+        "n": "MORVAN-HODICQ Emma (2012)",
+        "f": true,
+        "ev": "200 NL",
+        "t": "2:47.89",
+        "gain": 1.4399999999999977
+      },
+      {
+        "n": "LE GARGASSON Lucas (2010)",
+        "f": false,
+        "ev": "50 Pap",
+        "t": "32.15",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "LE GARGASSON Lucas (2010)",
+        "f": false,
+        "ev": "100 NL",
+        "t": "1:07.40",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "LETORT Corentin (2010)",
+        "f": false,
+        "ev": "200 NL",
+        "t": "3:10.71",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "LETORT Corentin (2010)",
+        "f": false,
+        "ev": "50 NL",
+        "t": "34.21",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "LETORT Corentin (2010)",
+        "f": false,
+        "ev": "100 NL",
+        "t": "1:21.83",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "LETORT Corentin (2010)",
+        "f": false,
+        "ev": "50 Dos",
+        "t": "53.40",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "KERVAZO Chloe (2010)",
+        "f": true,
+        "ev": "200 NL",
+        "t": "3:36.11",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "KERVAZO Chloe (2010)",
+        "f": true,
+        "ev": "100 Br",
+        "t": "1:38.98",
+        "gain": null,
+        "first": true
+      }
+    ],
+    "records": [],
+    "noms": [
+      "EMIRGAND Léo (2013)",
+      "HILLION Joseph (2013)",
+      "LE GARGASSON Lucas (2010)",
+      "LETORT Corentin (2010)",
+      "BOONE Enora (2013)",
+      "KERVAZO Chloe (2010)",
+      "LE POULICHET Mai Lan (2013)",
+      "MELOIS Zoé (2013)",
+      "MIET-OUVRANS Anna (2012)",
+      "MORVAN-HODICQ Emma (2012)"
+    ],
+    "swimmers": 10,
+    "races": 37,
+    "done": 37,
+    "total": 37,
+    "post": "out/res-95108-post.jpg",
+    "story": "out/res-95108-story.jpg"
+  },
+  {
+    "id": "94994",
+    "merged": [],
+    "nom": "RENCONTRE U13",
+    "ville": "LORIENT",
+    "du": "13/12/2026",
+    "au": "13/12/2026",
+    "podiums": [
+      {
+        "n": "TANGUY Oriane (2014)",
+        "f": true,
+        "ev": "100 Dos",
+        "t": "1:23.16",
+        "rk": 1
+      },
+      {
+        "n": "TANGUY Oriane (2014)",
+        "f": true,
+        "ev": "200 NL",
+        "t": "2:30.07",
+        "rk": 1
+      },
+      {
+        "n": "PERRIN Come (2014)",
+        "f": false,
+        "ev": "400 NL",
+        "t": "5:55.82",
+        "rk": 1
+      },
+      {
+        "n": "AUFFRET Angèle (2013)",
+        "f": true,
+        "ev": "50 Br",
+        "t": "45.24",
+        "rk": 1
+      },
+      {
+        "n": "DECOURT Leo (2014)",
+        "f": false,
+        "ev": "50 Dos",
+        "t": "38.60",
+        "rk": 1
+      },
+      {
+        "n": "AUFFRET Angèle (2013)",
+        "f": true,
+        "ev": "50 Dos",
+        "t": "42.13",
+        "rk": 1
+      },
+      {
+        "n": "DECOURT Leo (2014)",
+        "f": false,
+        "ev": "50 NL",
+        "t": "33.72",
+        "rk": 1
+      },
+      {
+        "n": "TANGUY Oriane (2014)",
+        "f": true,
+        "ev": "50 NL",
+        "t": "30.73",
+        "rk": 1
+      },
+      {
+        "n": "TANGUY Oriane (2014)",
+        "f": true,
+        "ev": "50 Pap",
+        "t": "33.97",
+        "rk": 1
+      },
+      {
+        "n": "DECOURT Leo (2014)",
+        "f": false,
+        "ev": "50 Br",
+        "t": "48.69",
+        "rk": 2
+      },
+      {
+        "n": "COUVELARD-LE STRAT Lilly (2014)",
+        "f": true,
+        "ev": "50 Br",
+        "t": "51.99",
+        "rk": 2
+      },
+      {
+        "n": "COUVELARD-LE STRAT Lilly (2014)",
+        "f": true,
+        "ev": "50 Dos",
+        "t": "45.09",
+        "rk": 2
+      },
+      {
+        "n": "AUFFRET Angèle (2013)",
+        "f": true,
+        "ev": "50 NL",
+        "t": "34.77",
+        "rk": 2
+      },
+      {
+        "n": "AUFFRET Angèle (2013)",
+        "f": true,
+        "ev": "50 Pap",
+        "t": "38.08",
+        "rk": 2
+      },
+      {
+        "n": "PERRIN Come (2014)",
+        "f": false,
+        "ev": "100 Br",
+        "t": "1:47.95",
+        "rk": 3
+      },
+      {
+        "n": "PERRIN Come (2014)",
+        "f": false,
+        "ev": "200 4N",
+        "t": "3:25.38",
+        "rk": 3
+      },
+      {
+        "n": "SAGOT Clara (2014)",
+        "f": true,
+        "ev": "50 Dos",
+        "t": "45.10",
+        "rk": 3
+      }
+    ],
+    "mpp": [
+      {
+        "n": "AUFFRET Angèle (2013)",
+        "f": true,
+        "ev": "50 Pap",
+        "t": "38.08",
+        "gain": 2.8299999999999983
+      },
+      {
+        "n": "COUVELARD-LE STRAT Lilly (2014)",
+        "f": true,
+        "ev": "50 NL",
+        "t": "38.83",
+        "gain": 2.690000000000005
+      },
+      {
+        "n": "LOUET Margot (2014)",
+        "f": true,
+        "ev": "200 NL",
+        "t": "3:26.03",
+        "gain": 10.919999999999987
+      },
+      {
+        "n": "COUVELARD-LE STRAT Lilly (2014)",
+        "f": true,
+        "ev": "50 Pap",
+        "t": "43.66",
+        "gain": 1.8500000000000014
+      },
+      {
+        "n": "PERRIN Come (2014)",
+        "f": false,
+        "ev": "400 NL",
+        "t": "5:55.82",
+        "gain": 15.04000000000002
+      },
+      {
+        "n": "COUVELARD-LE STRAT Lilly (2014)",
+        "f": true,
+        "ev": "50 Dos",
+        "t": "45.09",
+        "gain": 1.8699999999999974
+      },
+      {
+        "n": "LOUET Margot (2014)",
+        "f": true,
+        "ev": "50 Br",
+        "t": "54.00",
+        "gain": 0.5799999999999983
+      },
+      {
+        "n": "COUVELARD-LE STRAT Lilly (2014)",
+        "f": true,
+        "ev": "50 Br",
+        "t": "51.99",
+        "gain": 0.14000000000000057
+      }
+    ],
+    "records": [],
+    "noms": [
+      "DECOURT Leo (2014)",
+      "PADELLEC Clovis (2014)",
+      "PERRIN Come (2014)",
+      "AUFFRET Angèle (2013)",
+      "COUVELARD-LE STRAT Lilly (2014)",
+      "LOUET Margot (2014)",
+      "SAGOT Clara (2014)",
+      "TANGUY Oriane (2014)"
+    ],
+    "swimmers": 8,
+    "races": 29,
+    "done": 29,
+    "total": 29,
+    "post": "out/res-94994-post.jpg",
+    "story": "out/res-94994-story.jpg"
+  },
+  {
+    "id": "94986",
+    "merged": [
+      "94989"
+    ],
+    "nom": "Interclubs Avenirs 56 2026",
+    "ville": "LORIENT",
+    "du": "13/12/2026",
+    "au": "13/12/2026",
+    "podiums": [
+      {
+        "n": "BODENEZ Aline (2015)",
+        "f": true,
+        "ev": "100 4N",
+        "t": "1:24.64",
+        "rk": 1
+      },
+      {
+        "relay": 1,
+        "ev": "4x50 NL",
+        "t": "2:22.03",
+        "rk": 1,
+        "names": [
+          "BIGOT Margaux (2016)",
+          "BODENEZ Aline (2015)",
+          "LE FOLL Margaux (2015)",
+          "MORVAN-HODICQ Jeanne (2015)"
+        ]
+      },
+      {
+        "n": "BODENEZ Aline (2015)",
+        "f": true,
+        "ev": "50 NL",
+        "t": "32.47",
+        "rk": 1
+      },
+      {
+        "relay": 1,
+        "ev": "4x50 4N",
+        "t": "2:46.31",
+        "rk": 2,
+        "names": [
+          "BIGOT Margaux (2016)",
+          "BODENEZ Aline (2015)",
+          "LE FOLL Margaux (2015)",
+          "MORVAN-HODICQ Jeanne (2015)"
+        ]
+      },
+      {
+        "relay": 1,
+        "ev": "4x50 4N",
+        "t": "2:54.45",
+        "rk": 2,
+        "names": [
+          "CARN Liam (2015)",
+          "JUNG Eymeric (2015)",
+          "MEYER-LOMENSO Thomas (2015)",
+          "PICARD Nolan (2015)"
+        ]
+      },
+      {
+        "relay": 1,
+        "ev": "4x50 NL",
+        "t": "2:34.56",
+        "rk": 2,
+        "names": [
+          "CARN Liam (2015)",
+          "JUNG Eymeric (2015)",
+          "MEYER-LOMENSO Thomas (2015)",
+          "PICARD Nolan (2015)"
+        ]
+      },
+      {
+        "n": "LE FOLL Margaux (2015)",
+        "f": true,
+        "ev": "50 Dos",
+        "t": "44.30",
+        "rk": 2
+      },
+      {
+        "n": "PICARD Nolan (2015)",
+        "f": false,
+        "ev": "100 4N",
+        "t": "1:29.72",
+        "rk": 3
+      },
+      {
+        "n": "PICARD Nolan (2015)",
+        "f": false,
+        "ev": "50 Br",
+        "t": "46.48",
+        "rk": 3
+      },
+      {
+        "n": "BIGOT Margaux (2016)",
+        "f": true,
+        "ev": "50 Br",
+        "t": "50.72",
+        "rk": 3
+      },
+      {
+        "n": "CARN Liam (2015)",
+        "f": false,
+        "ev": "50 NL",
+        "t": "41.39",
+        "rk": 3
+      },
+      {
+        "n": "JUNG Eymeric (2015)",
+        "f": false,
+        "ev": "50 Pap",
+        "t": "45.69",
+        "rk": 3
+      }
+    ],
+    "mpp": [
+      {
+        "n": "LE FOLL Margaux (2015)",
+        "f": true,
+        "ev": "100 4N",
+        "t": "1:40.81",
+        "gain": 25.629999999999995
+      },
+      {
+        "n": "MEYER LOMENSO Benjamin (2018)",
+        "f": false,
+        "ev": "50 Br",
+        "t": "1:03.71",
+        "gain": 12.410000000000004
+      },
+      {
+        "n": "PICARD Nolan (2015)",
+        "f": false,
+        "ev": "100 4N",
+        "t": "1:29.72",
+        "gain": 5.710000000000008
+      },
+      {
+        "n": "JUNG Eymeric (2015)",
+        "f": false,
+        "ev": "100 4N",
+        "t": "1:39.67",
+        "gain": 3.8299999999999983
+      },
+      {
+        "n": "BODENEZ Aline (2015)",
+        "f": true,
+        "ev": "100 4N",
+        "t": "1:24.64",
+        "gain": 2.489999999999995
+      },
+      {
+        "n": "CARN Liam (2015)",
+        "f": false,
+        "ev": "100 4N",
+        "t": "1:41.23",
+        "gain": 2.9000000000000057
+      },
+      {
+        "n": "PICARD Nolan (2015)",
+        "f": false,
+        "ev": "50 Br",
+        "t": "46.48",
+        "gain": 1.1600000000000037
+      },
+      {
+        "n": "IZHIKOV David (2016)",
+        "f": false,
+        "ev": "50 NL",
+        "t": "41.62",
+        "gain": 1
+      },
+      {
+        "n": "MEYER-LOMENSO Thomas (2015)",
+        "f": false,
+        "ev": "100 4N",
+        "t": "1:40.84",
+        "gain": 2.289999999999992
+      },
+      {
+        "n": "DAUNE Leon (2016)",
+        "f": false,
+        "ev": "50 Pap",
+        "t": "51.67",
+        "gain": 0.8799999999999955
+      },
+      {
+        "n": "MORVAN-HODICQ Jeanne (2015)",
+        "f": true,
+        "ev": "100 4N",
+        "t": "1:30.52",
+        "gain": 0.0799999999999983
+      },
+      {
+        "n": "BIGOT Margaux (2016)",
+        "f": true,
+        "ev": "100 4N",
+        "t": "1:41.28",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "DAUNE Leon (2016)",
+        "f": false,
+        "ev": "100 4N",
+        "t": "1:45.81",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "IZHIKOV David (2016)",
+        "f": false,
+        "ev": "100 4N",
+        "t": "1:48.52",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "MEYER LOMENSO Benjamin (2018)",
+        "f": false,
+        "ev": "100 4N",
+        "t": "2:04.78",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "ROUSSERY-LOMENECH Lenzo (2018)",
+        "f": false,
+        "ev": "100 4N",
+        "t": "2:17.89",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "AYOUL MORZEDEC Soelie (2016)",
+        "f": true,
+        "ev": "100 4N",
+        "t": "1:59.10",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "DAUTREMONT Océane (2016)",
+        "f": true,
+        "ev": "100 4N",
+        "t": "2:06.78",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "EMERIC Lou (2016)",
+        "f": true,
+        "ev": "100 4N",
+        "t": "1:56.70",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "JUDET Zoé (2016)",
+        "f": true,
+        "ev": "100 4N",
+        "t": "2:24.62",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "JUDET Zoé (2016)",
+        "f": true,
+        "ev": "50 Br",
+        "t": "1:24.34",
+        "gain": null,
+        "first": true
+      }
+    ],
+    "records": [
+      {
+        "n": "PICARD Nolan (2015)",
+        "f": false,
+        "ev": "50 Br",
+        "t": "46.48",
+        "cat": "11"
+      },
+      {
+        "n": "BODENEZ Aline (2015)",
+        "f": true,
+        "ev": "100 4N",
+        "t": "1:24.64",
+        "cat": "11"
+      }
+    ],
+    "noms": [
+      "CARN Liam (2015)",
+      "JUNG Eymeric (2015)",
+      "MEYER-LOMENSO Thomas (2015)",
+      "PICARD Nolan (2015)",
+      "BIGOT Margaux (2016)",
+      "BODENEZ Aline (2015)",
+      "LE FOLL Margaux (2015)",
+      "MORVAN-HODICQ Jeanne (2015)",
+      "DAUNE Leon (2016)",
+      "IZHIKOV David (2016)",
+      "MEYER LOMENSO Benjamin (2018)",
+      "ROUSSERY-LOMENECH Lenzo (2018)",
+      "AYOUL MORZEDEC Soelie (2016)",
+      "DAUTREMONT Océane (2016)",
+      "EMERIC Lou (2016)",
+      "JUDET Zoé (2016)",
+      "CARN Soan (2018)",
+      "BALESDENS Leelou (2016)"
+    ],
+    "swimmers": 18,
+    "races": 37,
+    "done": 32,
+    "total": 32,
+    "post": "out/res-94986-post.jpg",
+    "story": "out/res-94986-story.jpg"
+  }
+]
