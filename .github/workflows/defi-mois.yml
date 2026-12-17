@@ -1,0 +1,73 @@
+name: Défi du Million — bilan du mois
+
+on:
+  schedule:
+    # Tous les 28, 29, 30 et 31 à 21h (heure de Paris en hiver = UTC+1 ; 22h en été).
+    # Le script ne fait quelque chose que le DERNIER jour du mois.
+    - cron: "0 20 28-31 * *"
+  workflow_dispatch:
+    inputs:
+      mois:
+        description: "Mois du bilan (AAAA-MM). Vide = mois en cours"
+        default: ""
+      publier:
+        description: "Publier la story sur Instagram ?"
+        type: choice
+        options: ["non", "oui"]
+        default: "non"
+
+permissions:
+  contents: write
+
+concurrency: story-compet
+
+jobs:
+  bilan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      - name: Lire le bilan et générer la story
+        id: render
+        env:
+          DEFI_API: ${{ vars.DEFI_API }}
+          MOIS: ${{ inputs.mois }}
+        run: node defi-mois.mjs render
+
+      - name: Mettre l'image en ligne
+        if: ${{ steps.render.outputs.genere == '1' }}
+        run: |
+          git config user.name "robot-story"
+          git config user.email "robot-story@users.noreply.github.com"
+          git add out
+          git diff --cached --quiet || (git commit -m "Bilan Défi du Million $(date +%F)" && git pull --rebase -q && git push)
+
+      - name: Publier sur Instagram
+        if: ${{ steps.render.outputs.genere == '1' && ((github.event_name == 'schedule' && vars.PUBLIER != 'non' && vars.DEFI_PUBLIER != 'non') || inputs.publier == 'oui') }}
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IMG_BASE: https://raw.githubusercontent.com/${{ github.repository }}/main
+          FORCE: ${{ inputs.publier == 'oui' && '1' || '' }}
+        run: |
+          sleep 20
+          node defi-mois.mjs publish
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ steps.render.outputs.genere == '1' }}
+        with:
+          name: bilan-defi
+          path: out/defi-*
+
+      - name: Enregistrer ce qui a été publié
+        if: ${{ always() && steps.render.outputs.genere == '1' }}
+        run: |
+          git config user.name "robot-story"
+          git config user.email "robot-story@users.noreply.github.com"
+          git add out
+          git diff --cached --quiet || (git commit -m "Bilan Défi publié le $(date +%F)" && git pull --rebase -q && git push)

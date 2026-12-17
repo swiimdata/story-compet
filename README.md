@@ -25,3 +25,9 @@ Onglet **Actions** › « Story compétition du week-end » › **Run workflow**
    - Secrets : `IG_TOKEN` (clé Instagram), `IG_USER_ID` (identifiant du compte Instagram).
    - Variables : `CLUB` (code structure FFN, visible dans l'URL LiveFFN du club), `CLUB_NOM`, `SLOGAN_VISUEL` (bas des images), `SLOGAN` (légende) et, si on en veut, `HASHTAGS` (aucun par défaut).
 4. Onglet **Actions** : activer les workflows, puis « Run workflow » avec publier = non pour un premier essai.
+
+## Défi du Million — story de bilan mensuel
+Le dernier jour de chaque mois à 21h, le workflow « Défi du Million — bilan du mois » lit le bilan du mois dans l'appli du défi (Google Apps Script) et publie une story : objectif collectif, nageurs actifs, séances, top 3, le plus régulier, badges débloqués, bienvenue aux nouveaux, objectif du mois suivant.
+- **Variable** `DEFI_API` : adresse de l'appli web Apps Script du défi (se termine par `/exec`). Sans elle, le workflow ne fait rien.
+- **Variable** `DEFI_PUBLIER` = `non` pour couper seulement cette story (la variable `PUBLIER` = `non` coupe tout).
+- Essai à la main : Actions › « Défi du Million — bilan du mois » › Run workflow, mois `AAAA-MM`, publier = non → l'image est dans les artefacts.
