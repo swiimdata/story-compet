@@ -73,10 +73,15 @@ export function storyHtml(r) {
     : `<div class="kpi"><span class="big">${km(r.total)}</span><span class="sur"> km</span></div><div class="etat">NAGÉS ENSEMBLE</div>`;
 
   const podium = (r.top || []).map((t, i) => `<div class="pod"><span class="rg">${i + 1}</span><span class="nm">${esc(t.nom)}</span><span class="v">${km(t.total)} km</span></div>`).join("");
-  const badges = (r.badges || []).slice(0, 3).map(b => `<div class="ln"><b>${esc(b.nom)}</b><span>${esc(b.badge.replace(/^[^\p{L}\d]+/u, ""))}</span></div>`).join("")
-    + ((r.badges || []).length > 3 ? `<div class="ln plus">+ ${r.badges.length - 3} autre${r.badges.length > 4 ? "s" : ""}</div>` : "");
+  // Badges : liste simple jusqu'à 3 ; au-delà, sur 2 colonnes (jusqu'à 8), puis « + N autres »
+  const B = r.badges || [], deuxCol = B.length > 3, maxB = deuxCol ? 8 : 3;
+  const nomBadge = b => esc(b.badge.replace(/^[^\p{L}\d]+/u, ""));
+  const badges = !B.length ? "" : (deuxCol
+    ? `<div class="g2">${B.slice(0, maxB).map(b => `<div><b>${esc(b.nom)}</b><span>${nomBadge(b)}</span></div>`).join("")}</div>`
+    : B.slice(0, maxB).map(b => `<div class="ln"><b>${esc(b.nom)}</b><span>${nomBadge(b)}</span></div>`).join(""))
+    + (B.length > maxB ? `<div class="ln plus">+ ${B.length - maxB} autre${B.length - maxB > 1 ? "s" : ""}</div>` : "");
   const nouveaux = (r.nouveaux || []).length
-    ? `<div class="bloc"><div class="lab">BIENVENUE</div><div class="txt">${esc(r.nouveaux.slice(0, 5).join(", "))}${r.nouveaux.length > 5 ? ` et ${r.nouveaux.length - 5} autres` : ""}</div></div>` : "";
+    ? `<div class="bloc bloc-bienvenue"><div class="lab">BIENVENUE</div><div class="txt">${esc(r.nouveaux.slice(0, 5).join(", "))}${r.nouveaux.length > 5 ? ` et ${r.nouveaux.length - 5} autres` : ""}</div></div>` : "";
   const suiv = r.suivant && r.suivant.objectifKm
     ? `<div class="next"><span>OBJECTIF ${esc(r.suivant.nom.split(" ")[0].toUpperCase())}</span><b>${nb(r.suivant.objectifKm)} KM</b></div>` : "";
 
@@ -90,23 +95,26 @@ body{background:#fff6e6 radial-gradient(#2b1d3a22 3px,transparent 3.5px) 0 0/40p
 .k{font-weight:700;letter-spacing:10px;color:#fff;font-size:30px}
 h1{font-family:Righteous;font-weight:400;color:#fff;font-size:96px;line-height:1;margin-top:10px;text-shadow:7px 7px 0 #2b1d3a}
 h2{font-family:Righteous;font-weight:400;color:#ffd23f;font-size:54px;margin-top:8px;text-shadow:5px 5px 0 #2b1d3a}
-.carte{background:#fff;border:5px solid #2b1d3a;box-shadow:12px 12px 0 #2b1d3a;border-radius:24px;padding:26px 36px;margin-top:44px}
+.carte{background:#fff;border:5px solid #2b1d3a;box-shadow:12px 12px 0 #2b1d3a;border-radius:24px;padding:24px 36px;margin-top:36px}
 .kpi{font-family:Righteous;color:#e2207e}.big{font-size:104px}.sur{font-size:56px;color:#4b2a7b}
 .barre{height:40px;background:#3c2a6b;border-radius:20px;margin-top:14px;overflow:hidden}
 .barre i{display:block;height:100%;background:linear-gradient(90deg,#1fe0d9,#ff3e9a);box-shadow:0 0 24px #ff3e9a;border-radius:20px}
 .etat{font-weight:700;letter-spacing:4px;font-size:28px;margin-top:12px;color:#4b2a7b}
 .duo{display:flex;gap:24px;margin-top:16px}
 .duo div{flex:1;font-size:28px;font-weight:500}.duo b{display:block;font-family:Righteous;font-weight:400;font-size:56px;color:#4b2a7b}
-.bloc{margin-top:26px}
+.bloc{margin-top:20px}
 .lab{display:inline-block;background:#ffd23f;border:4px solid #2b1d3a;border-radius:12px;font-weight:700;letter-spacing:5px;font-size:25px;padding:4px 16px}
-.pod{display:flex;align-items:center;gap:18px;font-size:34px;margin-top:10px}
+.pod{display:flex;align-items:center;gap:18px;font-size:34px;margin-top:6px}
 .rg{font-family:Righteous;width:54px;height:54px;border-radius:50%;background:#e2207e;color:#fff;display:flex;align-items:center;justify-content:center;border:4px solid #2b1d3a;font-size:36px;flex-shrink:0}
 .pod:nth-child(3) .rg{background:#19a7a0}.pod:nth-child(4) .rg{background:#4b2a7b}
 .nm{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v{font-family:Righteous;color:#4b2a7b}
 .ln{display:flex;justify-content:space-between;gap:20px;font-size:29px;margin-top:8px}.ln b{white-space:nowrap}.ln span{color:#6b5a7a;text-align:right}
 .plus{color:#6b5a7a}
+.g2{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;row-gap:6px;margin-top:8px}
+.g2 div{min-width:0}.g2 b{display:block;font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g2 span{display:block;font-size:21px;color:#6b5a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .txt{font-size:31px;margin-top:10px;font-weight:500;line-height:1.3}
-.bas{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:14px}
+.bas{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;gap:14px}
 .next{display:flex;justify-content:space-between;align-items:center;background:#4b2a7b;color:#fff;border:5px solid #2b1d3a;box-shadow:10px 10px 0 #2b1d3a;border-radius:20px;padding:16px 32px;font-weight:700;letter-spacing:4px;font-size:28px}
 .next b{font-family:Righteous;font-weight:400;color:#ffd23f;font-size:50px;letter-spacing:1px}
 .cta{text-align:center;font-weight:700;font-size:32px;color:#e2207e;letter-spacing:2px}
@@ -129,6 +137,14 @@ h2{font-family:Righteous;font-weight:400;color:#ffd23f;font-size:54px;margin-top
 // Si le contenu déborde, on retire les blocs les moins importants (bienvenue, puis badges)
 document.fonts.ready.then(()=>{const w=document.getElementById('w');
 const trop=()=>w.scrollHeight>w.clientHeight+2;
+// 1) d'abord retirer la bienvenue, 2) puis réduire la grille des badges (garder au moins 2 + « autres »), 3) puis enlever des blocs
+const bv=w.querySelector('.bloc-bienvenue'); if(trop()&&bv) bv.remove();
+const g=w.querySelector('.g2'); const tot=${(r.badges||[]).length};
+if(g){let plus=w.querySelector('.plus');
+  while(trop()&&g.children.length>2){g.lastElementChild.remove();
+    const rest=tot-g.children.length;
+    if(!plus){plus=document.createElement('div');plus.className='ln plus';g.after(plus);}
+    plus.textContent='+ '+rest+' autre'+(rest>1?'s':'');}}
 const blocs=[...w.querySelectorAll('.bloc')].reverse();
 for(const b of blocs){if(!trop())break;b.remove();}
 document.body.dataset.ok=1;});
