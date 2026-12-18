@@ -11,10 +11,9 @@ import { getPhoto, photosEnabled } from "./lib/photos.mjs";
 import nodemailer from "nodemailer";
 
 const MODE = (process.env.PORTRAITS || "regional").toLowerCase(), OUT = "out", LJ = path.join(OUT, "latest.json"), ST = path.join(OUT, "state.json");
+
 if (process.env.ALERTE_TEST) {   // essai du mail d'alerte, sans rien publier
-  const { default: nm } = await import("nodemailer");
-  const user = process.env.GMAIL_USER.trim(), pass = process.env.GMAIL_APP_PASSWORD.replace(/\s/g, "");
-  await nm.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user, pass } }).sendMail({ from: user, to: user, subject: "TEST – Photos manquantes", text: "Ceci est un essai de l'alerte « photo manquante » du robot story-compet. Rien n'a été publié." });
+  await alerte({ nom: "TEST – exemple de compétition", ville: "LORIENT" }, ["EXEMPLE Nageur", "LE TEST Nageuse"]);
   console.log("Mail d'essai envoyé."); process.exit(0);
 }
 if (MODE === "non" || !fs.existsSync(LJ)) process.exit(0);
@@ -27,10 +26,14 @@ const ville = v => v.toLowerCase().replace(/(^|[\s'-])\p{L}/gu, m => m.toUpperCa
 async function alerte(c, sans) {
   const user = (process.env.GMAIL_USER || "").trim(), pass = (process.env.GMAIL_APP_PASSWORD || "").replace(/\s/g, "");
   if (!user || !pass) throw new Error("GMAIL_USER / GMAIL_APP_PASSWORD manquants");
+  // "MALIVET Nolwenn" -> "Nolwenn Malivet"
+  const joli = n => { const { nom, prenom } = splitName(n); return `${prenom} ${nom.charAt(0) + nom.slice(1).toLowerCase().replace(/([ -])(\p{L})/gu, (m, s, l) => s + l.toUpperCase())}`; };
+  const noms = sans.map(joli);
   const t = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user, pass } });
-  await t.sendMail({ from: user, to: process.env.ALERTE_MAIL || user, subject: `Photos manquantes : ${c.nom}`,
-    text: `Bonjour Vincent,\n\nLes stories portraits de « ${c.nom} » (${c.ville}, ${c.du}) ne sont PAS publiées : il manque la photo de ${sans.length} nageur(s) :\n\n${sans.map(n => "- " + n).join("\n")}\n\nEnvoie ces photos à Claude (nommées « NOM Prénom »). Dès qu'elles sont ajoutées, le robot publiera les portraits de tout le groupe au passage suivant.\n\nLe robot story-compet` });
+  await t.sendMail({ from: user, to: process.env.ALERTE_MAIL || user, subject: `Manque photo de ${noms.join(", ")}`,
+    text: `Manque photo de :\n${noms.map(n => "- " + n).join("\n")}\n\nCompétition : ${c.nom} (${c.ville}).\nAucun portrait n'est publié tant que ces photos manquent. Envoie-les à Claude, le robot publiera tout le groupe au passage suivant.` });
 }
+
 
 let b = null;
 for (const c of list) {
