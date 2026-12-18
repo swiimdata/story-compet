@@ -5,8 +5,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
-import { htmlBust } from "./lib/render-nageurs.mjs";
-import { splitName } from "./lib/render.mjs";
+import { htmlBust, html as htmlGroupe } from "./lib/render-nageurs.mjs";
+import { splitName, fmtDates } from "./lib/render.mjs";
 import { getPhoto, photosEnabled } from "./lib/photos.mjs";
 import nodemailer from "nodemailer";
 
@@ -37,7 +37,7 @@ async function alerte(c, sans) {
 
 let b = null;
 for (const c of list) {
-  c.portraits = [];
+  c.portraits = []; c.groupes = [];
   if (state.done["pt-" + c.id]) { console.log(`Portraits déjà publiés : ${c.nom}`); continue; }
   if (MODE !== "tous" && !/r[ée]gional|national/i.test(c.lv || "")) { console.log(`Pas de portraits (niveau « ${c.lv || "?"} ») : ${c.nom}`); continue; }
   // Règle de Vincent : s'il manque UNE photo, on ne publie AUCUN portrait du groupe et on le prévient par mail
@@ -62,7 +62,19 @@ for (const c of list) {
     await p.screenshot({ path: file, type: "jpeg", quality: 92 }); await p.close();
     c.portraits.push({ file, nom: name });
   }
-  console.log(`${c.nom} : ${c.portraits.length} portrait(s)`);
+  // Publication : 4 nageurs par image (photo ronde + nages avec jour et heure), format 1080×1350
+  const nag = c.liste.filter(n => ((c.evd || {})[n] || []).length).map(n => ({ ...splitName(n), annee: (n.match(/\((\d{4})\)/) || [])[1], png: photos.get(n), ev: c.evd[n] }));
+  const sous = [ville(c.ville || "").toUpperCase(), fmtDates(c.du, c.au).replace(/ 20\d\d$/, "").replace(/^DU (\d+) AU /, "$1 – "), c.po ? c.po + " M" : ""].filter(Boolean).join(" · ");
+  const gs = []; for (let i = 0; i < nag.length; i += 4) gs.push(nag.slice(i, i + 4));
+  for (let g = 0; g < gs.length; g++) {
+    b ||= await chromium.launch();
+    const file = path.join(OUT, `${c.id}-groupe-${g + 1}.jpg`), p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
+    await p.setContent(htmlGroupe(gs[g], titre(c.nom), sous, g + 1, gs.length, null, true), { waitUntil: "load" });
+    await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(1200);
+    await p.screenshot({ path: file, type: "jpeg", quality: 92 }); await p.close();
+    c.groupes.push(file);
+  }
+  console.log(`${c.nom} : ${c.portraits.length} story(s) portrait, ${c.groupes.length} image(s) de publication`);
 }
 if (b) await b.close();
 fs.writeFileSync(LJ, JSON.stringify(list, null, 2));

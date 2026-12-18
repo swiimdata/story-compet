@@ -3,7 +3,7 @@
 // Les images doivent être accessibles publiquement : IMG_BASE = adresse publique du dossier du dépôt.
 import fs from "node:fs";
 import { storyTags, goodTags, igOf } from "./lib/tags.mjs";
-import { fbEnabled, fbPhoto } from "./lib/fb.mjs";
+import { fbEnabled, fbPhoto, fbPhotos } from "./lib/fb.mjs";
 
 const TOKEN = (process.env.IG_TOKEN || "").trim(), USER = (process.env.IG_USER_ID || "me").trim();
 const BASE = (process.env.IMG_BASE || "").replace(/\/$/, "");
@@ -39,6 +39,21 @@ async function publishOne(file, extra) {
   return (await call(`/${USER}/media_publish`, { creation_id: id })).id;
 }
 
+// Carrousel : plusieurs images dans une seule publication
+async function publishCarousel(files, caption) {
+  const kids = [];
+  for (const f of files) {
+    const { id } = await call(`/${USER}/media`, { image_url: `${BASE}/${f}?v=${Date.now()}`, is_carousel_item: "true" });
+    for (let k = 0; k < 20; k++) { const st = await call(`/${id}`, { fields: "status_code" }, "GET"); if (st.status_code === "FINISHED") break; if (st.status_code === "ERROR") throw new Error("Instagram n'a pas pu lire " + f); await sleep(3000); }
+    kids.push(id);
+  }
+  const { id } = await call(`/${USER}/media`, { media_type: "CAROUSEL", children: kids.join(","), caption });
+  for (let k = 0; k < 20; k++) { const st = await call(`/${id}`, { fields: "status_code" }, "GET"); if (st.status_code === "FINISHED") break; await sleep(3000); }
+  try { return (await call(`/${USER}/media_publish`, { creation_id: id })).id; }
+  catch (e) { await sleep(8000); return (await call(`/${USER}/media_publish`, { creation_id: id })).id; }
+}
+const prenoms = c => { const p = (c.liste || []).map(n => n.replace(/\s*\(\d{4}\)/, "").split(" ").filter(w => /[a-zà-ÿ]/.test(w)).join(" ")); return p.length > 1 ? p.slice(0, -1).join(", ") + " et " + p.at(-1) : p[0] || ""; };
+
 let fail = 0;
 for (const c of list) {
   if (state.done[c.id] && !process.env.FORCE) { console.log(`Déjà publié : ${c.nom}`); continue; }
@@ -55,15 +70,32 @@ for (const c of list) {
         console.log("Story publiée :", await publishOne(c.story, { media_type: "STORIES", ...(ok ? { user_tags: ok } : {}) }), ok ? `(${JSON.parse(ok).length} tags)` : "sans tags");
       }
     }
-    if (MODE.includes("post")) console.log("Post publié :", await publishOne(c.post, { caption }));
+    // Compétition régionale/nationale avec toutes les photos : annonce + images « 4 nageurs » dans la même publication
+    const grp = (c.groupes || []).length && !state.done["gp-" + c.id] ? c.groupes : [];
+    const cap = grp.length ? caption.replace(/\n\n/, `\n${prenoms(c)} : fais défiler pour voir leurs épreuves et leurs horaires 👉\n\n`) : caption;
+    if (MODE.includes("post")) {
+      console.log("Post publié :", grp.length ? await publishCarousel([c.post, ...grp], cap) : await publishOne(c.post, { caption }));
+      if (grp.length) state.done["gp-" + c.id] = new Date().toISOString();
+    }
     state.done[c.id] = new Date().toISOString();
     for (const m of c.merged || []) state.done[m] = state.done[c.id];
     if (fbEnabled() && MODE.includes("post") && !state.done["fb-" + c.id]) {
-      try { console.log("Facebook publié :", await fbPhoto(`${BASE}/${c.post}`, caption)); state.done["fb-" + c.id] = new Date().toISOString(); }
+      try { console.log("Facebook publié :", grp.length ? await fbPhotos([c.post, ...grp].map(f => `${BASE}/${f}`), cap) : await fbPhoto(`${BASE}/${c.post}`, caption)); state.done["fb-" + c.id] = new Date().toISOString(); }
       catch (e) { console.error(e.message); }
     }
   } catch (e) { fail++; console.error(`Échec pour ${c.nom} : ${e.message}`); }
 }
+// Photos arrivées après l'annonce : publication « 4 nageurs par image » à part (Instagram + Facebook)
+for (const c of list) {
+  if (!(c.groupes || []).length || state.done["gp-" + c.id] || !state.done[c.id] || !MODE.includes("post")) continue;
+  const NOM = process.env.CLUB_NOM || "Lorient Natation", SLOGAN = process.env.SLOGAN || "GO LORIENT GO 🟣⚪";
+  const n = (c.liste || []).length, cap = `Ils sont ${n} à défendre les couleurs de ${NOM} au ${c.nom.replace(/\s*[-–]\s*[A-ZÉÈ][a-zéèëï]+(?:[ -][A-ZÉÈ][a-zéèëï]+)+\s*$/, "")}, à ${c.ville.charAt(0) + c.ville.slice(1).toLowerCase()} 🏊\n\n${prenoms(c)} : fais défiler pour retrouver leurs épreuves et leurs horaires 👉\n\n${SLOGAN}`;
+  try {
+    console.log("Publication nageurs :", await publishCarousel(c.groupes, cap)); state.done["gp-" + c.id] = new Date().toISOString();
+    if (fbEnabled()) try { console.log("Facebook :", await fbPhotos(c.groupes.map(f => `${BASE}/${f}`), cap)); } catch (e) { console.error(e.message); }
+  } catch (e) { fail++; console.error(`Échec publication nageurs ${c.nom} : ${e.message}`); }
+}
+
 // Stories portraits (une par nageur), avec identification du nageur quand Instagram l'accepte (compte public)
 for (const c of list) {
   if (!(c.portraits || []).length || state.done["pt-" + c.id] || !MODE.includes("story")) continue;
