@@ -31,3 +31,7 @@ Le dernier jour de chaque mois à 21h, le workflow « Défi du Million — bilan
 - **Variable** `DEFI_API` : adresse de l'appli web Apps Script du défi (se termine par `/exec`). Sans elle, le workflow ne fait rien.
 - **Variable** `DEFI_PUBLIER` = `non` pour couper seulement cette story (la variable `PUBLIER` = `non` coupe tout).
 - Essai à la main : Actions › « Défi du Million — bilan du mois » › Run workflow, mois `AAAA-MM`, publier = non → l'image est dans les artefacts.
+
+## Publier une image à la demande
+1. Déposer l'image dans le dossier `perso/` (story 1080×1920, post 1080×1350).
+2. Actions → « Publier une image » → Run workflow : chemin de la story et/ou du post, texte du post, Facebook oui/non.

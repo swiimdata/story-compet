@@ -1,0 +1,43 @@
+name: Publier une image
+
+# Publication à la demande d'un visuel déposé dans le dossier perso/ (story et/ou post Instagram, + Facebook pour le post).
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "Image(s) pour la story (ex. perso/noel-story.jpg ; plusieurs séparées par des virgules). Vide = pas de story"
+        default: ""
+      post:
+        description: "Image pour le post (ex. perso/noel-post.jpg). Vide = pas de post"
+        default: ""
+      texte:
+        description: "Texte du post (\\n pour aller à la ligne)"
+        default: ""
+      facebook:
+        description: "Mettre aussi le post sur la page Facebook ?"
+        type: choice
+        options: ["oui", "non"]
+        default: "oui"
+
+concurrency: story-compet
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publier
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IMG_BASE: https://raw.githubusercontent.com/${{ github.repository }}/main
+          STORY: ${{ inputs.story }}
+          POST: ${{ inputs.post }}
+          TEXTE: ${{ inputs.texte }}
+          FACEBOOK: ${{ inputs.facebook }}
+        run: node publish-image.mjs
