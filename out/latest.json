@@ -273,43 +273,7 @@
     },
     "story": "out/95461-story.jpg",
     "post": "out/95461-post.jpg",
-    "portraits": [
-      {
-        "file": "out/95461-portrait-1.jpg",
-        "nom": "BOURE Louis (2008)"
-      },
-      {
-        "file": "out/95461-portrait-2.jpg",
-        "nom": "GUILLEMOTO Gatien (2010)"
-      },
-      {
-        "file": "out/95461-portrait-3.jpg",
-        "nom": "CORDEROCH Rose (2009)"
-      },
-      {
-        "file": "out/95461-portrait-4.jpg",
-        "nom": "ENTZMANN Naoline (2012)"
-      },
-      {
-        "file": "out/95461-portrait-5.jpg",
-        "nom": "LE BOURSICO Bleuenn (2008)"
-      },
-      {
-        "file": "out/95461-portrait-6.jpg",
-        "nom": "MALIVET Nolwenn (2006)"
-      },
-      {
-        "file": "out/95461-portrait-7.jpg",
-        "nom": "PETIT Soline (2012)"
-      },
-      {
-        "file": "out/95461-portrait-8.jpg",
-        "nom": "ROUSSERY-LOMENECH Tiyah (2011)"
-      }
-    ],
-    "groupes": [
-      "out/95461-groupe-1.jpg",
-      "out/95461-groupe-2.jpg"
-    ]
+    "portraits": [],
+    "groupes": []
   }
 ]
