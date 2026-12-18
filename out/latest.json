@@ -18,7 +18,63 @@
       "ROUSSERY-LOMENECH Tiyah (2011)"
     ],
     "po": "50",
+    "lv": "Régional",
+    "ev": {
+      "ENTZMANN Naoline (2012)": [
+        "50 NL",
+        "50 Dos",
+        "100 Dos",
+        "200 Dos",
+        "100 NL"
+      ],
+      "LE BOURSICO Bleuenn (2008)": [
+        "50 NL",
+        "50 Dos",
+        "100 Dos",
+        "200 Dos",
+        "100 NL"
+      ],
+      "ROUSSERY-LOMENECH Tiyah (2011)": [
+        "50 NL",
+        "50 Dos",
+        "100 Dos",
+        "200 Dos",
+        "100 NL"
+      ],
+      "GUILLEMOTO Gatien (2010)": [
+        "50 NL",
+        "50 Dos",
+        "200 NL",
+        "100 Dos",
+        "100 Pap",
+        "100 NL"
+      ],
+      "CORDEROCH Rose (2009)": [
+        "50 Br",
+        "100 Br",
+        "100 NL"
+      ],
+      "PETIT Soline (2012)": [
+        "50 Br",
+        "100 Br",
+        "200 4N",
+        "200 Br"
+      ],
+      "MALIVET Nolwenn (2006)": [
+        "50 Pap",
+        "200 NL",
+        "200 4N",
+        "200 Br",
+        "100 NL"
+      ],
+      "BOURE Louis (2008)": [
+        "50 Pap",
+        "200 NL",
+        "100 NL"
+      ]
+    },
     "story": "out/95461-story.jpg",
-    "post": "out/95461-post.jpg"
+    "post": "out/95461-post.jpg",
+    "portraits": []
   }
 ]
