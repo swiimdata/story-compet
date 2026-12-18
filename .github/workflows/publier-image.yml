@@ -8,7 +8,7 @@ on:
         description: "Image(s) pour la story (ex. perso/noel-story.jpg ; plusieurs séparées par des virgules). Vide = pas de story"
         default: ""
       post:
-        description: "Image pour le post (ex. perso/noel-post.jpg). Vide = pas de post"
+        description: "Image(s) pour le post (plusieurs séparées par des virgules = carrousel). Vide = pas de post"
         default: ""
       texte:
         description: "Texte du post (\\n pour aller à la ligne)"
