@@ -14,6 +14,7 @@ const STORY = (process.env.STORY || "").split(",").map(s => s.trim()).filter(Boo
 const POST = (process.env.POST || "").split(",").map(s => s.trim()).filter(Boolean);   // plusieurs images = carrousel
 const TEXTE = (process.env.TEXTE || "").replace(/\\n/g, "\n");
 const FB = (process.env.FACEBOOK || "oui") === "oui";
+const STAGS = (process.env.STORY_TAGS || "").split(",").map(s => s.trim().replace(/^@/, ""));   // un compte à identifier par story (même ordre)
 if (!TOKEN || !BASE) { console.error("IG_TOKEN ou IMG_BASE manquant."); process.exit(1); }
 if (!STORY.length && !POST.length) { console.error("Rien à publier : indique une image STORY et/ou POST."); process.exit(1); }
 
@@ -56,7 +57,10 @@ async function publishOne(file, extra) {
 }
 
 let fail = 0;
-for (const f of STORY) {
+for (const [i, f] of STORY.entries()) {
+  const tag = STAGS[i] ? JSON.stringify([{ username: STAGS[i], x: 0.75, y: 0.3 }]) : null;
+  if (tag) try { console.log(`Story publiée (${f}) avec identification @${STAGS[i]} :`, await publishOne(f, { media_type: "STORIES", user_tags: tag })); continue; }
+    catch (e) { console.log(`Identification @${STAGS[i]} refusée par Instagram (${e.message}) : publication sans.`); }
   try { console.log(`Story publiée (${f}) :`, await publishOne(f, { media_type: "STORIES" })); }
   catch (e) { fail++; console.error(`Échec story ${f} : ${e.message}`); }
 }

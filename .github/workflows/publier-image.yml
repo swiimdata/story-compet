@@ -10,6 +10,9 @@ on:
       post:
         description: "Image(s) pour le post (plusieurs séparées par des virgules = carrousel). Vide = pas de post"
         default: ""
+      tags:
+        description: "Comptes à identifier dans les stories (un par story, même ordre, séparés par des virgules)"
+        default: ""
       texte:
         description: "Texte du post (\\n pour aller à la ligne)"
         default: ""
@@ -39,5 +42,6 @@ jobs:
           STORY: ${{ inputs.story }}
           POST: ${{ inputs.post }}
           TEXTE: ${{ inputs.texte }}
+          STORY_TAGS: ${{ inputs.tags }}
           FACEBOOK: ${{ inputs.facebook }}
         run: node publish-image.mjs
