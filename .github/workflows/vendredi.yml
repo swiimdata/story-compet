@@ -43,6 +43,12 @@ jobs:
           SLOGAN_VISUEL: ${{ vars.SLOGAN_VISUEL || 'GO LORIENT GO' }}
         run: node run.mjs
 
+      - name: Portraits des nageurs (compétitions régionales et nationales)
+        env:
+          PHOTOS_KEY: ${{ secrets.PHOTOS_KEY }}
+          PORTRAITS: ${{ vars.PORTRAITS || 'regional' }}
+        run: node portraits.mjs
+
       - name: Mettre les images en ligne (dossier out/ du dépôt)
         run: |
           git config user.name "robot-story"

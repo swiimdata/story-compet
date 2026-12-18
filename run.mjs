@@ -63,7 +63,10 @@ if (DEMO) {
         const sw = [...new Set(p.s.filter((s, i) => withEv.has(i)).map(s => s.n))];
         if (p.s.length && !sw.length) log(`… ${c.id} ${c.ti} : ${p.s.length} nageurs inscrits mais start list pas encore remplie, on réessaiera`);
         else if (sw.length < p.s.length) log(`⚠ ${c.id} ${c.ti} : ${p.s.length - sw.length} nageur(s) sans épreuve placée, ignoré(s)`);
-        if (sw.length && sw.length >= MIN) { found.push({ ...c, po: c.po || p.po, swimmers: sw }); log(`✔ ${c.id} ${c.ti} : ${sw.length} nageurs`); }
+        // Épreuves individuelles de chaque nageur, dans l'ordre du programme (pour les portraits)
+        const ev = {};
+        for (const e of [...p.e].sort((a, b) => a.d - b.d || a.h - b.h)) if (!/x/.test(e.ev)) { const n = p.s[e.i].n; (ev[n] ||= []).includes(e.ev) || ev[n].push(e.ev); }
+        if (sw.length && sw.length >= MIN) { found.push({ ...c, po: c.po || p.po, swimmers: sw, ev }); log(`✔ ${c.id} ${c.ti} : ${sw.length} nageurs`); }
       } catch (e) { log(`✖ ${c.id} ${e.message}`); }
     }
   }));
@@ -75,7 +78,7 @@ if (DEMO) {
   for (const x of found.filter(x => SAT.test(x.ti))) {
     const main = closest(x.ti, found.filter(m => m !== x && !SAT.test(m.ti) && m.city === x.city && key(m.d1) <= key(x.d2) && key(x.d1) <= key(m.d2)));
     if (!main) continue;
-    main.swimmers = [...new Set([...main.swimmers, ...x.swimmers])]; main.merged = [...(main.merged || []), x.id]; x.drop = true;
+    main.swimmers = [...new Set([...main.swimmers, ...x.swimmers])]; main.ev = { ...(x.ev || {}), ...(main.ev || {}) }; main.merged = [...(main.merged || []), x.id]; x.drop = true;
     log(`↳ ${x.ti} fusionnée dans ${main.ti}`);
   }
   found = found.filter(x => !x.drop);
@@ -92,6 +95,6 @@ for (const c of found.sort((a, b) => key(a.d1).localeCompare(key(b.d1)))) {
 await browser.close();
 
 fs.writeFileSync(path.join(OUT, "latest.json"), JSON.stringify(results.map(r => ({
-  id: r.c.id, merged: r.c.merged || [], nom: r.c.ti, ville: r.c.city, du: r.c.d1, au: r.c.d2, nageurs: r.c.swimmers.length, liste: r.c.swimmers, po: r.c.po, story: r.story, post: r.post,
+  id: r.c.id, merged: r.c.merged || [], nom: r.c.ti, ville: r.c.city, du: r.c.d1, au: r.c.d2, nageurs: r.c.swimmers.length, liste: r.c.swimmers, po: r.c.po, lv: r.c.lv || "", ev: r.c.ev || {}, story: r.story, post: r.post, portraits: r.portraits || [],
 })), null, 2));
 

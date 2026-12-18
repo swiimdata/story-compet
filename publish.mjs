@@ -2,7 +2,7 @@
 // Variables (secrets GitHub) : IG_TOKEN (clé d'accès Instagram), IG_USER_ID (facultatif, sinon "me")
 // Les images doivent être accessibles publiquement : IMG_BASE = adresse publique du dossier du dépôt.
 import fs from "node:fs";
-import { storyTags, goodTags } from "./lib/tags.mjs";
+import { storyTags, goodTags, igOf } from "./lib/tags.mjs";
 import { fbEnabled, fbPhoto } from "./lib/fb.mjs";
 
 const TOKEN = (process.env.IG_TOKEN || "").trim(), USER = (process.env.IG_USER_ID || "me").trim();
@@ -63,6 +63,20 @@ for (const c of list) {
       catch (e) { console.error(e.message); }
     }
   } catch (e) { fail++; console.error(`Échec pour ${c.nom} : ${e.message}`); }
+}
+// Stories portraits (une par nageur), avec identification du nageur quand Instagram l'accepte (compte public)
+for (const c of list) {
+  if (!(c.portraits || []).length || state.done["pt-" + c.id] || !MODE.includes("story")) continue;
+  let ok = 0;
+  for (const pt of c.portraits) {
+    const ig = igOf(pt.nom), tag = ig ? JSON.stringify([{ username: ig, x: 0.75, y: 0.25 }]) : null;
+    try {
+      if (tag) try { await publishOne(pt.file, { media_type: "STORIES", user_tags: tag }); ok++; console.log(`Portrait publié (${pt.file}) avec identification`); continue; }
+        catch (e) { console.log(`Identification refusée pour ${pt.file} (compte privé ?) : publication sans`); }
+      await publishOne(pt.file, { media_type: "STORIES" }); ok++; console.log(`Portrait publié (${pt.file})`);
+    } catch (e) { fail++; console.error(`Échec portrait ${pt.file} : ${e.message}`); }
+  }
+  if (ok) state.done["pt-" + c.id] = new Date().toISOString();
 }
 fs.writeFileSync(STATE, JSON.stringify(state, null, 2));
 process.exit(fail ? 1 : 0);

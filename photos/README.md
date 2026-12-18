@@ -1,8 +1,8 @@
 # Photos des nageurs (chiffrées)
 
-`nageurs.tar.gz.enc` contient, chiffrées (AES-256), les photos des nageurs :
-- `photos/buste/NOM Prénom.png` : buste détouré (stories portraits)
-- `photos/originales/NOM Prénom.jpg` : photo d'origine
+Chaque fichier `.enc` est le buste détouré d'un nageur, chiffré :
+- pour **ajouter** une photo, la clé publique `cle-publique.pem` suffit : `node lib/photos.mjs ajouter "NOM Prénom" buste.png`
+- seul le robot peut les **ouvrir**, avec la clé privée rangée dans le secret GitHub `PHOTOS_KEY`
+- le nom de chaque fichier est une empreinte du nom du nageur : aucun nom lisible dans le dépôt
 
-Le mot de passe est dans le secret GitHub `PHOTOS_PASS` (jamais en clair dans le dépôt).
-Déchiffrer : `PHOTOS_PASS=... sh photos/ouvrir.sh` → crée le dossier `photos/` local (ignoré par git).
+Le robot s'en sert pour les stories « portraits » (une par nageur) des compétitions régionales et nationales.

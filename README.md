@@ -35,3 +35,8 @@ Le dernier jour de chaque mois à 21h, le workflow « Défi du Million — bilan
 ## Publier une image à la demande
 1. Déposer l'image dans le dossier `perso/` (story 1080×1920, post 1080×1350).
 2. Actions → « Publier une image » → Run workflow : chemin de la story et/ou du post, texte du post, Facebook oui/non.
+
+## Stories portraits (compétitions régionales et nationales)
+À chaque annonce, le robot publie aussi une story par nageur qui a une photo : buste détouré, nom, nages (sans jours ni horaires),
+et identifie le nageur quand son compte Instagram le permet. Photos chiffrées dans `photos/` (secret `PHOTOS_KEY`).
+Variable `PORTRAITS` : `regional` (défaut), `tous` ou `non`.
