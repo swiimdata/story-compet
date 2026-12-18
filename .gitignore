@@ -1,3 +1,4 @@
 node_modules/
 out/demo-*
 new_token.txt
+.photos/
