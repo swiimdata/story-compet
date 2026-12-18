@@ -2,6 +2,12 @@ name: Test brouillon Gmail
 
 on:
   workflow_dispatch:
+    inputs:
+      quoi:
+        description: "Brouillon presse d'essai, ou mail d'alerte « photo manquante » d'essai"
+        type: choice
+        options: ["brouillon", "alerte"]
+        default: "brouillon"
 
 jobs:
   test:
@@ -13,8 +19,16 @@ jobs:
           node-version: 22
       - run: npm ci
       - name: Brouillon d'essai adressé à soi-même
+        if: ${{ inputs.quoi != 'alerte' }}
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           PRESS_TEST: "1"
         run: node press-draft.mjs
+      - name: Mail d'alerte d'essai
+        if: ${{ inputs.quoi == 'alerte' }}
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERTE_TEST: "1"
+        run: node portraits.mjs

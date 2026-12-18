@@ -47,6 +47,8 @@ jobs:
         env:
           PHOTOS_KEY: ${{ secrets.PHOTOS_KEY }}
           PORTRAITS: ${{ vars.PORTRAITS || 'regional' }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: node portraits.mjs
 
       - name: Mettre les images en ligne (dossier out/ du dépôt)
