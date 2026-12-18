@@ -12,6 +12,11 @@ on:
         type: choice
         options: ["non", "oui", "test-cle"]
         default: "non"
+      essai_portraits:
+        description: "Refaire les portraits même s'ils sont déjà publiés (essai, avec publier = non)"
+        type: choice
+        options: ["non", "oui"]
+        default: "non"
 
 permissions:
   contents: write
@@ -47,6 +52,7 @@ jobs:
         env:
           PHOTOS_KEY: ${{ secrets.PHOTOS_KEY }}
           PORTRAITS: ${{ vars.PORTRAITS || 'regional' }}
+          PT_FORCE: ${{ inputs.essai_portraits == 'oui' && '1' || '' }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: node portraits.mjs

@@ -38,7 +38,7 @@ async function alerte(c, sans) {
 let b = null;
 for (const c of list) {
   c.portraits = []; c.groupes = [];
-  if (state.done["pt-" + c.id]) { console.log(`Portraits déjà publiés : ${c.nom}`); continue; }
+  if (state.done["pt-" + c.id] && !process.env.PT_FORCE) { console.log(`Portraits déjà publiés : ${c.nom}`); continue; }
   if (MODE !== "tous" && !/r[ée]gional|national/i.test(c.lv || "")) { console.log(`Pas de portraits (niveau « ${c.lv || "?"} ») : ${c.nom}`); continue; }
   // Règle de Vincent : s'il manque UNE photo, on ne publie AUCUN portrait du groupe et on le prévient par mail
   const photos = new Map(c.liste.map(n => [n, getPhoto(n)]));
