@@ -27,7 +27,7 @@ async function call(p, params, method = "POST") {
   return j;
 }
 async function ready(id, what) {
-  for (let k = 0; k < 20; k++) {
+  for (let k = 0; k < 60; k++) {
     const s = await call(`/${id}`, { fields: "status_code" }, "GET");
     if (s.status_code === "FINISHED") return;
     if (s.status_code === "ERROR") throw new Error("Instagram n'a pas pu lire " + what);
@@ -43,9 +43,9 @@ async function publishCarousel(files, caption) {
   catch (e) { await sleep(8000); return (await call(`/${USER}/media_publish`, { creation_id: id })).id; }
 }
 async function publishOne(file, extra) {
-  const image_url = `${BASE}/${file}?v=${Date.now()}`;
-  const { id } = await call(`/${USER}/media`, { image_url, ...extra });
-  for (let k = 0; k < 20; k++) {
+  const url = `${BASE}/${file}?v=${Date.now()}`, video = /\.mp4$/i.test(file);   // vidéo (story animée) ou image
+  const { id } = await call(`/${USER}/media`, video ? { video_url: url, ...extra } : { image_url: url, ...extra });
+  for (let k = 0; k < 60; k++) {
     const s = await call(`/${id}`, { fields: "status_code" }, "GET");
     if (s.status_code === "FINISHED") break;
     if (s.status_code === "ERROR") throw new Error("Instagram n'a pas pu lire l'image " + image_url);
