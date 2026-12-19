@@ -1,1 +1,59 @@
-[]
+[
+  {
+    "id": "95431",
+    "merged": [],
+    "nom": "7es Championnats de France U13 - Lucien ZINS",
+    "ville": "CHOLET",
+    "du": "17/12/2026",
+    "au": "19/12/2026",
+    "podiums": [],
+    "mpp": [
+      {
+        "n": "TANGUY Oriane (2014)",
+        "f": true,
+        "ev": "50 Pap",
+        "t": "32.23",
+        "gain": 0.6700000000000017
+      },
+      {
+        "n": "TANGUY Oriane (2014)",
+        "f": true,
+        "ev": "100 NL",
+        "t": "1:04.84",
+        "gain": 0.7399999999999949
+      }
+    ],
+    "records": [
+      {
+        "n": "TANGUY Oriane (2014)",
+        "f": true,
+        "ev": "50 Pap",
+        "t": "32.23",
+        "cat": "12"
+      },
+      {
+        "n": "TANGUY Oriane (2014)",
+        "f": true,
+        "ev": "100 NL",
+        "t": "1:04.84",
+        "cat": "12"
+      },
+      {
+        "n": "TANGUY Oriane (2014)",
+        "f": true,
+        "ev": "200 NL",
+        "t": "2:25.25",
+        "cat": "12"
+      }
+    ],
+    "noms": [
+      "TANGUY Oriane (2014)"
+    ],
+    "swimmers": 1,
+    "races": 6,
+    "done": 6,
+    "total": 6,
+    "post": "out/res-95431-post.jpg",
+    "story": "out/res-95431-story.jpg"
+  }
+]
