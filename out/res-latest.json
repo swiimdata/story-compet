@@ -1,59 +1,176 @@
 [
   {
-    "id": "95431",
+    "id": "95461",
     "merged": [],
-    "nom": "7es Championnats de France U13 - Lucien ZINS",
-    "ville": "CHOLET",
-    "du": "17/12/2026",
-    "au": "19/12/2026",
+    "nom": "Championnat de l'Ouest hiver-Michel Sauget",
+    "ville": "TOURS",
+    "du": "18/12/2026",
+    "au": "20/12/2026",
     "podiums": [],
     "mpp": [
       {
-        "n": "TANGUY Oriane (2014)",
-        "f": true,
-        "ev": "50 Pap",
-        "t": "32.23",
-        "gain": 0.6700000000000017
+        "n": "GUILLEMOTO Gatien (2010)",
+        "f": false,
+        "ev": "50 Dos",
+        "t": "28.38",
+        "gain": 0.46000000000000085
       },
       {
-        "n": "TANGUY Oriane (2014)",
+        "n": "PETIT Soline (2012)",
+        "f": true,
+        "ev": "50 Br",
+        "t": "38.43",
+        "gain": 0.28000000000000114
+      },
+      {
+        "n": "GUILLEMOTO Gatien (2010)",
+        "f": false,
+        "ev": "50 NL",
+        "t": "25.03",
+        "gain": 0.14000000000000057
+      },
+      {
+        "n": "ENTZMANN Naoline (2012)",
+        "f": true,
+        "ev": "50 NL",
+        "t": "30.41",
+        "gain": 0.0799999999999983
+      },
+      {
+        "n": "BOURE Louis (2008)",
+        "f": false,
+        "ev": "50 Pap",
+        "t": "27.82",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "BOURE Louis (2008)",
+        "f": false,
+        "ev": "200 NL",
+        "t": "2:12.48",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "CORDEROCH Rose (2009)",
+        "f": true,
+        "ev": "50 Br",
+        "t": "37.52",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "CORDEROCH Rose (2009)",
         "f": true,
         "ev": "100 NL",
-        "t": "1:04.84",
-        "gain": 0.7399999999999949
+        "t": "1:07.12",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "ENTZMANN Naoline (2012)",
+        "f": true,
+        "ev": "200 Dos",
+        "t": "2:48.42",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "ENTZMANN Naoline (2012)",
+        "f": true,
+        "ev": "100 NL",
+        "t": "1:07.13",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "LE BOURSICO Bleuenn (2008)",
+        "f": true,
+        "ev": "50 NL",
+        "t": "29.16",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "MALIVET Nolwenn (2006)",
+        "f": true,
+        "ev": "50 Pap",
+        "t": "31.55",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "MALIVET Nolwenn (2006)",
+        "f": true,
+        "ev": "200 Br",
+        "t": "3:00.27",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "PETIT Soline (2012)",
+        "f": true,
+        "ev": "200 Br",
+        "t": "3:10.23",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "ROUSSERY-LOMENECH Tiyah (2011)",
+        "f": true,
+        "ev": "50 NL",
+        "t": "29.55",
+        "gain": null,
+        "first": true
+      },
+      {
+        "n": "ROUSSERY-LOMENECH Tiyah (2011)",
+        "f": true,
+        "ev": "100 NL",
+        "t": "1:04.80",
+        "gain": null,
+        "first": true
       }
     ],
     "records": [
       {
-        "n": "TANGUY Oriane (2014)",
-        "f": true,
-        "ev": "50 Pap",
-        "t": "32.23",
-        "cat": "12"
+        "n": "GUILLEMOTO Gatien (2010)",
+        "f": false,
+        "ev": "50 NL",
+        "t": "25.03",
+        "cat": "16"
       },
       {
-        "n": "TANGUY Oriane (2014)",
-        "f": true,
-        "ev": "100 NL",
-        "t": "1:04.84",
-        "cat": "12"
+        "n": "GUILLEMOTO Gatien (2010)",
+        "f": false,
+        "ev": "50 Dos",
+        "t": "28.38",
+        "cat": "16"
       },
       {
-        "n": "TANGUY Oriane (2014)",
+        "n": "PETIT Soline (2012)",
         "f": true,
-        "ev": "200 NL",
-        "t": "2:25.25",
-        "cat": "12"
+        "ev": "50 Br",
+        "t": "38.43",
+        "cat": "14"
       }
     ],
     "noms": [
-      "TANGUY Oriane (2014)"
+      "BOURE Louis (2008)",
+      "GUILLEMOTO Gatien (2010)",
+      "CORDEROCH Rose (2009)",
+      "ENTZMANN Naoline (2012)",
+      "LE BOURSICO Bleuenn (2008)",
+      "MALIVET Nolwenn (2006)",
+      "PETIT Soline (2012)",
+      "ROUSSERY-LOMENECH Tiyah (2011)"
     ],
-    "swimmers": 1,
-    "races": 6,
-    "done": 6,
-    "total": 6,
-    "post": "out/res-95431-post.jpg",
-    "story": "out/res-95431-story.jpg"
+    "swimmers": 8,
+    "races": 36,
+    "done": 36,
+    "total": 36,
+    "post": "out/res-95461-post.jpg",
+    "story": "out/res-95461-story.jpg"
   }
 ]
