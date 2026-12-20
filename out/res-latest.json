@@ -17,6 +17,48 @@
     ],
     "mpp": [
       {
+        "n": "ENTZMANN Naoline (2012)",
+        "f": true,
+        "ev": "200 Dos",
+        "t": "2:45.90",
+        "gain": 21.25
+      },
+      {
+        "n": "ROUSSERY-LOMENECH Tiyah (2011)",
+        "f": true,
+        "ev": "50 NL",
+        "t": "29.55",
+        "gain": 0.8599999999999994
+      },
+      {
+        "n": "MALIVET Nolwenn (2006)",
+        "f": true,
+        "ev": "50 Pap",
+        "t": "31.55",
+        "gain": 0.7200000000000024
+      },
+      {
+        "n": "GUILLEMOTO Gatien (2010)",
+        "f": false,
+        "ev": "100 Pap",
+        "t": "1:03.17",
+        "gain": 1.3299999999999983
+      },
+      {
+        "n": "MALIVET Nolwenn (2006)",
+        "f": true,
+        "ev": "200 4N",
+        "t": "2:36.05",
+        "gain": 3.259999999999991
+      },
+      {
+        "n": "MALIVET Nolwenn (2006)",
+        "f": true,
+        "ev": "200 Br",
+        "t": "3:00.27",
+        "gain": 3.069999999999993
+      },
+      {
         "n": "GUILLEMOTO Gatien (2010)",
         "f": false,
         "ev": "50 Dos",
@@ -29,6 +71,41 @@
         "ev": "50 NL",
         "t": "24.81",
         "gain": 0.360000000000003
+      },
+      {
+        "n": "MALIVET Nolwenn (2006)",
+        "f": true,
+        "ev": "200 NL",
+        "t": "2:20.22",
+        "gain": 1.9799999999999898
+      },
+      {
+        "n": "MALIVET Nolwenn (2006)",
+        "f": true,
+        "ev": "100 NL",
+        "t": "1:03.54",
+        "gain": 0.6999999999999957
+      },
+      {
+        "n": "ENTZMANN Naoline (2012)",
+        "f": true,
+        "ev": "100 Dos",
+        "t": "1:15.89",
+        "gain": 0.75
+      },
+      {
+        "n": "PETIT Soline (2012)",
+        "f": true,
+        "ev": "200 4N",
+        "t": "2:58.69",
+        "gain": 1.539999999999992
+      },
+      {
+        "n": "ROUSSERY-LOMENECH Tiyah (2011)",
+        "f": true,
+        "ev": "100 NL",
+        "t": "1:04.80",
+        "gain": 0.4900000000000091
       },
       {
         "n": "PETIT Soline (2012)",
@@ -52,100 +129,11 @@
         "gain": 0.12999999999999545
       },
       {
-        "n": "BOURE Louis (2008)",
-        "f": false,
-        "ev": "50 Pap",
-        "t": "27.82",
-        "gain": null,
-        "first": true
-      },
-      {
-        "n": "BOURE Louis (2008)",
-        "f": false,
-        "ev": "200 NL",
-        "t": "2:12.48",
-        "gain": null,
-        "first": true
-      },
-      {
-        "n": "CORDEROCH Rose (2009)",
-        "f": true,
-        "ev": "50 Br",
-        "t": "37.52",
-        "gain": null,
-        "first": true
-      },
-      {
-        "n": "CORDEROCH Rose (2009)",
-        "f": true,
-        "ev": "100 NL",
-        "t": "1:07.12",
-        "gain": null,
-        "first": true
-      },
-      {
-        "n": "ENTZMANN Naoline (2012)",
-        "f": true,
-        "ev": "200 Dos",
-        "t": "2:45.90",
-        "gain": null,
-        "first": true
-      },
-      {
         "n": "ENTZMANN Naoline (2012)",
         "f": true,
         "ev": "100 NL",
         "t": "1:07.13",
-        "gain": null,
-        "first": true
-      },
-      {
-        "n": "LE BOURSICO Bleuenn (2008)",
-        "f": true,
-        "ev": "50 NL",
-        "t": "29.16",
-        "gain": null,
-        "first": true
-      },
-      {
-        "n": "MALIVET Nolwenn (2006)",
-        "f": true,
-        "ev": "50 Pap",
-        "t": "31.55",
-        "gain": null,
-        "first": true
-      },
-      {
-        "n": "MALIVET Nolwenn (2006)",
-        "f": true,
-        "ev": "200 Br",
-        "t": "3:00.27",
-        "gain": null,
-        "first": true
-      },
-      {
-        "n": "PETIT Soline (2012)",
-        "f": true,
-        "ev": "200 Br",
-        "t": "3:10.23",
-        "gain": null,
-        "first": true
-      },
-      {
-        "n": "ROUSSERY-LOMENECH Tiyah (2011)",
-        "f": true,
-        "ev": "50 NL",
-        "t": "29.55",
-        "gain": null,
-        "first": true
-      },
-      {
-        "n": "ROUSSERY-LOMENECH Tiyah (2011)",
-        "f": true,
-        "ev": "100 NL",
-        "t": "1:04.80",
-        "gain": null,
-        "first": true
+        "gain": 0.060000000000002274
       }
     ],
     "records": [
