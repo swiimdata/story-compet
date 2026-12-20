@@ -45,10 +45,16 @@ export function analyse(p, R, comp) {
     const [t, rk] = v.split("|");
     if (!/^\d/.test(t)) continue;
     if (/^[123]$/.test(rk)) podiums.push({ n: s.n, f: !!s.f, ev: e.ev, t, rk: +rk });
-    // Record perso : plus rapide que le temps d'engagement, ou épreuve jamais nagée (engagé sans temps = AT)
-    if (e.t === "AT") mpp.push({ n: s.n, f: !!s.f, ev: e.ev, t, gain: null, first: true });
-    else if (sc(t) < sc(e.t)) mpp.push({ n: s.n, f: !!s.f, ev: e.ev, t, gain: sc(e.t) - sc(t) });
-    const pool = comp.po || p.po, rc = pool && CLUB === "2323" ? RC[(s.f ? "F" : "M") + pool + "|" + e.ev] : null;
+    // Record perso (comme suivi-compe) : comparé à la MPP officielle FFN du même bassin (hors cette compétition).
+    // Pas de MPP dans ce bassin : temps d'engagement s'il existe, sinon MPP de l'autre bassin ; aucune MPP nulle part = première.
+    const pool = comp.po || p.po, M = (p.mppFFN || {})[s.n];
+    if (M) {
+      const same = (M[pool] || {})[e.ev], other = (M[pool === "50" ? "25" : "50"] || {})[e.ev];
+      const ref = same ? same[0] : e.t !== "AT" ? e.t : other ? other[0] : null;
+      if (!ref) mpp.push({ n: s.n, f: !!s.f, ev: e.ev, t, gain: null, first: true });
+      else if (sc(t) < sc(ref)) mpp.push({ n: s.n, f: !!s.f, ev: e.ev, t, gain: sc(ref) - sc(t) });
+    } else if (e.t !== "AT" && sc(t) < sc(e.t)) mpp.push({ n: s.n, f: !!s.f, ev: e.ev, t, gain: sc(e.t) - sc(t) });   // fiche FFN illisible : engagement seulement, jamais « première »
+    const rc = pool && CLUB === "2323" ? RC[(s.f ? "F" : "M") + pool + "|" + e.ev] : null;
     if (rc) {
       const y = (s.n.match(/\((\d{4})\)/) || [])[1], a = y ? (p.yr || new Date().getFullYear()) - y : 99, st = a <= 9 ? 0 : a >= 18 ? 9 : a - 9;
       const hit = AGS.slice(st).filter(g => !rc[g] || sc(t) < sc(rc[g][0]));
@@ -101,6 +107,26 @@ async function podiumsFinales(c, p, R) {
   }
 }
 
+// MPP officielles FFN de chaque nageur (fiche extranat, hors compétition en cours) — même source que l'appli suivi-compe
+const EPC = { NL: { 50: 1, 100: 2, 200: 3, 400: 4, 800: 5, 1500: 6 }, Dos: { 50: 11, 100: 12, 200: 13 }, Br: { 50: 21, 100: 22, 200: 23 }, Pap: { 50: 31, 100: 32, 200: 33 }, "4N": { 100: 40, 200: 41, 400: 42 } };
+async function mppFFN(c, p) {
+  const nzk = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+  const iuf = {}, eps = new Set();
+  for (const e of p.e) { if (/x/.test(e.ev)) continue; const [d, n] = e.ev.split(" "), b = (EPC[n] || {})[d]; if (b) eps.add(b + (p.s[e.i].f ? 0 : 50)); }
+  for (const ep of eps) { try { Object.assign(iuf, await parser.evaluate(r => LFFN.parseIUF(r), await get(LFFN + `startlist.php?competition=${c.id}&langue=fra&go=epreuve&epreuve=${ep}`))); } catch (e) {} }
+  const out = {}; let ok = 0;
+  for (const s of p.s) {
+    const m = s.n.match(/^(.+?) \((\d{4})\)/), id = m && iuf[nzk(m[1]) + "|" + m[2]]; if (!id) continue;
+    try {
+      const html = await get(`https://ffn.extranat.fr/webffn/nat_recherche.php?idact=nat&idrch_id=${id}&idbas=25`);
+      const o = await parser.evaluate(([h, i, cc]) => LFFN.parseMPP(h, i, cc), [html, id, c.id]);
+      if (o) { out[s.n] = o; ok++; }
+    } catch (e) {}
+  }
+  log(`  MPP FFN lues pour ${ok}/${p.s.length} nageurs`);
+  return out;
+}
+
 const browser = await chromium.launch();
 const parser = await browser.newPage();
 await parser.setContent("<html><body></body></html>");
@@ -130,6 +156,7 @@ if (DEMO) {
       if (TEST) { const txt = rawRes.replace(/<head[\s\S]*?<\/head>/i, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " "); const i = Math.max(0, txt.indexOf(p.s[0].n.split(" (")[0].split(" ")[0]) - 300); log("EXTRAIT", c.id, rawRes.length, txt.slice(i, i + 1500)); }
       const R = await parser.evaluate(([r, n]) => LFFN.parseResults(r, n), [rawRes, p.s.map(s => s.n)]);
       await podiumsFinales(c, p, R);
+      p.mppFFN = await mppFFN(c, p);
       const r = analyse(p, R, c);
       const pct = r.total ? r.done / r.total : 0;
       // Terminé = tous les résultats individuels du club sont en ligne (ou compét finie depuis la veille avec 80 % des résultats)
