@@ -6,7 +6,36 @@
     "ville": "TOURS",
     "du": "18/12/2026",
     "au": "20/12/2026",
-    "podiums": [],
+    "podiums": [
+      {
+        "n": "GUILLEMOTO Gatien (2010)",
+        "f": false,
+        "ev": "100 NL",
+        "t": "54.51",
+        "rk": 1
+      },
+      {
+        "n": "ROUSSERY-LOMENECH Tiyah (2011)",
+        "f": true,
+        "ev": "200 Dos",
+        "t": "2:39.92",
+        "rk": 2
+      },
+      {
+        "n": "GUILLEMOTO Gatien (2010)",
+        "f": false,
+        "ev": "50 NL",
+        "t": "24.81",
+        "rk": 2
+      },
+      {
+        "n": "ROUSSERY-LOMENECH Tiyah (2011)",
+        "f": true,
+        "ev": "50 Dos",
+        "t": "33.60",
+        "rk": 3
+      }
+    ],
     "mpp": [
       {
         "n": "GUILLEMOTO Gatien (2010)",
@@ -16,6 +45,13 @@
         "gain": 0.46000000000000085
       },
       {
+        "n": "GUILLEMOTO Gatien (2010)",
+        "f": false,
+        "ev": "50 NL",
+        "t": "24.81",
+        "gain": 0.360000000000003
+      },
+      {
         "n": "PETIT Soline (2012)",
         "f": true,
         "ev": "50 Br",
@@ -23,18 +59,18 @@
         "gain": 0.28000000000000114
       },
       {
-        "n": "GUILLEMOTO Gatien (2010)",
-        "f": false,
-        "ev": "50 NL",
-        "t": "25.03",
-        "gain": 0.14000000000000057
-      },
-      {
         "n": "ENTZMANN Naoline (2012)",
         "f": true,
         "ev": "50 NL",
         "t": "30.41",
         "gain": 0.0799999999999983
+      },
+      {
+        "n": "GUILLEMOTO Gatien (2010)",
+        "f": false,
+        "ev": "100 Dos",
+        "t": "1:03.09",
+        "gain": 0.12999999999999545
       },
       {
         "n": "BOURE Louis (2008)",
@@ -72,7 +108,7 @@
         "n": "ENTZMANN Naoline (2012)",
         "f": true,
         "ev": "200 Dos",
-        "t": "2:48.42",
+        "t": "2:45.90",
         "gain": null,
         "first": true
       },
@@ -138,7 +174,7 @@
         "n": "GUILLEMOTO Gatien (2010)",
         "f": false,
         "ev": "50 NL",
-        "t": "25.03",
+        "t": "24.81",
         "cat": "16"
       },
       {
@@ -147,6 +183,13 @@
         "ev": "50 Dos",
         "t": "28.38",
         "cat": "16"
+      },
+      {
+        "n": "ENTZMANN Naoline (2012)",
+        "f": true,
+        "ev": "200 Dos",
+        "t": "2:45.90",
+        "cat": "14"
       },
       {
         "n": "PETIT Soline (2012)",
