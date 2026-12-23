@@ -57,10 +57,13 @@ export function analyse(p, R, comp) {
     const rc = pool && CLUB === "2323" ? RC[(s.f ? "F" : "M") + pool + "|" + e.ev] : null;
     if (rc) {
       const y = (s.n.match(/\((\d{4})\)/) || [])[1], a = y ? (p.yr || new Date().getFullYear()) - y : 99, st = a <= 9 ? 0 : a >= 18 ? 9 : a - 9;
-      const hit = AGS.slice(st).filter(g => !rc[g] || sc(t) < sc(rc[g][0]));
+      const hit = AGS.slice(st).filter(g => rc[g] && sc(t) < sc(rc[g][0]));   // case « à établir » : pas de record annoncé, comme Suivi compét
       if (hit.length) records.push({ n: s.n, f: !!s.f, ev: e.ev, t, cat: hit.includes("TC") ? "TC" : hit[0] });
     }
   }
+  // Même record battu par deux nageurs du club : seul le plus rapide est annoncé
+  const rapide = records.filter(r => !records.some(o => o !== r && o.f === r.f && o.ev === r.ev && o.cat === r.cat && sc(o.t) < sc(r.t)));
+  records.splice(0, records.length, ...rapide);
   // Relais : un podium par équipe (même épreuve, même place, même temps)
   for (const k in R) {
     const [b, ev] = k.split("|"); if (!/x/.test(ev)) continue;
@@ -118,8 +121,14 @@ async function mppFFN(c, p) {
   for (const s of p.s) {
     const m = s.n.match(/^(.+?) \((\d{4})\)/), id = m && iuf[nzk(m[1]) + "|" + m[2]]; if (!id) continue;
     try {
-      const html = await get(`https://ffn.extranat.fr/webffn/nat_recherche.php?idact=nat&idrch_id=${id}&idbas=25`);
-      const o = await parser.evaluate(([h, i, cc]) => LFFN.parseMPP(h, i, cc), [html, id, c.id]);
+      const U = `https://ffn.extranat.fr/webffn/nat_recherche.php?idact=nat&idrch_id=${id}`;
+      // Historique complet (une page par bassin), arrêté à la veille de la compétition ; page MPP en secours
+      let o = null;
+      try {
+        const [a, b] = await Promise.all(["25", "50"].map(async q => parser.evaluate(([h, i, cc, d]) => LFFN.parsePerfs(h, i, cc, d), [await get(`${U}&idopt=prf&idbas=${q}`), id, c.id, key(c.d1)])));
+        if (a && b) { o = a; for (const q in b) for (const ev in b[q]) { const z = (o[q] ||= {})[ev]; if (!z || sc(b[q][ev][0]) < sc(z[0])) o[q][ev] = b[q][ev]; } }
+      } catch (e) { log(`  historique FFN illisible pour ${id} : ${e.message}`); }
+      if (!o) o = await parser.evaluate(([h, i, cc]) => LFFN.parseMPP(h, i, cc), [await get(`${U}&idbas=25`), id, c.id]);
       if (o) { out[s.n] = o; ok++; }
     } catch (e) {}
   }
