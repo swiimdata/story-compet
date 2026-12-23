@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import * as pdfjs from "pdfjs-dist/legacy/build/pdf.mjs";
 
-const URL_PDF = process.env.RECORDS_URL || "https://www.lorientnatation.com/documents/record-club-193359";
+const URL_PDF = process.env.RECORDS_URL || "https://swiimdata.github.io/records-club/RECORDS-CLUB.pdf";   // tableau tenu par Vincent
 const FILE = "lib/records-club.json";
 
 async function parseRecPdf(data) {
