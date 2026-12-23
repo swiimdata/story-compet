@@ -80,33 +80,26 @@ export function analyse(p, R, comp) {
   return { podiums, mpp, records, noms, swimmers: new Set(ind.map(e => e.i)).size, races: ind.length, done, total: ind.length };
 }
 
-// Podiums quand l'épreuve a des finales (règle de Vincent) : la finale A prime.
-//  - 15 ans et moins : nageurs de cet âge en finale A (dans l'ordre), puis la finale C
-//  - 16-17 ans      : nageurs de cet âge en finale A, puis la finale B
-//  - 18 ans et plus : place en finale A
-// Le nageur est sur le podium s'il est dans les 3 premiers de son groupe (ou du classement de la finale A).
+// Podiums des nageurs du club présents en finale (règle de Vincent) :
+//  - moins de 18 ans : classement dans la catégorie d'âge (11 et moins, 12-13, 14-15, 16-17, comme Suivi nageur),
+//    d'abord par niveau atteint (finale A > B > C > séries), puis par place ;
+//  - 18 ans et plus : place en finale A.
 const EPN = { NL: { 50: 1, 100: 2, 200: 3, 400: 4, 800: 5, 1500: 6 }, Dos: { 50: 11, 100: 12, 200: 13 }, Br: { 50: 21, 100: 22, 200: 23 }, Pap: { 50: 31, 100: 32, 200: 33 }, "4N": { 100: 40, 200: 41, 400: 42 } };
+const catAge = a => a <= 11 ? "11 et moins" : a <= 13 ? "12-13" : a <= 15 ? "14-15" : a <= 17 ? "16-17" : "18 et plus";
 async function podiumsFinales(c, p, R) {
-  const FIN = R["§fin"]; delete R["§fin"]; if (!FIN) return;
+  const FIN = R["§fin"] || {}; delete R["§fin"]; if (!Object.keys(FIN).length) return;   // personne du club en finale : places inchangées
   const yr = p.yr || new Date().getFullYear(), pages = {};
   const nz = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim();
   for (const key in FIN) {
-    const [b, ev] = key.split("|"), s = p.s.find(x => x.n.startsWith(b + " (")); if (!s || /x/.test(ev)) continue;
-    const y = +(s.n.match(/\((\d{4})\)/) || [])[1], age = yr - y, grp = age <= 15 ? "C" : age <= 17 ? "B" : "";
-    const inGrp = yy => grp === "C" ? yr - yy <= 15 : grp === "B" ? (yr - yy >= 16 && yr - yy <= 17) : false;
-    const [d, nage] = ev.split(" "), ep = FIN[key].ep || ((EPN[nage] || {})[d] + (s.f ? 0 : 50));
+    const [b, ev] = key.split("|"), s = p.s.find(x => x.n.startsWith(b + " (")), [t, , pts] = R[key].split("|");
+    if (!s || /x/.test(ev) || !/^\d/.test(t)) continue;
+    const y = +(s.n.match(/\((\d{4})\)/) || [])[1], [d, nage] = ev.split(" "), ep = FIN[key].ep || ((EPN[nage] || {})[d] + (s.f ? 0 : 50));
     let F = null;
-    try { F = pages[ep] ||= await parser.evaluate(r => LFFN.parseFinals(r), await get(LFFN + `resultats.php?competition=${c.id}&langue=fra&go=epreuve&epreuve=${ep}`)); } catch (e) { log(`  finales ${ev} illisibles : ${e.message}`); }
-    const f = FIN[key].f, ranks = [];
-    if (f.A) ranks.push(f.A);   // classement de la finale A (toutes catégories)
-    if (grp && F && F.A) {
-      const ahead = F.A.filter(x => inGrp(x.y) && nz(x.n) !== nz(b)), me = F.A.find(x => nz(x.n) === nz(b));
-      if (f.A && me) ranks.push(1 + ahead.filter(x => x.rk < me.rk).length);
-      else if (f[grp]) ranks.push(ahead.length + f[grp]);
-    } else if (grp && f[grp] && !F) log(`  ${ev} : finale ${grp} sans classement de la finale A → pas de podium`);
-    const rk = ranks.length ? Math.min(...ranks) : 0, [t, , pts] = R[key].split("|");
-    R[key] = t + "|" + (rk || "-") + "|" + pts;
-    log(`  ${ev} : finale(s) ${Object.entries(f).map(([k, v]) => k + v).join(" ")} → place retenue ${rk || "-"}`);
+    try { F = pages[ep] ||= await parser.evaluate(r => LFFN.parsePhases(r), await get(LFFN + `resultats.php?competition=${c.id}&langue=fra&go=epreuve&epreuve=${ep}`)); } catch (e) { log(`  finales ${ev} illisibles : ${e.message}`); }
+    const me = F && F.best.find(x => x.n === nz(b) && x.y === y), cat = catAge(yr - y);
+    const rk = yr - y >= 18 ? FIN[key].f.A || 0 : me ? 1 + F.best.filter(x => x !== me && catAge(yr - x.y) === cat && (x.tier < me.tier || (x.tier === me.tier && x.rk < me.rk))).length : 0;
+    R[key] = t + "|" + (rk || "-") + "|" + pts;   // classement illisible : pas de podium annoncé
+    log(`  ${ev} : finale(s) ${Object.entries(FIN[key].f).map(([k, v]) => k + v).join(" ")}, catégorie ${cat} → place retenue ${rk || "-"}`);
   }
 }
 
