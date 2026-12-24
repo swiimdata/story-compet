@@ -191,4 +191,11 @@ for (const { c, r } of ready) {
   list.push({ id: c.id, merged: c.merged || [], nom: c.ti, ville: c.city, du: c.d1, au: c.d2, ...r, post, story });
 }
 await browser.close();
+// Compétition demandée (refaire) qui n'est plus dans la liste LiveFFN : on garde son bilan déjà préparé, s'il existe
+for (const id of (process.env.FORCE_IDS || "").split(",").filter(Boolean)) {
+  if (list.some(x => x.id == id)) continue;
+  const prev = (fs.existsSync(path.join(OUT, "res-latest.json")) ? JSON.parse(fs.readFileSync(path.join(OUT, "res-latest.json"), "utf8")) : []).find(x => x.id == id);
+  if (prev) { list.push(prev); log(`${id} n'est plus sur LiveFFN : bilan déjà préparé réutilisé`); }
+  else log(`${id} n'est plus sur LiveFFN et aucun bilan préparé : rien à refaire`);
+}
 fs.writeFileSync(path.join(OUT, "res-latest.json"), JSON.stringify(list, null, 2));
