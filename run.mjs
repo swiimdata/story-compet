@@ -20,7 +20,7 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 async function get(url) {
   for (let k = 0; k < 3; k++) {
     try {
-      const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (story-compet Lorient Natation)" } });
+      const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (story-compet Lorient Natation)" }, signal: AbortSignal.timeout(30000) });   // 30 s max par page
       if (!r.ok) throw new Error("HTTP " + r.status);
       // LiveFFN est en ISO-8859-1 ou UTF-8 selon les pages
       const buf = Buffer.from(await r.arrayBuffer()), ct = r.headers.get("content-type") || "";

@@ -6,6 +6,7 @@
 //   TEXTE   : légende du post
 //   FACEBOOK: "oui" (défaut) pour aussi poster le post sur la page Facebook
 import { fbEnabled, fbPhoto, fbPhotos } from "./lib/fb.mjs";
+import { graph } from "./lib/graph.mjs";
 
 const TOKEN = (process.env.IG_TOKEN || "").trim(), USER = (process.env.IG_USER_ID || "me").trim();
 const BASE = (process.env.IMG_BASE || "").replace(/\/$/, "");
@@ -19,13 +20,7 @@ if (!TOKEN || !BASE) { console.error("IG_TOKEN ou IMG_BASE manquant."); process.
 if (!STORY.length && !POST.length) { console.error("Rien à publier : indique une image STORY et/ou POST."); process.exit(1); }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function call(p, params, method = "POST") {
-  const body = new URLSearchParams({ ...params, access_token: TOKEN });
-  const r = method === "GET" ? await fetch(API + p + "?" + body) : await fetch(API + p, { method, body });
-  const j = await r.json();
-  if (j.error) throw new Error(`${p} : ${j.error.message}`);
-  return j;
-}
+const call = graph(API, TOKEN);   // nouvelles tentatives automatiques sur les erreurs passagères
 async function ready(id, what) {
   for (let k = 0; k < 60; k++) {
     const s = await call(`/${id}`, { fields: "status_code" }, "GET");

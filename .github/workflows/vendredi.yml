@@ -63,7 +63,7 @@ jobs:
           git config user.email "robot-story@users.noreply.github.com"
           git add out
           git diff --cached --quiet || git commit -m "Images du $(date +%F)"
-          git push
+          git pull --rebase -q && git push
 
       - name: Publier sur Instagram
         # Publication auto à chaque passage programmé (mettre la variable PUBLIER à "non" pour couper), ou bouton manuel "oui"
@@ -87,7 +87,7 @@ jobs:
         if: always()
         run: |
           git add out
-          git diff --cached --quiet || (git commit -m "Publié le $(date +%F)" && git push)
+          git diff --cached --quiet || (git commit -m "Publié le $(date +%F)" && git pull --rebase -q && git push)
 
       - name: Prolonger la clé Instagram
         if: always()

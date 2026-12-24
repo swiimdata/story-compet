@@ -36,6 +36,15 @@ async function alerte(c, sans) {
 
 
 let b = null;
+// Capture d'une page, avec nouvel essai si le navigateur plante (erreur passagère)
+async function capture(html, file, W, H, wait) {
+  for (let k = 0; ; k++) {
+    const p = await b.newPage({ viewport: { width: W, height: H } });
+    try { await p.setContent(html, { waitUntil: "load" }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(wait); await p.screenshot({ path: file, type: "jpeg", quality: 92 }); return; }
+    catch (e) { if (k >= 2) throw e; console.log(`  (rendu raté — nouvel essai)`); }
+    finally { await p.close().catch(() => {}); }
+  }
+}
 for (const c of list) {
   c.portraits = []; c.groupes = [];
   if (state.done["pt-" + c.id] && !process.env.PT_FORCE) { console.log(`Portraits déjà publiés : ${c.nom}`); continue; }
@@ -56,10 +65,7 @@ for (const c of list) {
     if (!ev.length) continue;
     b ||= await chromium.launch();
     const { nom, prenom } = splitName(name), k = c.portraits.length + 1, file = path.join(OUT, `${c.id}-portrait-${k}.jpg`);
-    const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-    await p.setContent(htmlBust({ nom, prenom, png, ev: ev.map(e => ({ e })) }, titre(c.nom), ville(c.ville || ""), null), { waitUntil: "load" });
-    await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
-    await p.screenshot({ path: file, type: "jpeg", quality: 92 }); await p.close();
+    await capture(htmlBust({ nom, prenom, png, ev: ev.map(e => ({ e })) }, titre(c.nom), ville(c.ville || ""), null), file, 1080, 1920, 300);
     c.portraits.push({ file, nom: name });
   }
   // Publication : 4 nageurs par image (photo ronde + nages avec jour et heure), format 1080×1350
@@ -68,10 +74,8 @@ for (const c of list) {
   const gs = []; for (let i = 0; i < nag.length; i += 4) gs.push(nag.slice(i, i + 4));
   for (let g = 0; g < gs.length; g++) {
     b ||= await chromium.launch();
-    const file = path.join(OUT, `${c.id}-groupe-${g + 1}.jpg`), p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
-    await p.setContent(htmlGroupe(gs[g], titre(c.nom), sous, g + 1, gs.length, null, true), { waitUntil: "load" });
-    await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(1200);
-    await p.screenshot({ path: file, type: "jpeg", quality: 92 }); await p.close();
+    const file = path.join(OUT, `${c.id}-groupe-${g + 1}.jpg`);
+    await capture(htmlGroupe(gs[g], titre(c.nom), sous, g + 1, gs.length, null, true), file, 1080, 1350, 1200);
     c.groupes.push(file);
   }
   console.log(`${c.nom} : ${c.portraits.length} story(s) portrait, ${c.groupes.length} image(s) de publication`);

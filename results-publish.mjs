@@ -1,5 +1,6 @@
 // Publie les résultats listés dans out/res-latest.json : carrousel + story.
 import fs from "node:fs";
+import { graph } from "./lib/graph.mjs";
 import { captionResults } from "./lib/caption-results.mjs";
 import { storyTags, goodTags } from "./lib/tags.mjs";
 import { fbEnabled, fbPhoto } from "./lib/fb.mjs";
@@ -11,13 +12,9 @@ if (!TOKEN || !BASE) { console.error("IG_TOKEN ou IMG_BASE manquant."); process.
 const state = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, "utf8")) : { done: {} };
 const list = JSON.parse(fs.readFileSync("out/res-latest.json", "utf8"));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function call(p, params, method = "POST") {
-  const body = new URLSearchParams({ ...params, access_token: TOKEN });
-  const r = method === "GET" ? await fetch(API + p + "?" + body) : await fetch(API + p, { method, body });
-  const j = await r.json(); if (j.error) throw new Error(`${p} : ${j.error.message}`); return j;
-}
+const call = graph(API, TOKEN);   // nouvelles tentatives automatiques sur les erreurs passagères
 async function waitReady(id) {
-  for (let k = 0; k < 30; k++) {
+  for (let k = 0; k < 40; k++) {
     const s = await call(`/${id}`, { fields: "status_code" }, "GET");
     if (s.status_code === "FINISHED") return; if (s.status_code === "ERROR") throw new Error("image illisible pour Instagram");
     await sleep(3000);

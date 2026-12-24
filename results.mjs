@@ -26,7 +26,7 @@ fs.mkdirSync(OUT, { recursive: true });
 async function get(url) {
   for (let k = 0; k < 3; k++) {
     try {
-      const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (story-compet Lorient Natation)" } });
+      const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (story-compet Lorient Natation)" }, signal: AbortSignal.timeout(30000) });   // 30 s max par page
       if (!r.ok) throw new Error("HTTP " + r.status);
       const buf = Buffer.from(await r.arrayBuffer()), ct = r.headers.get("content-type") || "";
       const latin = /8859-1|latin/i.test(ct) || (!/utf-8/i.test(ct) && /charset=(iso-8859-1|windows-1252)/i.test(buf.toString("latin1", 0, 2000)));
