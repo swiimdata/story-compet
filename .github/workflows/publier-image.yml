@@ -4,6 +4,16 @@ name: Publier une image
 on:
   workflow_dispatch:
     inputs:
+      compte:
+        description: "Compte Instagram"
+        type: choice
+        options: ["lorient-natation", "studio"]
+        default: "lorient-natation"
+      verifier:
+        description: "Vérifier seulement la clé du studio (ne publie rien)"
+        type: choice
+        options: ["non", "oui"]
+        default: "non"
       story:
         description: "Image(s) pour la story (ex. perso/noel-story.jpg ; plusieurs séparées par des virgules). Vide = pas de story"
         default: ""
@@ -32,8 +42,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Publier
+      - name: Vérifier la clé du studio (sans publier)
+        if: ${{ inputs.verifier == 'oui' }}
         env:
+          IG_TOKEN_STUDIO: ${{ secrets.IG_TOKEN_STUDIO }}
+        run: node check-studio.mjs
+      - name: Publier
+        if: ${{ inputs.verifier != 'oui' }}
+        env:
+          COMPTE: ${{ inputs.compte }}
+          IG_TOKEN_STUDIO: ${{ secrets.IG_TOKEN_STUDIO }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
