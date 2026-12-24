@@ -7,14 +7,14 @@
 //   FACEBOOK: "oui" (défaut) pour aussi poster le post sur la page Facebook
 import { fbEnabled, fbPhoto, fbPhotos } from "./lib/fb.mjs";
 import { graph } from "./lib/graph.mjs";
+import { compte } from "./lib/compte.mjs";
 
-const TOKEN = (process.env.IG_TOKEN || "").trim(), USER = (process.env.IG_USER_ID || "me").trim();
+const { nom: COMPTE, token: TOKEN, user: USER, api: API } = await compte();   // Lorient Natation (défaut) ou studio
 const BASE = (process.env.IMG_BASE || "").replace(/\/$/, "");
-const API = process.env.IG_API || (TOKEN.startsWith("IG") ? "https://graph.instagram.com/v21.0" : "https://graph.facebook.com/v25.0");
 const STORY = (process.env.STORY || "").split(",").map(s => s.trim()).filter(Boolean);
 const POST = (process.env.POST || "").split(",").map(s => s.trim()).filter(Boolean);   // plusieurs images = carrousel
 const TEXTE = (process.env.TEXTE || "").replace(/\\n/g, "\n");
-const FB = (process.env.FACEBOOK || "oui") === "oui";
+const FB = COMPTE === "lorient-natation" && (process.env.FACEBOOK || "oui") === "oui";   // la page Facebook est celle du club, jamais pour le studio
 const STAGS = (process.env.STORY_TAGS || "").split(",").map(s => s.trim().replace(/^@/, ""));   // un compte à identifier par story (même ordre)
 if (!TOKEN || !BASE) { console.error("IG_TOKEN ou IMG_BASE manquant."); process.exit(1); }
 if (!STORY.length && !POST.length) { console.error("Rien à publier : indique une image STORY et/ou POST."); process.exit(1); }
@@ -43,7 +43,7 @@ async function publishOne(file, extra) {
   for (let k = 0; k < 60; k++) {
     const s = await call(`/${id}`, { fields: "status_code" }, "GET");
     if (s.status_code === "FINISHED") break;
-    if (s.status_code === "ERROR") throw new Error("Instagram n'a pas pu lire l'image " + image_url);
+    if (s.status_code === "ERROR") throw new Error("Instagram n'a pas pu lire l'image " + file);
     await sleep(3000);
   }
   // Une nouvelle tentative si Instagram répond "Media ID is not available" (passager)
