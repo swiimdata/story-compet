@@ -55,7 +55,7 @@ async function publishOne(file, extra) {
 let fail = 0;
 for (const [i, f] of STORY.entries()) {
   const noms = (STAGS[i] || "").split("+").map(n => n.trim().replace(/^@/, "")).filter(Boolean);
-  const json = l => JSON.stringify(l.map(username => ({ username })));   // sans position : mention sans sticker visible
+  const json = l => JSON.stringify(l.map((username, k) => ({ username, x: 0.75, y: +(0.3 + 0.1 * k).toFixed(2) })));   // avec position, comme les stories du club dont les mentions fonctionnent
   // Chaque compte est essayé seul (rien n'est publié à cette étape) : un compte refusé n'empêche pas les autres
   const ok = [];
   for (const n of noms) {
