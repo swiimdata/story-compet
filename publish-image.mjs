@@ -61,7 +61,9 @@ for (const [i, f] of STORY.entries()) {
 }
 if (POST.length) {
   try {
-    console.log(`Post publié (${POST.join(", ")}) :`, POST.length > 1 ? await publishCarousel(POST, TEXTE) : await publishOne(POST[0], { caption: TEXTE }));
+    const id = POST.length > 1 ? await publishCarousel(POST, TEXTE) : await publishOne(POST[0], { caption: TEXTE });
+    console.log(`Post publié (${POST.join(", ")}) :`, id);
+    try { console.log("Lien :", (await call(`/${id}`, { fields: "permalink" }, "GET")).permalink); } catch (e) { console.log("Lien non lu :", e.message); }
     if (FB && fbEnabled()) {
       try { console.log("Facebook publié :", POST.length > 1 ? await fbPhotos(POST.map(f => `${BASE}/${f}`), TEXTE) : await fbPhoto(`${BASE}/${POST[0]}`, TEXTE)); }
       catch (e) { fail++; console.error(e.message); }
