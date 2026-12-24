@@ -55,14 +55,14 @@ async function publishOne(file, extra) {
 let fail = 0;
 for (const [i, f] of STORY.entries()) {
   const noms = (STAGS[i] || "").split("+").map(n => n.trim().replace(/^@/, "")).filter(Boolean);
-  const json = l => JSON.stringify(l.map((username, k) => ({ username, x: 0.75, y: +(0.3 + 0.1 * k).toFixed(2) })));
+  const json = l => JSON.stringify(l.map(username => ({ username })));   // sans position : mention sans sticker visible
   // Chaque compte est essayé seul (rien n'est publié à cette étape) : un compte refusé n'empêche pas les autres
   const ok = [];
   for (const n of noms) {
     try { await call(`/${USER}/media`, { image_url: `${BASE}/${f}?v=${Date.now()}`, media_type: "STORIES", user_tags: json([n]) }); ok.push(n); console.log(`Mention @${n} : acceptée`); }
     catch (e) { console.log(`Mention @${n} : refusée par Instagram (${e.message})`); }
   }
-  if (ESSAI) continue;
+  if (ESSAI) { if (ok.length > 1) try { await call(`/${USER}/media`, { image_url: `${BASE}/${f}?v=${Date.now()}`, media_type: "STORIES", user_tags: json(ok) }); console.log("Mentions ensemble : acceptées"); } catch (e) { console.log(`Mentions ensemble : refusées (${e.message})`); } continue; }
   if (ok.length) try { console.log(`Story publiée (${f}) avec ${ok.map(n => "@" + n).join(" ")} :`, await publishOne(f, { media_type: "STORIES", user_tags: json(ok) })); continue; }
     catch (e) { if (/media_publish/.test(e.message)) { fail++; console.error(`Échec story ${f} : ${e.message}`); continue; } console.log(`Mentions refusées (${e.message}) : publication sans.`); }
   try { console.log(`Story publiée (${f}) :`, await publishOne(f, { media_type: "STORIES" })); }
