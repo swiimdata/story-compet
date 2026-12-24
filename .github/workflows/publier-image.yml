@@ -20,8 +20,13 @@ on:
       post:
         description: "Image(s) pour le post (plusieurs séparées par des virgules = carrousel). Vide = pas de post"
         default: ""
+      essai:
+        description: "Tester seulement les mentions des stories (ne publie rien)"
+        type: choice
+        options: ["non", "oui"]
+        default: "non"
       tags:
-        description: "Comptes à identifier dans les stories (un par story, même ordre, séparés par des virgules)"
+        description: "Comptes à identifier dans les stories (même ordre, séparés par des virgules ; plusieurs sur une story : compte1+compte2)"
         default: ""
       texte:
         description: "Texte du post (\\n pour aller à la ligne)"
@@ -60,6 +65,7 @@ jobs:
           STORY: ${{ inputs.story }}
           POST: ${{ inputs.post }}
           TEXTE: ${{ inputs.texte }}
+          ESSAI: ${{ inputs.essai }}
           STORY_TAGS: ${{ inputs.tags }}
           FACEBOOK: ${{ inputs.facebook }}
         run: node publish-image.mjs
