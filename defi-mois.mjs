@@ -129,6 +129,7 @@ h2{font-family:Righteous;font-weight:400;color:#ffd23f;font-size:54px;margin-top
   </div>
   ${podium ? `<div class="bloc"><div class="lab">TOP 3 DE ${esc(moisMin)}</div>${podium}</div>` : ""}
   ${r.regulier ? `<div class="bloc"><div class="lab">LE PLUS RÉGULIER</div><div class="txt"><b>${esc(r.regulier.nom)}</b> · ${r.regulier.seances} séance${r.regulier.seances > 1 ? "s" : ""}</div></div>` : ""}
+  ${r.defis && r.defis.inscrits && (r.defis.assiduite || r.defis.distance) ? `<div class="bloc"><div class="lab">DÉFIS PERSO</div><div class="txt">${r.defis.assiduite ? `<b>${r.defis.assiduite}</b> maître${r.defis.assiduite > 1 ? "s ont" : " a"} tenu ${r.defis.assiduite > 1 ? "leur" : "son"} rythme ce mois-ci` : ""}${r.defis.assiduite && r.defis.distance ? " · " : ""}${r.defis.distance ? `<b>${r.defis.distance}</b> ${r.defis.distance > 1 ? "ont" : "a"} atteint ${r.defis.distance > 1 ? "leur" : "son"} objectif de l'année` : ""}</div></div>` : ""}
   ${badges ? `<div class="bloc"><div class="lab">BADGES DÉBLOQUÉS</div>${badges}</div>` : ""}
   ${nouveaux}
   <div class="bas">${suiv}<div class="cta">SAISIS TES MÈTRES DANS L'APPLI</div></div>
