@@ -5,6 +5,7 @@ import path from "node:path";
 import { chromium } from "playwright";
 import { shoot } from "./lib/render.mjs";
 import { postHtml, storyHtml } from "./lib/render-results.mjs";
+import { CATS, enClair, parseZones, recordsFFN } from "./lib/records.mjs";
 
 const CLUB = process.env.CLUB || "2323";
 const BACK = +(process.env.RES_DAYS || 4);   // compétitions terminées depuis au plus N jours
@@ -35,6 +36,13 @@ async function get(url) {
   }
 }
 
+// Tableau du club déjà à jour (bilan refait après coup) : le record y figure avec le nom du nageur, ce temps et le mois de la compétition
+const mots = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim().split(/\s+/);
+const dejaNote = ([rt, rn, rd], b, t, comp) => {
+  const m = d => (d || "").split("/").slice(1).join("/"), x = mots(rn || ""), y = mots(b);
+  return sc(rt) === sc(t) && [m(comp.d1), m(comp.d2)].includes(rd) && x.at(-1) === y.at(-1) && x[0].slice(0, 5) === y[0].slice(0, 5);   // le tableau abrège certains noms
+};
+
 // Analyse : start list (nageurs, temps d'engagement) + résultats -> podiums, MPP, records club
 export function analyse(p, R, comp) {
   const ind = p.e.filter(e => !/x/.test(e.ev)), podiums = [], mpp = [], records = [], relays = {};
@@ -54,16 +62,26 @@ export function analyse(p, R, comp) {
       if (!ref) mpp.push({ n: s.n, f: !!s.f, ev: e.ev, t, gain: null, first: true });
       else if (sc(t) < sc(ref)) mpp.push({ n: s.n, f: !!s.f, ev: e.ev, t, gain: sc(ref) - sc(t) });
     } else if (e.t !== "AT" && sc(t) < sc(e.t)) mpp.push({ n: s.n, f: !!s.f, ev: e.ev, t, gain: sc(e.t) - sc(t) });   // fiche FFN illisible : engagement seulement, jamais « première »
+    // Records battus, dans l'ordre Club, Dép, Rég. Un âge peut battre sa catégorie et toutes celles au-dessus.
+    const y = (s.n.match(/\((\d{4})\)/) || [])[1], a = y ? (p.yr || new Date().getFullYear()) - y : 99, niv = [];
     const rc = pool && CLUB === "2323" ? RC[(s.f ? "F" : "M") + pool + "|" + e.ev] : null;
     if (rc) {
-      const y = (s.n.match(/\((\d{4})\)/) || [])[1], a = y ? (p.yr || new Date().getFullYear()) - y : 99, st = a <= 9 ? 0 : a >= 18 ? 9 : a - 9;
-      const hit = AGS.slice(st).filter(g => rc[g] && sc(t) < sc(rc[g][0]));   // case « à établir » : pas de record annoncé, comme Suivi compét
-      if (hit.length) records.push({ n: s.n, f: !!s.f, ev: e.ev, t, cat: hit.includes("TC") ? "TC" : hit[0] });
+      const st = a <= 9 ? 0 : a >= 18 ? 9 : a - 9;
+      const hit = AGS.slice(st).filter(g => rc[g] && (sc(t) < sc(rc[g][0]) || dejaNote(rc[g], b, t, comp)));   // case « à établir » : pas de record annoncé, comme Suivi compét
+      if (hit.length) niv.push({ l: "C", c: hit });
     }
+    for (const l of ["D", "R"]) {
+      const c = CATS.filter(z => { const o = ((p.recFFN || {})[l] || {})[z], x = o && o[(s.f ? "F" : "M") + e.ev]; return x && (z === "TC" || +z >= a) && sc(t) < sc(x); });
+      if (c.length) niv.push({ l, c });
+    }
+    if (niv.length) records.push({ n: s.n, f: !!s.f, ev: e.ev, t, niv });
   }
   // Même record battu par deux nageurs du club : seul le plus rapide est annoncé
-  const rapide = records.filter(r => !records.some(o => o !== r && o.f === r.f && o.ev === r.ev && o.cat === r.cat && sc(o.t) < sc(r.t)));
-  records.splice(0, records.length, ...rapide);
+  const plusRapide = (r, l, c) => records.some(o => o !== r && o.f === r.f && o.ev === r.ev && sc(o.t) < sc(r.t) && o.niv.some(x => x.l === l && x.c.includes(c)));
+  const reste = records.map(r => ({ ...r, niv: r.niv.map(x => ({ l: x.l, c: x.c.filter(c => !plusRapide(r, x.l, c)) })).filter(x => x.c.length) })).filter(r => r.niv.length);
+  // Le plus haut niveau d'abord (Rég, Dép, Club)
+  const haut = r => "RDC".indexOf(r.niv[r.niv.length - 1].l);
+  records.splice(0, records.length, ...reste.sort((x, y) => haut(x) - haut(y)));
   // Relais : un podium par équipe (même épreuve, même place, même temps)
   for (const k in R) {
     const [b, ev] = k.split("|"); if (!/x/.test(ev)) continue;
@@ -141,7 +159,7 @@ if (DEMO) {
     { relay: 1, ev: "4x50 NL", t: "1:58.32", rk: 3, names: ["LE GOFF Anne-Sophie (2011)", "DUPONT Chloé (2013)", "TANGUY Léna (2012)", "GUILLOU Manon (2010)"] }],
     mpp: [{ n: "KERVELLA Yann (2009)", ev: "50 NL", t: "25.87", gain: 0.64 }, { n: "LE BIHAN Maël (2010)", ev: "100 Br", t: "1:15.02", gain: 1.9 },
       ...["DUPONT Chloé (2013)", "DUPONT Chloé (2013)", "TANGUY Léna (2012)", "MORVAN-HODICQ Emma (2012)", "GUILLOU Manon (2010)", "PRIGENT Tom (2013)", "PRIGENT Tom (2013)", "PRIGENT Tom (2013)", "RIOU Théo (2009)", "QUÉRÉ Lou (2011)", "LE CORRE Inès (2012)", "MARTIN Lucas (2012)"].map(n => ({ n, ev: "100 NL", t: "1:10.00", gain: 0.5 }))],
-    records: [{ n: "LE GOFF Anne-Sophie (2011)", ev: "100 Dos", t: "1:12.45", cat: "15" }], noms: ["KERVELLA Yann (2009)", "LE BIHAN Maël (2010)", "DUPONT Chloé (2013)", "MARTIN Lucas (2012)", "PRIGENT Tom (2013)", "LE GOFF Anne-Sophie (2011)", "COLIN Nathan (2012)", "JAFFRÉ Zoé (2010)", "MORVAN Hugo (2011)", "LE BRIS Jade (2013)"], swimmers: 16, races: 48, done: 48, total: 48 };
+    records: [{ n: "LE GOFF Anne-Sophie (2011)", ev: "100 Dos", t: "1:12.45", niv: [{ l: "C", c: ["15", "16"] }, { l: "D", c: ["15"] }] }], noms: ["KERVELLA Yann (2009)", "LE BIHAN Maël (2010)", "DUPONT Chloé (2013)", "MARTIN Lucas (2012)", "PRIGENT Tom (2013)", "LE GOFF Anne-Sophie (2011)", "COLIN Nathan (2012)", "JAFFRÉ Zoé (2010)", "MORVAN Hugo (2011)", "LE BRIS Jade (2013)"], swimmers: 16, races: 48, done: 48, total: 48 };
   ready.push({ c, r });
 } else {
   const today = ymd(Date.now()), from = ymd(Date.now() - BACK * 864e5), yest = ymd(Date.now() - 864e5);
@@ -159,11 +177,14 @@ if (DEMO) {
       const R = await parser.evaluate(([r, n]) => LFFN.parseResults(r, n), [rawRes, p.s.map(s => s.n)]);
       await podiumsFinales(c, p, R);
       p.mppFFN = await mppFFN(c, p);
+      const ages = p.s.map(x => (p.yr || new Date().getFullYear()) - +((x.n.match(/\((\d{4})\)/) || [])[1] || 0)), pool = c.po || p.po;
+      if (pool) p.recFFN = await recordsFFN({ get, zones: parseZones(rawRes), pool, d1: c.d1, ageMin: Math.min(...ages), log });
       const r = analyse(p, R, c);
+      for (const x of r.records) log(`  record : ${x.n} ${x.ev} ${x.t} → ${enClair(x)}`);
       const pct = r.total ? r.done / r.total : 0;
       // Terminé = tous les résultats individuels du club sont en ligne (ou compét finie depuis la veille avec 80 % des résultats)
       const complete = TEST || pct >= 1 || (key(c.d2) <= yest && pct >= .8);
-      log(`${complete ? "✔" : "…"} ${c.id} ${c.ti} : ${r.done}/${r.total} résultats, ${r.podiums.length} podiums, ${r.mpp.length} MPP, ${r.records.length} records club`);
+      log(`${complete ? "✔" : "…"} ${c.id} ${c.ti} : ${r.done}/${r.total} résultats, ${r.podiums.length} podiums, ${r.mpp.length} MPP, ${r.records.length} records`);
       all.push({ c: { ...c, po: c.po || p.po }, r, complete: complete && r.done > 0 });
     } catch (e) { log(`✖ ${c.id} ${e.message}`); }
   }
