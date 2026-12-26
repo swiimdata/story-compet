@@ -125,7 +125,7 @@ h2{font-family:Righteous;font-weight:400;color:#ffd23f;font-size:54px;margin-top
   <h1>Défi du Million</h1>
   <h2>Bilan de ${esc(r.nom.toLowerCase())}</h2>
   <div class="carte">${jauge}
-    <div class="duo"><div><b>${r.actifs}</b>nageurs actifs</div><div><b>${r.seances}</b>séances</div><div><b>${km(r.totalSaison)}</b>km cette saison</div></div>
+    <div class="duo"><div><b>${r.actifs}</b>nageurs actifs</div><div><b>${r.seances}</b>séances</div><div><b>${km(r.totalAnnee)}</b>km en ${r.anneeNom}</div></div>
   </div>
   ${podium ? `<div class="bloc"><div class="lab">TOP 3 DE ${esc(moisMin)}</div>${podium}</div>` : ""}
   ${r.regulier ? `<div class="bloc"><div class="lab">LE PLUS RÉGULIER</div><div class="txt"><b>${esc(r.regulier.nom)}</b> · ${r.regulier.seances} séance${r.regulier.seances > 1 ? "s" : ""}</div></div>` : ""}
