@@ -114,6 +114,9 @@ h2{font-family:Righteous;font-weight:400;color:#fff;background:#4b2a7b;font-size
 .ln{display:flex;justify-content:space-between;gap:20px;font-size:29px;margin-top:8px}.ln b{white-space:nowrap}.ln span{color:#6b5a7a;text-align:right}
 .plus{color:#6b5a7a}
 .bloc-tous{margin-top:20px}
+.serre .big{font-size:84px}.serre .carte{padding-bottom:16px}.serre .duo{margin-top:8px}.serre .duo b{font-size:44px}.serre .barre{height:30px;margin-top:4px}.serre .etat{margin-top:8px;font-size:24px}
+.serre .bloc,.serre .bloc-tous{margin-top:14px}.serre .pod{font-size:30px;margin-top:4px}.serre .rg{width:44px;height:44px;font-size:28px}
+.serre .next{padding:8px 28px}.serre .next b{font-size:42px}.serre .bas{padding-top:12px;gap:10px}
 .tous{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin-top:8px;font-size:30px;line-height:1.36}
 .tous.c3{grid-template-columns:1fr 1fr 1fr;column-gap:24px}
 .tous div{display:flex;justify-content:space-between;gap:10px;min-width:0;border-bottom:2px solid #2b1d3a1f}
@@ -137,9 +140,8 @@ h2{font-family:Righteous;font-weight:400;color:#fff;background:#4b2a7b;font-size
   </div>
   ${podium ? `<div class="bloc podium"><div class="lab">TOP 3 DE ${esc(moisMin)}</div>${podium}</div>` : ""}
   ${liste}
-  ${r.regulier ? `<div class="bloc regulier"><div class="lab">LE PLUS RÉGULIER</div><div class="txt"><b>${esc(r.regulier.nom)}</b> · ${r.regulier.seances} séance${r.regulier.seances > 1 ? "s" : ""}</div></div>` : ""}
   ${r.defis && r.defis.inscrits && (r.defis.assiduite || r.defis.distance) ? `<div class="bloc"><div class="lab">DÉFIS PERSO</div><div class="txt">${r.defis.assiduite ? `<b>${r.defis.assiduite}</b> maître${r.defis.assiduite > 1 ? "s ont" : " a"} tenu ${r.defis.assiduite > 1 ? "leur" : "son"} rythme ce mois-ci` : ""}${r.defis.assiduite && r.defis.distance ? " · " : ""}${r.defis.distance ? `<b>${r.defis.distance}</b> ${r.defis.distance > 1 ? "ont" : "a"} atteint ${r.defis.distance > 1 ? "leur" : "son"} objectif de l'année` : ""}</div></div>` : ""}
-  ${badges ? `<div class="bloc"><div class="lab">BADGES DÉBLOQUÉS</div>${badges}</div>` : ""}
+  ${badges ? `<div class="bloc badges"><div class="lab">BADGES DÉBLOQUÉS</div>${badges}</div>` : ""}
   ${nouveaux}
   <div class="bas">${suiv}<div class="cta">SAISIS TES MÈTRES DANS L'APPLI</div></div>
 </div>
@@ -147,21 +149,21 @@ h2{font-family:Righteous;font-weight:400;color:#fff;background:#4b2a7b;font-size
 // Si le contenu déborde, on retire les blocs les moins importants (bienvenue, puis badges)
 document.fonts.ready.then(()=>{const w=document.getElementById('w');
 const trop=()=>w.scrollHeight>w.clientHeight+2;
-// 1) d'abord retirer la bienvenue, 2) puis réduire la grille des badges (garder au moins 2 + « autres »), 3) puis enlever des blocs
-const bv=w.querySelector('.bloc-bienvenue'); if(trop()&&bv) bv.remove();
-const g=w.querySelector('.g2'); const tot=${(r.badges||[]).length};
+// Les nageurs ne sont JAMAIS retirés. Si ça déborde : on enlève la bienvenue et les défis perso, on réduit
+// un peu les lettres, on raccourcit les badges (« + N autres »), et en tout dernier recours on enlève les badges.
+const l=w.querySelector('.tous'); let t=30;
+const reduire=min=>{while(l&&trop()&&t>min)l.style.fontSize=--t+'px';};
+for(const b of [...w.querySelectorAll('.bloc:not(.podium):not(.badges)')].reverse()){if(!trop())break;b.remove();}
+reduire(25);
+if(trop()){w.classList.add('serre');if(l){l.classList.add('c3');t=25;l.style.fontSize='25px';reduire(21);}} // beaucoup de monde : version resserrée
+const g=w.querySelector('.g2'), tot=${(r.badges||[]).length};
 if(g){let plus=w.querySelector('.plus');
   while(trop()&&g.children.length>2){g.lastElementChild.remove();
     const rest=tot-g.children.length;
     if(!plus){plus=document.createElement('div');plus.className='ln plus';g.after(plus);}
     plus.textContent='+ '+rest+' autre'+(rest>1?'s':'');}}
-// 4) les nageurs ne sont JAMAIS retirés : le podium et la liste restent, on réduit la taille des lettres si besoin
-const l=w.querySelector('.tous'); let t=30;
-const reduire=min=>{while(l&&trop()&&t>min)l.style.fontSize=--t+'px';};
-const blocs=[...w.querySelectorAll('.bloc:not(.podium):not(.regulier)')].reverse();
-for(const b of blocs){if(!trop())break;b.remove();}
-reduire(25);
-const rg=w.querySelector('.regulier'); if(trop()&&rg){rg.remove();t=30;if(l)l.style.fontSize='30px';}
+reduire(21);
+const bg=w.querySelector('.badges'); if(trop()&&bg){bg.remove();t=30;if(l)l.style.fontSize='30px';}
 reduire(18);
 if(l)l.querySelectorAll('b').forEach(b=>{let f=t;while(b.scrollWidth>b.clientWidth&&f>15)b.style.fontSize=--f+'px';});
 document.body.dataset.ok=1;});
