@@ -94,7 +94,7 @@ body{background:#fff6e6 radial-gradient(#2b1d3a22 3px,transparent 3.5px) 0 0/40p
 .wrap{position:absolute;left:70px;right:70px;top:210px;bottom:240px;display:flex;flex-direction:column}
 .k{font-weight:700;letter-spacing:10px;color:#fff;font-size:30px}
 h1{font-family:Righteous;font-weight:400;color:#fff;font-size:96px;line-height:1;margin-top:10px;text-shadow:7px 7px 0 #2b1d3a}
-h2{font-family:Righteous;font-weight:400;color:#ffd23f;font-size:54px;margin-top:8px;text-shadow:5px 5px 0 #2b1d3a}
+h2{font-family:Righteous;font-weight:400;color:#fff;background:#4b2a7b;font-size:54px;line-height:1;margin:-24px -36px 14px;padding:20px 36px 22px;border-bottom:5px solid #2b1d3a;border-radius:18px 18px 0 0}
 .carte{background:#fff;border:5px solid #2b1d3a;box-shadow:12px 12px 0 #2b1d3a;border-radius:24px;padding:24px 36px;margin-top:36px}
 .kpi{font-family:Righteous;color:#e2207e}.big{font-size:104px}.sur{font-size:56px;color:#4b2a7b}
 .barre{height:40px;background:#3c2a6b;border-radius:20px;margin-top:14px;overflow:hidden}
@@ -123,8 +123,7 @@ h2{font-family:Righteous;font-weight:400;color:#ffd23f;font-size:54px;margin-top
 <div class="wrap" id="w">
   <div class="k">LORIENT NATATION</div>
   <h1>Défi du Million</h1>
-  <h2>Bilan de ${esc(r.nom.toLowerCase())}</h2>
-  <div class="carte">${jauge}
+  <div class="carte"><h2>Bilan de ${esc(r.nom.toLowerCase())}</h2>${jauge}
     <div class="duo"><div><b>${r.actifs}</b>nageurs actifs</div><div><b>${r.seances}</b>séances</div><div><b>${km(r.totalAnnee)}</b>km en ${r.anneeNom}</div></div>
   </div>
   ${podium ? `<div class="bloc"><div class="lab">TOP 3 DE ${esc(moisMin)}</div>${podium}</div>` : ""}
