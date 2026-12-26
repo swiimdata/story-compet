@@ -48,7 +48,7 @@ jobs:
           git diff --cached --quiet || (git commit -m "Bilan Défi du Million $(date +%F)" && git pull --rebase -q && git push)
 
       - name: Publier sur Instagram
-        if: ${{ steps.render.outputs.genere == '1' && ((github.event_name == 'schedule' && vars.PUBLIER != 'non' && vars.DEFI_PUBLIER == 'oui') || inputs.publier == 'oui') }}
+        if: ${{ steps.render.outputs.genere == '1' && ((github.event_name == 'schedule' && vars.PUBLIER != 'non' && vars.DEFI_PUBLIER != 'non') || inputs.publier == 'oui') }}
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
