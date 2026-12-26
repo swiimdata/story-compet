@@ -83,8 +83,6 @@ export function storyHtml(r) {
     ? `<div class="g2">${B.slice(0, maxB).map(b => `<div><b>${esc(b.nom)}</b><span>${nomBadge(b)}</span></div>`).join("")}</div>`
     : B.slice(0, maxB).map(b => `<div class="ln"><b>${esc(b.nom)}</b><span>${nomBadge(b)}</span></div>`).join(""))
     + (B.length > maxB ? `<div class="ln plus">+ ${B.length - maxB} autre${B.length - maxB > 1 ? "s" : ""}</div>` : "");
-  const nouveaux = (r.nouveaux || []).length
-    ? `<div class="bloc bloc-bienvenue"><div class="lab">BIENVENUE</div><div class="txt">${esc(r.nouveaux.slice(0, 5).join(", "))}${r.nouveaux.length > 5 ? ` et ${r.nouveaux.length - 5} autres` : ""}</div></div>` : "";
   const suiv = r.suivant && r.suivant.objectifKm
     ? `<div class="next"><span>OBJECTIF ${esc(r.suivant.nom.split(" ")[0].toUpperCase())}</span><b>${nb(r.suivant.objectifKm)} KM</b></div>` : "";
 
@@ -143,14 +141,13 @@ h2{font-family:Righteous;font-weight:400;color:#fff;background:#4b2a7b;font-size
   ${liste}
   ${r.defis && r.defis.inscrits && (r.defis.assiduite || r.defis.distance) ? `<div class="bloc"><div class="lab">DÉFIS PERSO</div><div class="txt">${r.defis.assiduite ? `<b>${r.defis.assiduite}</b> maître${r.defis.assiduite > 1 ? "s ont" : " a"} tenu ${r.defis.assiduite > 1 ? "leur" : "son"} rythme ce mois-ci` : ""}${r.defis.assiduite && r.defis.distance ? " · " : ""}${r.defis.distance ? `<b>${r.defis.distance}</b> ${r.defis.distance > 1 ? "ont" : "a"} atteint ${r.defis.distance > 1 ? "leur" : "son"} objectif de l'année` : ""}</div></div>` : ""}
   ${badges ? `<div class="bloc badges"><div class="lab">BADGES DÉBLOQUÉS</div>${badges}</div>` : ""}
-  ${nouveaux}
   <div class="bas">${suiv}<div class="cta">SAISIS TES MÈTRES DANS L'APPLI</div></div>
 </div>
 <script>
-// Si le contenu déborde, on retire les blocs les moins importants (bienvenue, puis badges)
+// Si le contenu déborde, on retire les blocs les moins importants (défis perso, puis badges)
 document.fonts.ready.then(()=>{const w=document.getElementById('w');
 const trop=()=>w.scrollHeight>w.clientHeight+2;
-// Les nageurs ne sont JAMAIS retirés. Si ça déborde : on enlève la bienvenue et les défis perso, on réduit
+// Les nageurs ne sont JAMAIS retirés. Si ça déborde : on enlève les défis perso, on réduit
 // un peu les lettres, on raccourcit les badges (« + N autres »), et en tout dernier recours on enlève les badges.
 const l=w.querySelector('.tous'); let t=34;
 if(l)l.style.fontSize=t+'px';
