@@ -73,6 +73,9 @@ export function storyHtml(r) {
     : `<div class="kpi"><span class="big">${km(r.total)}</span><span class="sur"> km</span></div><div class="etat">NAGÉS ENSEMBLE</div>`;
 
   const podium = (r.top || []).map((t, i) => `<div class="pod"><span class="rg">${i + 1}</span><span class="nm">${esc(t.nom)}</span><span class="v">${km(t.total)} km</span></div>`).join("");
+  // Tous les autres nageurs du mois (au moins une distance saisie), sur 2 colonnes, 3 s'ils sont nombreux
+  const autres = (r.tous || []).slice(3);
+  const liste = autres.length ? `<div class="bloc-tous"><div class="lab">ILS ONT AUSSI NAGÉ</div><div class="tous${autres.length > 24 ? " c3" : ""}">${autres.map(t => `<div><b>${esc(t.nom)}</b><span>${km(t.total)}</span></div>`).join("")}</div></div>` : "";
   // Badges : liste simple jusqu'à 3 ; au-delà, sur 2 colonnes (jusqu'à 8), puis « + N autres »
   const B = r.badges || [], deuxCol = B.length > 3, maxB = deuxCol ? 8 : 3;
   const nomBadge = b => esc(b.badge.replace(/^[^\p{L}\d]+/u, ""));
@@ -110,6 +113,12 @@ h2{font-family:Righteous;font-weight:400;color:#fff;background:#4b2a7b;font-size
 .nm{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v{font-family:Righteous;color:#4b2a7b}
 .ln{display:flex;justify-content:space-between;gap:20px;font-size:29px;margin-top:8px}.ln b{white-space:nowrap}.ln span{color:#6b5a7a;text-align:right}
 .plus{color:#6b5a7a}
+.bloc-tous{margin-top:20px}
+.tous{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin-top:8px;font-size:30px;line-height:1.36}
+.tous.c3{grid-template-columns:1fr 1fr 1fr;column-gap:24px}
+.tous div{display:flex;justify-content:space-between;gap:10px;min-width:0;border-bottom:2px solid #2b1d3a1f}
+.tous b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tous span{font-family:Righteous;color:#4b2a7b;flex-shrink:0}
 .g2{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;row-gap:6px;margin-top:8px}
 .g2 div{min-width:0}.g2 b{display:block;font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .g2 span{display:block;font-size:21px;color:#6b5a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -126,8 +135,9 @@ h2{font-family:Righteous;font-weight:400;color:#fff;background:#4b2a7b;font-size
   <div class="carte"><h2>Bilan de ${esc(r.nom.toLowerCase())}</h2>${jauge}
     <div class="duo"><div><b>${r.actifs}</b>nageurs actifs</div><div><b>${r.seances}</b>séances</div><div><b>${km(r.totalAnnee)}</b>km en ${r.anneeNom}</div></div>
   </div>
-  ${podium ? `<div class="bloc"><div class="lab">TOP 3 DE ${esc(moisMin)}</div>${podium}</div>` : ""}
-  ${r.regulier ? `<div class="bloc"><div class="lab">LE PLUS RÉGULIER</div><div class="txt"><b>${esc(r.regulier.nom)}</b> · ${r.regulier.seances} séance${r.regulier.seances > 1 ? "s" : ""}</div></div>` : ""}
+  ${podium ? `<div class="bloc podium"><div class="lab">TOP 3 DE ${esc(moisMin)}</div>${podium}</div>` : ""}
+  ${liste}
+  ${r.regulier ? `<div class="bloc regulier"><div class="lab">LE PLUS RÉGULIER</div><div class="txt"><b>${esc(r.regulier.nom)}</b> · ${r.regulier.seances} séance${r.regulier.seances > 1 ? "s" : ""}</div></div>` : ""}
   ${r.defis && r.defis.inscrits && (r.defis.assiduite || r.defis.distance) ? `<div class="bloc"><div class="lab">DÉFIS PERSO</div><div class="txt">${r.defis.assiduite ? `<b>${r.defis.assiduite}</b> maître${r.defis.assiduite > 1 ? "s ont" : " a"} tenu ${r.defis.assiduite > 1 ? "leur" : "son"} rythme ce mois-ci` : ""}${r.defis.assiduite && r.defis.distance ? " · " : ""}${r.defis.distance ? `<b>${r.defis.distance}</b> ${r.defis.distance > 1 ? "ont" : "a"} atteint ${r.defis.distance > 1 ? "leur" : "son"} objectif de l'année` : ""}</div></div>` : ""}
   ${badges ? `<div class="bloc"><div class="lab">BADGES DÉBLOQUÉS</div>${badges}</div>` : ""}
   ${nouveaux}
@@ -145,8 +155,15 @@ if(g){let plus=w.querySelector('.plus');
     const rest=tot-g.children.length;
     if(!plus){plus=document.createElement('div');plus.className='ln plus';g.after(plus);}
     plus.textContent='+ '+rest+' autre'+(rest>1?'s':'');}}
-const blocs=[...w.querySelectorAll('.bloc')].reverse();
+// 4) les nageurs ne sont JAMAIS retirés : le podium et la liste restent, on réduit la taille des lettres si besoin
+const l=w.querySelector('.tous'); let t=30;
+const reduire=min=>{while(l&&trop()&&t>min)l.style.fontSize=--t+'px';};
+const blocs=[...w.querySelectorAll('.bloc:not(.podium):not(.regulier)')].reverse();
 for(const b of blocs){if(!trop())break;b.remove();}
+reduire(25);
+const rg=w.querySelector('.regulier'); if(trop()&&rg){rg.remove();t=30;if(l)l.style.fontSize='30px';}
+reduire(18);
+if(l)l.querySelectorAll('b').forEach(b=>{let f=t;while(b.scrollWidth>b.clientWidth&&f>15)b.style.fontSize=--f+'px';});
 document.body.dataset.ok=1;});
 </script></body></html>`;
 }
