@@ -66,11 +66,11 @@ export function storyHtml(r) {
   const pct = obj ? Math.floor(r.total / obj * 100) : 0;
   const atteint = obj && r.total >= obj;
 
-  const jauge = obj ? `
-    <div class="kpi"><span class="big">${km(r.total)}</span><span class="sur"> / ${nb(r.objectifKm)} km</span></div>
-    <div class="barre"><i style="width:${Math.min(100, pct)}%"></i></div>
-    <div class="etat">${atteint ? "OBJECTIF ATTEINT ! BRAVO À TOUS" : `${pct} % DE L'OBJECTIF`}</div>`
-    : `<div class="kpi"><span class="big">${km(r.total)}</span><span class="sur"> km</span></div><div class="etat">NAGÉS ENSEMBLE</div>`;
+  // Cadre blanc : le total à gauche, les 3 chiffres à droite, la jauge dessous s'il y a un objectif
+  const chiffres = `<div class="duo"><div><b>${r.actifs}</b>nageurs</div><div><b>${r.seances}</b>séances</div><div><b>${km(r.totalAnnee)}</b>km en ${r.anneeNom}</div></div>`;
+  const jauge = `<div class="haut"><div><div class="kpi"><span class="big">${km(r.total)}</span><span class="sur">${obj ? ` / ${nb(r.objectifKm)}` : ""} km</span></div>
+    <div class="etat">${!obj ? "NAGÉS ENSEMBLE" : atteint ? "OBJECTIF ATTEINT !" : `${pct} % DE L'OBJECTIF`}</div></div>${chiffres}</div>
+    ${obj ? `<div class="barre"><i style="width:${Math.min(100, pct)}%"></i></div>` : ""}`;
 
   const podium = (r.top || []).map((t, i) => `<div class="pod"><span class="rg">${i + 1}</span><span class="nm">${esc(t.nom)}</span><span class="v">${km(t.total)} km</span></div>`).join("");
   // Tous les autres nageurs du mois (au moins une distance saisie), sur 2 colonnes, 3 s'ils sont nombreux
@@ -97,14 +97,15 @@ body{background:#fff6e6 radial-gradient(#2b1d3a22 3px,transparent 3.5px) 0 0/40p
 .wrap{position:absolute;left:70px;right:70px;top:210px;bottom:240px;display:flex;flex-direction:column}
 .k{font-weight:700;letter-spacing:10px;color:#fff;font-size:30px}
 h1{font-family:Righteous;font-weight:400;color:#fff;font-size:96px;line-height:1;margin-top:10px;text-shadow:7px 7px 0 #2b1d3a}
-h2{font-family:Righteous;font-weight:400;color:#fff;background:#4b2a7b;font-size:54px;line-height:1;margin:-24px -36px 14px;padding:20px 36px 22px;border-bottom:5px solid #2b1d3a;border-radius:18px 18px 0 0}
-.carte{background:#fff;border:5px solid #2b1d3a;box-shadow:12px 12px 0 #2b1d3a;border-radius:24px;padding:24px 36px;margin-top:36px}
-.kpi{font-family:Righteous;color:#e2207e}.big{font-size:104px}.sur{font-size:56px;color:#4b2a7b}
-.barre{height:40px;background:#3c2a6b;border-radius:20px;margin-top:14px;overflow:hidden}
+h2{font-family:Righteous;font-weight:400;color:#fff;background:#4b2a7b;font-size:50px;line-height:1;margin:-20px -32px 16px;padding:16px 32px 18px;border-bottom:5px solid #2b1d3a;border-radius:18px 18px 0 0}
+.carte{background:#fff;border:5px solid #2b1d3a;box-shadow:12px 12px 0 #2b1d3a;border-radius:24px;padding:20px 32px;margin-top:32px}
+.haut{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.kpi{font-family:Righteous;color:#e2207e;white-space:nowrap;line-height:1}.big{font-size:104px}.sur{font-size:44px;color:#4b2a7b}
+.barre{height:34px;background:#3c2a6b;border-radius:17px;margin-top:16px;overflow:hidden}
 .barre i{display:block;height:100%;background:linear-gradient(90deg,#1fe0d9,#ff3e9a);box-shadow:0 0 24px #ff3e9a;border-radius:20px}
-.etat{font-weight:700;letter-spacing:4px;font-size:28px;margin-top:12px;color:#4b2a7b}
-.duo{display:flex;gap:24px;margin-top:16px}
-.duo div{flex:1;font-size:28px;font-weight:500}.duo b{display:block;font-family:Righteous;font-weight:400;font-size:56px;color:#4b2a7b}
+.etat{font-weight:700;letter-spacing:3px;font-size:24px;margin-top:6px;color:#4b2a7b;white-space:nowrap}
+.duo{display:flex;gap:26px;text-align:center}
+.duo div{font-size:24px;font-weight:500;white-space:nowrap}.duo b{display:block;font-family:Righteous;font-weight:400;font-size:50px;line-height:1.15;color:#4b2a7b}
 .bloc{margin-top:20px}
 .lab{display:inline-block;background:#ffd23f;border:4px solid #2b1d3a;border-radius:12px;font-weight:700;letter-spacing:5px;font-size:25px;padding:4px 16px}
 .pod{display:flex;align-items:center;gap:18px;font-size:34px;margin-top:6px}
@@ -114,12 +115,13 @@ h2{font-family:Righteous;font-weight:400;color:#fff;background:#4b2a7b;font-size
 .ln{display:flex;justify-content:space-between;gap:20px;font-size:29px;margin-top:8px}.ln b{white-space:nowrap}.ln span{color:#6b5a7a;text-align:right}
 .plus{color:#6b5a7a}
 .bloc-tous{margin-top:20px}
-.serre .big{font-size:84px}.serre .carte{padding-bottom:16px}.serre .duo{margin-top:8px}.serre .duo b{font-size:44px}.serre .barre{height:30px;margin-top:4px}.serre .etat{margin-top:8px;font-size:24px}
+.podium,.serre .podium{margin-top:38px!important}
+.serre .big{font-size:88px}
 .serre .bloc,.serre .bloc-tous{margin-top:14px}.serre .pod{font-size:30px;margin-top:4px}.serre .rg{width:44px;height:44px;font-size:28px}
 .serre .next{padding:8px 28px}.serre .next b{font-size:42px}.serre .bas{padding-top:12px;gap:10px}
-.tous{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin-top:8px;font-size:30px;line-height:1.36}
+.tous{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin-top:8px;font-size:34px;line-height:1.36}
 .tous.c3{grid-template-columns:1fr 1fr 1fr;column-gap:24px}
-.tous div{display:flex;justify-content:space-between;gap:10px;min-width:0;border-bottom:2px solid #2b1d3a1f}
+.tous div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0;border-bottom:2px solid #2b1d3a1f}
 .tous b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tous span{font-family:Righteous;color:#4b2a7b;flex-shrink:0}
 .g2{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;row-gap:6px;margin-top:8px}
@@ -136,7 +138,6 @@ h2{font-family:Righteous;font-weight:400;color:#fff;background:#4b2a7b;font-size
   <div class="k">LORIENT NATATION</div>
   <h1>Défi du Million</h1>
   <div class="carte"><h2>Bilan de ${esc(r.nom.toLowerCase())}</h2>${jauge}
-    <div class="duo"><div><b>${r.actifs}</b>nageurs actifs</div><div><b>${r.seances}</b>séances</div><div><b>${km(r.totalAnnee)}</b>km en ${r.anneeNom}</div></div>
   </div>
   ${podium ? `<div class="bloc podium"><div class="lab">TOP 3 DE ${esc(moisMin)}</div>${podium}</div>` : ""}
   ${liste}
@@ -151,7 +152,8 @@ document.fonts.ready.then(()=>{const w=document.getElementById('w');
 const trop=()=>w.scrollHeight>w.clientHeight+2;
 // Les nageurs ne sont JAMAIS retirés. Si ça déborde : on enlève la bienvenue et les défis perso, on réduit
 // un peu les lettres, on raccourcit les badges (« + N autres »), et en tout dernier recours on enlève les badges.
-const l=w.querySelector('.tous'); let t=30;
+const l=w.querySelector('.tous'); let t=34;
+if(l)l.style.fontSize=t+'px';
 const reduire=min=>{while(l&&trop()&&t>min)l.style.fontSize=--t+'px';};
 for(const b of [...w.querySelectorAll('.bloc:not(.podium):not(.badges)')].reverse()){if(!trop())break;b.remove();}
 reduire(25);
@@ -163,8 +165,9 @@ if(g){let plus=w.querySelector('.plus');
     if(!plus){plus=document.createElement('div');plus.className='ln plus';g.after(plus);}
     plus.textContent='+ '+rest+' autre'+(rest>1?'s':'');}}
 reduire(21);
-const bg=w.querySelector('.badges'); if(trop()&&bg){bg.remove();t=30;if(l)l.style.fontSize='30px';}
+const bg=w.querySelector('.badges'); if(trop()&&bg){bg.remove();t=34;if(l)l.style.fontSize='34px';}
 reduire(18);
+while(l&&t<34&&!trop())l.style.fontSize=++t+'px'; while(l&&trop()&&t>16)l.style.fontSize=--t+'px'; // on remplit la place restante
 if(l)l.querySelectorAll('b').forEach(b=>{let f=t;while(b.scrollWidth>b.clientWidth&&f>15)b.style.fontSize=--f+'px';});
 document.body.dataset.ok=1;});
 </script></body></html>`;
