@@ -4,6 +4,7 @@
   "modeles": [
     {"nom": "Championnats de France U18 50 m", "source": "Règlement FFN 2027 p. 21-22 et LiveFFN 93432", "mots": ["France", "U18"], "bassin": 50, "finales": {"A": "U18", "B": "U15", "C": "U16", "D": "U14"}},
     {"nom": "Open d'Été", "source": "Règlement FFN 2027 p. 29-30", "mots": ["Open", "Ete"], "bassin": 50, "finales": {"A": "TC", "B": "U16", "C": "17 ans", "D": "U15"}},
-    {"nom": "Championnats de France Élite", "source": "Règlement FFN 2027 p. 25-26 et 33-34 (A, B, C sans catégorie d'âge écrite)", "mots": ["France", "Elite"], "finales": {"A": "A", "B": "B", "C": "C"}}
+    {"nom": "Championnats de France Élite", "source": "Règlement FFN 2027 p. 25-26 et 33-34 (A, B, C sans catégorie d'âge écrite)", "mots": ["France", "Elite"], "finales": {"A": "A", "B": "B", "C": "C"}},
+    {"nom": "Challenge National", "source": "Règlement FFN 2027 p. 52-57 : #1 et #2 sans finale A/B/C (2 séries finales par épreuve) ; #3 finales A, B, C, une ou deux finales U à l'étude", "mots": ["Challenge", "National"], "finales": {"A": "A", "B": "B", "C": "C"}}
   ]
 }
