@@ -1,0 +1,4 @@
+{
+  "aide": "Finales particulières, lues par Suivi compét et Suivi nageur. Clé = numéro de la compétition sur LiveFFN. Pour chaque lettre de finale (ou « 1/2 » pour les demi-finales), le nom à afficher après « Finale ». Exemple : \"95461\": {\"nom\": \"Championnat de l'Ouest\", \"finales\": {\"A\": \"TC\", \"B\": \"16-17\", \"C\": \"U15\"}}. Aucun déploiement nécessaire.",
+  "compets": {}
+}
