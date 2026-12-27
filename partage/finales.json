@@ -1,4 +1,9 @@
 {
-  "aide": "Finales particulières, lues par Suivi compét et Suivi nageur. Clé = numéro de la compétition sur LiveFFN. Pour chaque lettre de finale (ou « 1/2 » pour les demi-finales), le nom à afficher après « Finale ». Exemple : \"95461\": {\"nom\": \"Championnat de l'Ouest\", \"finales\": {\"A\": \"TC\", \"B\": \"16-17\", \"C\": \"U15\"}}. Aucun déploiement nécessaire.",
-  "compets": {}
+  "aide": "Finales particulières, lues par Suivi compét et Suivi nageur, sans aucun déploiement. 1) compets : clé = numéro LiveFFN, donné par Vincent, passe avant tout. Exemple : \"95461\": {\"nom\": \"Championnat de l'Ouest\", \"finales\": {\"A\": \"TC\", \"B\": \"16-17\", \"C\": \"U15\"}} (« 1/2 » = demi-finales). 2) sinon la catégorie écrite par LiveFFN. 3) modeles : seulement si LiveFFN n'écrit pas la catégorie ; reconnus aux mots du titre et au bassin.",
+  "compets": {},
+  "modeles": [
+    {"nom": "Championnats de France U18 50 m", "source": "Règlement FFN 2027 p. 21-22 et LiveFFN 93432", "mots": ["France", "U18"], "bassin": 50, "finales": {"A": "U18", "B": "U15", "C": "U16", "D": "U14"}},
+    {"nom": "Open d'Été", "source": "Règlement FFN 2027 p. 29-30", "mots": ["Open", "Ete"], "bassin": 50, "finales": {"A": "TC", "B": "U16", "C": "17 ans", "D": "U15"}},
+    {"nom": "Championnats de France Élite", "source": "Règlement FFN 2027 p. 25-26 et 33-34 (A, B, C sans catégorie d'âge écrite)", "mots": ["France", "Elite"], "finales": {"A": "A", "B": "B", "C": "C"}}
+  ]
 }
