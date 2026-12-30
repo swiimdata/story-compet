@@ -1,0 +1,53 @@
+name: Story records Maîtres
+
+on:
+  schedule:
+    # 5h33 puis rattrapage 6h33 et 8h33, heure de Paris (les horaires GitHub sont en UTC)
+    - cron: "33 4,5,7 * 1-3,11,12 *"   # hiver
+    - cron: "33 3,4,6 * 4-10 *"        # été
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: "Essai : id d'une compétition FFN (image créée, jamais publiée). Vide = fonctionnement normal"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency: story-compet
+
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Préparer les images
+        env:
+          ESSAI: ${{ inputs.essai }}
+        run: node records-maitres-story.mjs prepare
+      - name: Mettre les images en ligne
+        run: |
+          git config user.name "robot-story"
+          git config user.email "robot-story@users.noreply.github.com"
+          git add perso/maitres
+          git diff --cached --quiet || (git commit -q -m "Story records Maîtres : images $(date +%F)" && git pull --rebase -q && git push -q)
+      - name: Publier la story
+        env:
+          COMPTE: lorient-natation
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IMG_BASE: https://raw.githubusercontent.com/${{ github.repository }}/main
+        run: node records-maitres-story.mjs publier
+      - name: Noter ce qui est publié
+        if: ${{ always() }}
+        run: |
+          git add perso/maitres/etat.json 2>/dev/null || exit 0
+          git diff --cached --quiet || (git commit -q -m "Story records Maîtres : publiée $(date +%F)" && git pull --rebase -q && git push -q)
