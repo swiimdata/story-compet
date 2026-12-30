@@ -53,33 +53,6 @@ async function competition(cid) {
   return { titre: parts.join(" - ").replace(/en petit bassin/i, "en 25 m").replace(/en grand bassin/i, "en 50 m"), ville, date: quand(date), bassin };
 }
 
-// Records perso des Maîtres sur cette compétition, d'après leur fiche FFN (tous clubs confondus)
-async function recordsPerso(cid, data) {
-  const out = [];
-  for (const [iuf, n] of Object.entries(data.nageurs)) {
-    if (!n.perfs.some(p => p[5] === cid)) continue;
-    const P = [];
-    for (const b of ["25", "50"]) {
-      const page = sansTips(await get(`${FFN}nat_recherche.php?idact=nat&idrch_id=${iuf}&idopt=prf&idbas=${b}`));
-      for (const [tr] of page.matchAll(/<tr\b[\s\S]*?<\/tr>/g)) {
-        const c = [...tr.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map(x => txt(x[1]));
-        const d = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(c[5] || "");
-        if (c.length < 9 || !d || !centi(c[1])) continue;
-        P.push({ k: b + "|" + c[0], t: centi(c[1]), d: d[3] + d[2] + d[1], cid: idcpt(tr) });
-      }
-      await sleep(400);
-    }
-    let k = 0;
-    for (const key of new Set(P.filter(p => p.cid === cid).map(p => p.k))) {
-      const ici = P.filter(p => p.k === key && p.cid === cid), jour = ici.map(p => p.d).sort()[0];
-      const avant = P.filter(p => p.k === key && p.d < jour).map(p => p.t);
-      if (!avant.length || Math.min(...ici.map(p => p.t)) < Math.min(...avant)) k++;
-    }
-    if (k) out.push([n.nom, k]);
-  }
-  return out.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "fr"));
-}
-
 const cle = e => [e.date_perf, e.sexe, e.bassin, e.categorie, e.epreuve, e.nageur, e.temps].join("|");
 async function nouveaux(essai) {
   if (essai) {
@@ -107,31 +80,30 @@ function qui(n) {
   return `<b>${esc(p.slice(k).join(" "))}</b> ${esc(p.slice(0, k).join(" "))}`;
 }
 const G = { Messieurs: "linear-gradient(110deg,#8fe3e0,#a9c9ff 55%,#d9b8ff)", Dames: "linear-gradient(110deg,#ff9ec4,#ffc3a0 55%,#ffe3a8)" };
-function html(c, lignes, total, perso) {
+function html(c, lignes) {
   const font = (fam, w, f, type = "font/woff2") => `@font-face{font-family:${fam};font-weight:${w};src:url(${b64(f, type)})}`;
   const N = "node_modules/@fontsource/";
   const css = [font("Unbounded", 800, N + "unbounded/files/unbounded-latin-800-normal.woff2"), font("Unbounded", 500, N + "unbounded/files/unbounded-latin-500-normal.woff2"),
     font("Sora", 400, N + "sora/files/sora-latin-400-normal.woff2"), font("Sora", 700, N + "sora/files/sora-latin-700-normal.woff2"),
     font("Miami", 400, N + "righteous/files/righteous-latin-400-normal.woff2")].join("");
   const rows = lignes.map(e => `<div class=row><span class=tag style="background:${G[e.sexe]}">${e.categorie}</span><span class=n>${qui(e.nageur)}</span><span class=e>${esc(e.epreuve.replace("Nage Libre", "NL"))}</span><span class=t>${temps(centi(e.temps))}</span></div>`).join("");
-  const chips = perso.map(([n, k]) => `<span class=chip>${qui(n)}${k > 1 ? ` <i>×${k}</i>` : ""}</span>`).join("");
   return `<!doctype html><meta charset=utf-8><style>${css}*{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1920px;overflow:hidden;position:relative;color:#fff;font-family:Sora;padding:200px 68px 0;
 background:radial-gradient(120% 60% at 100% 0%,#6d28d9,transparent 55%),radial-gradient(100% 50% at 0% 100%,#a855f7,transparent 50%),linear-gradient(160deg,#2e1065,#1a0b3d 60%,#12072b)}
 .logo{position:absolute;width:670px;left:205px;top:880px;opacity:.09}.ring{position:absolute;border:3px solid rgba(216,180,254,.22);border-radius:50%}
 #c{position:relative}.kick{font-family:Unbounded;font-weight:500;font-size:34px;letter-spacing:.14em;color:#d8b4fe}
-h1{font-family:Miami;font-weight:400;font-size:82px;line-height:1.06;margin-top:10px;background:linear-gradient(90deg,#8fe3e0,#d9b8ff 55%,#ff9ec4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{display:inline-block;font-family:Unbounded;font-weight:800;font-size:34px;color:#2e1065;margin-top:18px;padding:14px 52px 14px 26px;background:linear-gradient(90deg,#fbcfe8,#e9d5ff 55%,#c084fc);clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
-.sub span{display:block;font-weight:500;font-size:29px}
-.lab{font-family:Unbounded;font-weight:800;font-size:28px;letter-spacing:.1em;color:#e9d5ff;padding-left:14px;border-left:5px solid #a855f7;margin:32px 0 8px}
+h1{font-family:Miami;font-weight:400;font-size:128px;line-height:1.02;margin-top:14px;background:linear-gradient(90deg,#8fe3e0,#d9b8ff 55%,#ff9ec4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.comp{font-family:Unbounded;font-weight:500;font-size:30px;line-height:1.3;color:#e9d5ff;margin-top:20px}
+.sub{display:inline-block;font-family:Unbounded;font-weight:800;font-size:32px;color:#2e1065;margin-top:18px;padding:14px 52px 14px 26px;background:linear-gradient(90deg,#fbcfe8,#e9d5ff 55%,#c084fc);clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
+.sub span{display:block;font-weight:500;font-size:28px}
+.list{margin-top:30px}
 .row{display:flex;align-items:center;gap:18px;padding:12px 0;border-bottom:1px solid rgba(216,180,254,.18);font-size:36px;white-space:nowrap}
 .tag{font-family:Unbounded;font-weight:800;font-size:23px;color:#2e1065;border-radius:99px;width:96px;text-align:center;padding:9px 0;flex:none}
-.n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.n b,.chip b{color:#d8b4fe}.e{font-weight:700;color:#e9d5ff;font-size:33px}.t{font-family:Miami;font-size:42px;min-width:150px;text-align:right}
-.chips{display:flex;flex-wrap:wrap;gap:12px 16px}.chip{font-size:30px;background:rgba(255,255,255,.09);border:1px solid rgba(216,180,254,.3);border-radius:99px;padding:5px 20px}.chip i{font-style:normal;font-weight:700;color:#86efac}
+.n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.n b{color:#d8b4fe}.e{font-weight:700;color:#e9d5ff;font-size:33px}.t{font-family:Miami;font-size:42px;min-width:150px;text-align:right}
 .go{font-family:Unbounded;font-weight:800;font-size:32px;letter-spacing:.06em;margin-top:36px;display:flex;gap:14px;align-items:center}.d{width:28px;height:28px;border-radius:50%}</style>
 <body><div class=ring style="width:700px;height:700px;right:-260px;top:-240px"></div><div class=ring style="width:640px;height:640px;left:-300px;bottom:-260px"></div><img class=logo src="${b64("assets/logo.png", "image/png")}">
-<div id=c><div class=kick>SECTION MASTER</div><h1>${esc(c.titre)}</h1><div class=sub>${esc(c.date)}<span>${esc(c.ville)}${c.ville ? " · " : ""}BASSIN ${c.bassin} M</span></div>
-<div class=lab>RECORDS MAÎTRES · ${total}</div>${rows}${perso.length ? `<div class=lab>RECORDS PERSO · ${perso.reduce((s, x) => s + x[1], 0)}</div><div class=chips>${chips}</div>` : ""}
+<div id=c><div class=kick>SECTION MASTER</div><h1>Records club<br>Maîtres<br>battus</h1><div class=comp>${esc(c.titre)}</div>
+<div class=sub>${esc(c.date)}<span>${esc(c.ville)}${c.ville ? " · " : ""}BASSIN ${c.bassin} M</span></div><div class=list>${rows}</div>
 <div class=go>GO LORIENT GO <span class=d style="background:#a855f7"></span><span class=d style="background:#fff"></span></div></div></body>`;
 }
 
@@ -141,19 +113,18 @@ async function prepare() {
   const evs = await nouveaux(essai);
   const file = [];
   if (evs.length) {
-    const data = JSON.parse(await get(SRC + "donnees.json"));
     const { chromium } = await import("playwright");
     const browser = await chromium.launch();
     const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
     for (const cid of [...new Set(evs.map(e => idcpt(e.competition)))]) {
       const ici = evs.filter(e => idcpt(e.competition) === cid);
-      const c = await competition(cid), perso = await recordsPerso(cid, data);
+      const c = await competition(cid);
       let reste = ici.slice(), n = 0;
       while (reste.length) {
-        // le plus de lignes possible sur une image ; les records perso vont sur la dernière
+        // le plus de lignes possible sur une image
         let k = Math.min(reste.length, 11), ok = false;
         for (; k >= 1 && !ok; k--) {
-          await page.setContent(html(c, reste.slice(0, k), ici.length, k === reste.length ? perso : []));
+          await page.setContent(html(c, reste.slice(0, k)));
           await page.evaluate(() => document.fonts.ready);
           ok = await page.evaluate(() => document.querySelector("#c").getBoundingClientRect().bottom <= 1800);
           if (ok) break;
