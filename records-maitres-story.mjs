@@ -93,8 +93,8 @@ background:radial-gradient(120% 60% at 100% 0%,#6d28d9,transparent 55%),radial-g
 .logo{position:absolute;width:670px;left:205px;top:880px;opacity:.09}.ring{position:absolute;border:3px solid rgba(216,180,254,.22);border-radius:50%}
 #c{position:relative}.kick{font-family:Unbounded;font-weight:500;font-size:34px;letter-spacing:.14em;color:#d8b4fe}
 h1{font-family:Miami;font-weight:400;font-size:128px;line-height:1.02;margin-top:14px;background:linear-gradient(90deg,#8fe3e0,#d9b8ff 55%,#ff9ec4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.comp{font-family:Unbounded;font-weight:500;font-size:30px;line-height:1.3;color:#e9d5ff;margin-top:20px}
-.sub{display:inline-block;font-family:Unbounded;font-weight:800;font-size:32px;color:#2e1065;margin-top:18px;padding:14px 52px 14px 26px;background:linear-gradient(90deg,#fbcfe8,#e9d5ff 55%,#c084fc);clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
+.sub{font-family:Unbounded;font-weight:800;font-size:32px;color:#2e1065;margin-top:24px;padding:22px 56px 22px 28px;background:linear-gradient(90deg,#fbcfe8,#f5d0fe 55%,#d8b4fe);clip-path:polygon(0 0,100% 0,calc(100% - 30px) 100%,0 100%)}
+.sub b{display:block;font-size:44px;line-height:1.18;margin-bottom:14px}
 .sub span{display:block;font-weight:500;font-size:28px}
 .list{margin-top:30px}
 .row{display:flex;align-items:center;gap:18px;padding:12px 0;border-bottom:1px solid rgba(216,180,254,.18);font-size:36px;white-space:nowrap}
@@ -102,8 +102,8 @@ h1{font-family:Miami;font-weight:400;font-size:128px;line-height:1.02;margin-top
 .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.n b{color:#d8b4fe}.e{font-weight:700;color:#e9d5ff;font-size:33px}.t{font-family:Miami;font-size:42px;min-width:150px;text-align:right}
 .go{font-family:Unbounded;font-weight:800;font-size:32px;letter-spacing:.06em;margin-top:36px;display:flex;gap:14px;align-items:center}.d{width:28px;height:28px;border-radius:50%}</style>
 <body><div class=ring style="width:700px;height:700px;right:-260px;top:-240px"></div><div class=ring style="width:640px;height:640px;left:-300px;bottom:-260px"></div><img class=logo src="${b64("assets/logo.png", "image/png")}">
-<div id=c><div class=kick>SECTION MASTER</div><h1>Records club<br>Maîtres<br>battus</h1><div class=comp>${esc(c.titre)}</div>
-<div class=sub>${esc(c.date)}<span>${esc(c.ville)}${c.ville ? " · " : ""}BASSIN ${c.bassin} M</span></div><div class=list>${rows}</div>
+<div id=c><div class=kick>SECTION MASTER</div><h1>Records club<br>Maîtres</h1>
+<div class=sub><b>${esc(c.titre)}</b>${esc(c.date)}<span>${esc(c.ville)}${c.ville ? " · " : ""}BASSIN ${c.bassin} M</span></div><div class=list>${rows}</div>
 <div class=go>GO LORIENT GO <span class=d style="background:#a855f7"></span><span class=d style="background:#fff"></span></div></div></body>`;
 }
 
